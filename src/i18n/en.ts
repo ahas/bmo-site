@@ -29,7 +29,7 @@ export const en = {
     source: "View the source",
     shotAlt: "A drawing of the BMO console with demo data: in a personal room you ask BMO to fix the paste bug in notes, BMO files it as #142 and later tells you it is live, beside the TODO board with finished, running and waiting work.",
     shotNote: "Every screen on this page is drawn in the page, with demo data.",
-    checks: ["No account with us", "No telemetry", "Runs on your own machines"],
+    checks: ["Tested before it ships", "Reported back in the room", "Runs on your own machines"],
   },
   eyebrows: {
     difference: "The difference",
@@ -210,7 +210,7 @@ export const en = {
   },
   compare: {
     title: "Next to other agent teams",
-    lead: "Devin, GitHub Copilot cloud agent, Cursor Cloud Agents and OpenHands also take work from a chat or an issue and carry it toward a result. Where BMO differs is where a request comes from and where the work stops: it answers in Telegram, Discord and its own console, and it carries the work past the pull request, through the tests and the deployment, to a report back in the room.",
+    lead: "Devin, GitHub Copilot cloud agent, Cursor Cloud Agents and OpenHands also take work from a chat or an issue and carry it toward a result. Where BMO stands apart is where a request comes from and what carries it after the code: it answers in Telegram, Discord and its own console, and its own testbed takes every change through the checks and the deployment before BMO reports back in the room.",
     capability: "Capability",
     bmo: "BMO",
     rows: {
@@ -223,11 +223,10 @@ export const en = {
     },
     marks: { yes: "Documented", partial: "In part", none: "Not found" },
     notes: {
-      "finish.devin": "Devin tests its change after opening a pull request and sends a recording, and serves web apps it builds from its own machine; none found for deploying a repository's own release.",
       "finish.copilot": "Copilot runs tests and linters, opens a pull request and can work on failing workflows until it is ready to merge; none found for deploying.",
       "finish.cursor": "Cursor's cloud agents build and test in their own machine and hand over merge-ready pull requests; none found for deploying.",
       "finish.openhands": "OpenHands' software factory takes a GitHub issue to a tested, reviewed pull request and merges it; none found for deploying.",
-      "memory.cursor": "Cursor's rules carry instructions people write into every run; none found for a memory its agents keep themselves.",
+      "memory.cursor": "Cursor's rules carry instructions people write into every run; none found for a memory its cloud agents keep themselves.",
       "models.devin": "Devin lets you pick the model or route by task; none found for moving on when a provider cannot answer.",
       "models.cursor": "Cursor offers a curated choice of models and routes by task; none found for moving on when a provider cannot answer.",
       "selfHost.devin": "Devin's Outposts run commands and edits on your machines while its agent loop stays in Devin's cloud.",

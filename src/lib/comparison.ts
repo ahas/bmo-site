@@ -59,8 +59,9 @@ export const ROWS: Row[] = [
     // BMO: a request becomes a bmo-job item; bmo-agency runs a worker in the repository's checkout; bmo-testbed runs
     // the checks and deploys a release once its health check answers; the supervisor tells the room.
     // Devin: https://docs.devin.ai/_llms/en/cloud.txt (Testing & Video Recordings: tests a change end to end after
-    // opening a pull request and sends a recording) and https://docs.devin.ai/product-guides/devin-apps (web apps
-    // served from Devin's own machine) - in part.
+    // opening a pull request and sends a recording), https://docs.devin.ai/product-guides/skills.md (a skill that
+    // deploys to an environment and reports the deployment's address) and
+    // https://docs.devin.ai/onboard-devin/environment/testflight.md (iOS builds uploaded to TestFlight).
     // GitHub Copilot cloud agent: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
     // (runs tests and linters, opens one pull request a task, Agent Merge works on failed workflows and conflicts) -
     // in part.
@@ -68,9 +69,9 @@ export const ROWS: Row[] = [
     // pull requests) - in part.
     // OpenHands: https://docs.openhands.dev/openhands/usage/use-cases/software-factory.md (a GitHub issue to a
     // tested, reviewed pull request, merged when acceptance checks pass) - in part.
-    // None of the four was found to document deploying a repository's own release.
+    // None of the other three was found to document deploying, in a search of its whole documentation.
     capability: "finish",
-    others: { devin: "partial", copilot: "partial", cursor: "partial", openhands: "partial" },
+    others: { devin: "yes", copilot: "partial", cursor: "partial", openhands: "partial" },
   },
   {
     // BMO: bmo-brain keeps each agent's memories as versioned rows about people, rooms and situations, recalled on
@@ -80,7 +81,8 @@ export const ROWS: Row[] = [
     // GitHub Copilot cloud agent: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
     // (repository facts and personal preferences remembered across sessions).
     // Cursor Cloud Agents: https://cursor.com/docs/rules (rules people write, in every run, Cloud Agents among
-    // them; its memories address leads to rules) - in part.
+    // them; its memories address leads to rules; the journal of https://cursor.com/docs/agent-sdk/reference/memory.md
+    // belongs to bots built on its Agent SDK) - in part.
     // OpenHands: https://docs.openhands.dev/sdk/guides/persistent-memory.md (an opt-in memory that survives across
     // conversations).
     capability: "memory",

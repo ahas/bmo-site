@@ -32,7 +32,7 @@ export const ja: Messages = {
     shotAlt:
       "デモデータで描いた BMO コンソール：個人ルームでノートの貼り付けバグの修正を頼むと、BMO が #142 として起票し、あとでリリースされたと知らせます。横には完了・進行中・待機中の作業が並ぶ TODO ボード。",
     shotNote: "このページの画面はすべて、デモデータでページ内に描いたものです。",
-    checks: ["アカウント登録なし", "テレメトリなし", "手元のマシンで動作"],
+    checks: ["リリース前にテスト", "終わればルームに報告", "手元のマシンで動作"],
   },
   eyebrows: {
     difference: "違い",
@@ -213,7 +213,7 @@ export const ja: Messages = {
   },
   compare: {
     title: "ほかのエージェントチームと並べて",
-    lead: "Devin、GitHub Copilot cloud agent、Cursor Cloud Agents、OpenHands も、チャットや Issue から作業を受けて結果へ運びます。BMO が違うのは、依頼が来る場所と、作業が止まる場所です。Telegram、Discord、自前のコンソールで依頼を受け、プルリクエストで止まらずに、テストとデプロイを経て、依頼のあったルームへの報告まで進みます。",
+    lead: "Devin、GitHub Copilot cloud agent、Cursor Cloud Agents、OpenHands も、チャットや Issue から作業を受けて結果へ運びます。BMO が違うのは、依頼が来る場所と、コードの先を何が運ぶかです。Telegram、Discord、自前のコンソールで依頼を受け、すべての変更を自前のテストベッドがチェックとデプロイまで通し、そのうえで BMO が依頼のあったルームに報告します。",
     capability: "機能",
     bmo: "BMO",
     rows: {
@@ -226,11 +226,10 @@ export const ja: Messages = {
     },
     marks: { yes: "ドキュメントあり", partial: "一部", none: "見つからず" },
     notes: {
-      "finish.devin": "Devin はプルリクエストを開いたあと変更をテストして録画を送り、作った Web アプリを自分のマシンから配信します。リポジトリ自身のリリースをデプロイする記述は見つかりませんでした。",
       "finish.copilot": "Copilot はテストとリンターを回してプルリクエストを開き、マージできるまで失敗したワークフローに取り組めます。デプロイの記述は見つかりませんでした。",
       "finish.cursor": "Cursor のクラウドエージェントは自分のマシンでビルドとテストを行い、マージできるプルリクエストを渡します。デプロイの記述は見つかりませんでした。",
       "finish.openhands": "OpenHands のソフトウェアファクトリーは、GitHub の Issue をテストとレビュー済みのプルリクエストにしてマージします。デプロイの記述は見つかりませんでした。",
-      "memory.cursor": "Cursor のルールは人が書いた指示をすべての実行に入れます。エージェントが自分で保つ記憶は見つかりませんでした。",
+      "memory.cursor": "Cursor のルールは人が書いた指示をすべての実行に入れます。クラウドエージェントが自分で保つ記憶は見つかりませんでした。",
       "models.devin": "Devin はモデルを自分で選ぶか、タスクに応じて選ばせられます。プロバイダーが応えられないときに切り替える記述は見つかりませんでした。",
       "models.cursor": "Cursor は厳選したモデルから選ばせ、タスクに応じて振り分けます。プロバイダーが応えられないときに切り替える記述は見つかりませんでした。",
       "selfHost.devin": "Devin の Outposts はコマンドの実行とファイルの編集を自分のマシンで行いますが、エージェントのループは Devin のクラウドで動きます。",

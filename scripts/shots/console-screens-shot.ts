@@ -6,6 +6,7 @@
 import { chromium } from "playwright-core";
 
 import { OUT, ORIGIN, demoContext, shown, signedIn, swapTexts } from "./console";
+import { NOW } from "./demo";
 import { THEMES, localeOf } from "./locale";
 
 import type { BrowserContext, Page } from "playwright-core";

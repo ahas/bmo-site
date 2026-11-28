@@ -32,7 +32,7 @@ export const ko: Messages = {
     shotAlt:
       "데모 데이터로 그린 BMO 콘솔: 개인 대화방에서 노트 붙여넣기 버그를 고쳐 달라고 하자 BMO가 #142로 올리고, 나중에 라이브가 됐다고 알려 줍니다. 옆에는 완료·진행 중·대기 중인 일이 보이는 TODO 보드가 있습니다.",
     shotNote: "이 페이지의 모든 화면은 데모 데이터로 페이지 안에 그린 것입니다.",
-    checks: ["가입 없음", "원격 수집 없음", "내 머신에서 실행"],
+    checks: ["배포 전에 테스트", "끝나면 방에 보고", "내 머신에서 실행"],
   },
   eyebrows: {
     difference: "다른 점",
@@ -213,7 +213,7 @@ export const ko: Messages = {
   },
   compare: {
     title: "다른 에이전트 팀과 나란히",
-    lead: "Devin, GitHub Copilot cloud agent, Cursor Cloud Agents, OpenHands도 채팅이나 이슈로 일을 받아 결과까지 끌고 갑니다. BMO가 다른 건 요청이 들어오는 곳과 일이 멈추는 곳입니다. Telegram, Discord, 자체 콘솔에서 요청을 받고, PR에서 멈추지 않고 테스트와 배포를 거쳐, 요청한 방에 결과를 알리는 데까지 갑니다.",
+    lead: "Devin, GitHub Copilot cloud agent, Cursor Cloud Agents, OpenHands도 채팅이나 이슈로 일을 받아 결과까지 끌고 갑니다. BMO가 다른 건 요청이 들어오는 곳과, 코드 다음을 무엇이 맡느냐입니다. Telegram, Discord, 자체 콘솔에서 요청을 받고, 모든 변경을 자체 테스트베드가 검사와 배포까지 거치게 한 다음, BMO가 요청한 방에 결과를 알립니다.",
     capability: "기능",
     bmo: "BMO",
     rows: {
@@ -226,11 +226,10 @@ export const ko: Messages = {
     },
     marks: { yes: "문서에 있음", partial: "일부", none: "찾지 못함" },
     notes: {
-      "finish.devin": "Devin은 PR을 연 뒤 변경을 테스트하고 녹화를 보내며, 만든 웹 앱을 자기 머신에서 띄웁니다. 저장소 자체의 릴리스를 배포한다는 내용은 찾지 못했습니다.",
       "finish.copilot": "Copilot은 테스트와 린터를 돌리고 PR을 열며, 머지할 수 있을 때까지 실패한 워크플로를 고칠 수 있습니다. 배포에 대한 내용은 찾지 못했습니다.",
       "finish.cursor": "Cursor의 클라우드 에이전트는 자기 머신에서 빌드하고 테스트해 머지할 수 있는 PR을 넘깁니다. 배포에 대한 내용은 찾지 못했습니다.",
       "finish.openhands": "OpenHands의 소프트웨어 팩토리는 GitHub 이슈를 테스트와 리뷰를 거친 PR로 만들어 머지합니다. 배포에 대한 내용은 찾지 못했습니다.",
-      "memory.cursor": "Cursor의 규칙은 사람이 쓴 지시를 모든 실행에 넣습니다. 에이전트가 스스로 쌓는 기억은 찾지 못했습니다.",
+      "memory.cursor": "Cursor의 규칙은 사람이 쓴 지시를 모든 실행에 넣습니다. 클라우드 에이전트가 스스로 쌓는 기억은 찾지 못했습니다.",
       "models.devin": "Devin은 모델을 직접 고르거나 작업에 맞게 고르게 할 수 있습니다. 프로바이더가 응답할 수 없을 때 넘어간다는 내용은 찾지 못했습니다.",
       "models.cursor": "Cursor는 골라 둔 모델 가운데서 고르게 하고 작업에 맞게 라우팅합니다. 프로바이더가 응답할 수 없을 때 넘어간다는 내용은 찾지 못했습니다.",
       "selfHost.devin": "Devin의 Outposts는 명령 실행과 파일 수정을 내 머신에서 하지만, 에이전트의 판단은 Devin의 클라우드에서 돕니다.",

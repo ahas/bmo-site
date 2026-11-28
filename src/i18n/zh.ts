@@ -32,7 +32,7 @@ export const zh: Messages = {
     shotAlt:
       "用演示数据绘制的 BMO 控制台：在个人聊天室里请 BMO 修好笔记的粘贴问题，BMO 把它记为 #142，之后告诉你已经上线；旁边是列出已完成、进行中和等待中工作的 TODO 看板。",
     shotNote: "本页的每个界面都是用演示数据在页面中绘制的。",
-    checks: ["无需注册账号", "没有遥测", "在你自己的机器上运行"],
+    checks: ["上线前先测试", "完成后在聊天室汇报", "在你自己的机器上运行"],
   },
   eyebrows: {
     difference: "不同之处",
@@ -213,7 +213,7 @@ export const zh: Messages = {
   },
   compare: {
     title: "与其他智能体团队并排比较",
-    lead: "Devin、GitHub Copilot cloud agent、Cursor Cloud Agents 和 OpenHands 也从聊天或 issue 接手工作，并把它推向结果。BMO 的不同在于请求从哪里来、工作在哪里停：它在 Telegram、Discord 和自己的控制台里接收请求，不停在拉取请求，而是经过测试和部署，一直到回到聊天室报告结果。",
+    lead: "Devin、GitHub Copilot cloud agent、Cursor Cloud Agents 和 OpenHands 也从聊天或 issue 接手工作，并把它推向结果。BMO 的不同在于请求从哪里来，以及代码写好之后由谁接着推进：它在 Telegram、Discord 和自己的控制台里接收请求，由自己的测试台带每个改动走完检查和部署，然后 BMO 回到聊天室报告结果。",
     capability: "能力",
     bmo: "BMO",
     rows: {
@@ -226,11 +226,10 @@ export const zh: Messages = {
     },
     marks: { yes: "文档有述", partial: "部分", none: "未找到" },
     notes: {
-      "finish.devin": "Devin 在提交拉取请求后测试改动并发送录屏，还会在自己的机器上托管它构建的网页应用；未找到部署仓库自身发布版本的说明。",
       "finish.copilot": "Copilot 运行测试和代码检查，提交拉取请求，并可以处理失败的工作流直到可以合并；未找到部署的说明。",
       "finish.cursor": "Cursor 的云端智能体在自己的机器里构建和测试，交出可以合并的拉取请求；未找到部署的说明。",
       "finish.openhands": "OpenHands 的软件工厂把 GitHub issue 变成经过测试和审查的拉取请求并合并；未找到部署的说明。",
-      "memory.cursor": "Cursor 的规则把人写的指令带进每次运行；未找到智能体自己积累的记忆。",
+      "memory.cursor": "Cursor 的规则把人写的指令带进每次运行；未找到云端智能体自己积累的记忆。",
       "models.devin": "Devin 可以手动选择模型，或按任务自动挑选；未找到服务商无法响应时换用其他的说明。",
       "models.cursor": "Cursor 提供精选的模型并按任务路由；未找到服务商无法响应时换用其他的说明。",
       "selfHost.devin": "Devin 的 Outposts 在你的机器上执行命令和修改文件，而智能体的决策循环仍在 Devin 的云端。",
