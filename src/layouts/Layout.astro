@@ -6,6 +6,13 @@ import { LOCALES, messagesFor } from "../i18n";
 import { COFFEE_URL, GITHUB_OWNER_URL, LICENSE_URL, SITE_URL, SPONSOR_URL, STRUCTURE_URL, UMBRELLA_URL } from "../lib/site";
 import { shot } from "../lib/shots";
 import { SLOTS } from "../lib/slots";
+// The faces are served from the site itself: Mona Sans for every heading and line, JetBrains Mono for labels and
+// numbers, and a Noto Sans for the Korean, Japanese and Chinese glyphs, each fetched only for the characters a page holds.
+import "@fontsource-variable/mona-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/noto-sans-kr";
+import "@fontsource-variable/noto-sans-jp";
+import "@fontsource-variable/noto-sans-sc";
 import "../styles/global.css";
 
 import type { Locale } from "../i18n";

@@ -39,7 +39,7 @@ const PAGES = [
 
 const SCHEMES = ["dark", "light"] as const;
 
-const SECTIONS = ["#hero-title", "#new-title", "#how-title", "#features-title", "#screens-title", "#compare-title", "#start-title", "#download-title", "#repositories-title", "#closing-title"];
+const SECTIONS = ["#hero-title", "#difference-title", "#new-title", "#how-title", "#features-title", "#screens-title", "#compare-title", "#start-title", "#download-title", "#repositories-title", "#closing-title"];
 
 // The comparison's capabilities and the kinds of tool BMO is set beside, as src/lib/comparison.ts holds them.
 const CAPABILITIES = 8;
@@ -98,6 +98,12 @@ describe.skipIf(!ready)("the built pages", () => {
         }
 
         expect(await page.locator("#features .feature").count()).toBe(9);
+        // The story follows one request through its six steps, each with its words and a drawing of the console; the
+        // difference strikes three things through; the call to action stands over its reassurance.
+        expect(await page.locator("#how .story-step").count()).toBe(6);
+        expect(await page.locator("#how .story-step .mock").count()).toBe(6);
+        expect(await page.locator("#difference .struck li").count()).toBe(3);
+        expect(await page.locator(".hero .assurances li").count()).toBe(3);
         // What the release adds, every item with its words, and the two desktop apps, each with its words.
         expect(await page.locator("#new .feature").count()).toBe(10);
         for (const text of await page.locator("#new .feature p").allTextContents()) expect(text.trim().length).toBeGreaterThan(20);
@@ -189,6 +195,62 @@ describe.skipIf(!ready)("the built pages", () => {
         await page.context().close();
       }, 60_000);
     }
+  }
+
+  // On a phone the story's drawing follows its words and stays in the flow, and the call to action takes the whole
+  // width; on a desktop the drawing holds still beside its words while they scroll.
+  for (const width of [WIDTHS[0]!, WIDTHS[2]!]) {
+    test(`the story and the call to action at the ${width.name}'s width`, async () => {
+      const page = await opened(width, "/ko/");
+      const steps = await page.locator("#how .story-step").evaluateAll((all) =>
+        all.map((step) => {
+          const text = step.querySelector(".story-text")!.getBoundingClientRect();
+          const mock = step.querySelector(".mock")!;
+          const box = mock.getBoundingClientRect();
+          return { position: getComputedStyle(mock).position, textBottom: text.bottom, textRight: text.right, mockTop: box.top, mockLeft: box.left };
+        })
+      );
+
+      for (const step of steps) {
+        if (width.mobile) {
+          expect(step.position).toBe("static");
+          expect(step.mockTop).toBeGreaterThanOrEqual(step.textBottom);
+        } else {
+          expect(step.position).toBe("sticky");
+          expect(step.mockLeft).toBeGreaterThanOrEqual(step.textRight);
+        }
+      }
+
+      const button = await page.locator("#primary-download").boundingBox();
+      const column = await page.locator(".hero-title").boundingBox();
+
+      if (width.mobile) expect(Math.abs(button!.width - column!.width)).toBeLessThanOrEqual(1);
+      else expect(button!.width).toBeLessThan(column!.width / 2);
+      await page.context().close();
+    });
+  }
+
+  // Motion only adds: with the script off, or with it on before anything is scrolled to, every part stands drawn and
+  // fully opaque once the page's first entrance has played.
+  for (const javaScriptEnabled of [false, true]) {
+    test(`every part stands drawn without scrolling, the script ${javaScriptEnabled ? "on" : "off"}`, async () => {
+      const context = await browser.newContext({ viewport: WIDTHS[0]!.viewport, reducedMotion: "no-preference", javaScriptEnabled });
+      const page = await context.newPage();
+
+      await page.goto(`${site.origin}/`, { waitUntil: "load" });
+      await page.waitForTimeout(2000);
+      const faint = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("main *"))
+          .filter((element) => element.getBoundingClientRect().top > window.innerHeight)
+          .filter((element) => Number(getComputedStyle(element).opacity) < 1 && !element.closest("[aria-hidden=true]"))
+          .map((element) => element.tagName + "." + (element as HTMLElement).className)
+      );
+      const strikes = await page.locator(".struck-word").evaluateAll((words) => words.map((word) => getComputedStyle(word, "::after").transform));
+
+      expect(faint).toEqual([]);
+      for (const transform of strikes) expect(["none", "matrix(1, 0, 0, 1, 0, 0)"]).toContain(transform);
+      await context.close();
+    });
   }
 
   test("an unknown address answers with the not-found page", async () => {

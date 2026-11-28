@@ -1,0 +1,511 @@
+---
+import Logo from "./Logo.astro";
+import { messagesFor } from "../i18n";
+
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+// One request followed from the room to the release, a step a row: the step's words, and beside them a drawing of
+// what the console and the room show at that step. On a wide screen the drawing holds still while its words scroll
+// past; on a narrow one it follows its words. The drawings repeat the step's words, so a screen reader skips them.
+const { locale } = Astro.props;
+const t = messagesFor(locale);
+const m = t.how.mock;
+const total = String(t.how.steps.length).padStart(2, "0");
+const number = (index: number): string => String(index + 1).padStart(2, "0");
+// The bar's name over each step's drawing: the room where it is asked and answered, the session, the queue, the release.
+const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
+---
+
+<section id="how" class="section story" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{t.eyebrows.how}</p>
+      <h2 id="how-title" class="display">{t.how.title}</h2>
+      <p>{t.how.sub}</p>
+    </div>
+    <ol class="story-steps">
+      {
+        t.how.steps.map((step, index) => (
+          <li class="story-step" data-reveal>
+            <div class="story-text">
+              <span class="label-mono story-number">{number(index)}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+              <p class="story-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                {step.note}
+              </p>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar">
+                <span class="label-mono">
+                  {number(index)} / {total}
+                </span>
+                <span class="mock-title">{titles[index]}</span>
+                <span class="mock-progress" style={`--progress: ${(index + 1) / t.how.steps.length}`} />
+              </div>
+              <div class="mock-body">
+                {index === 0 && (
+                  <>
+                    <div class="bubble bubble-you pop">{m.request}</div>
+                    <div class="from">{m.you}</div>
+                    <div class="typing pop" style="--delay: 0.5s">
+                      <Logo size={22} />
+                      <span class="dots">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    </div>
+                  </>
+                )}
+                {index === 1 && (
+                  <>
+                    <div class="bubble bubble-you">{m.request}</div>
+                    <div class="bubble-row pop">
+                      <Logo size={22} />
+                      <div class="bubble bubble-bmo">{m.filed}</div>
+                    </div>
+                    <div class="item pop" style="--delay: 0.35s">
+                      <div class="item-head">
+                        <span class="chip mono">#142</span>
+                        <span class="pill">{m.waiting}</span>
+                      </div>
+                      <strong>{m.item}</strong>
+                      <span class="item-brief">{m.brief}</span>
+                    </div>
+                  </>
+                )}
+                {index === 2 && (
+                  <>
+                    <div class="item-head">
+                      <span class="chip mono">bmo-note · {m.checkout}</span>
+                      <span class="pill pill-live">
+                        <span class="pulse" />
+                        {m.running}
+                      </span>
+                    </div>
+                    <ul class="log">
+                      {m.log.map((line, row) => (
+                        <li class="pop" style={`--delay: ${0.15 + row * 0.35}s`}>
+                          <span class:list={["log-mark", row === m.log.length - 1 && "log-mark-now"]} />
+                          {line}
+                          {row === m.log.length - 1 && <span class="caret" />}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {index === 3 && (
+                  <ul class="checks-list">
+                    {m.checks.map((check, row) => (
+                      <li class="pop" style={`--delay: ${0.15 + row * 0.3}s`}>
+                        <span>{check}</span>
+                        <span class="pill pill-ok">✓ {m.passed}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {index === 4 && (
+                  <>
+                    <div class="release-row">
+                      <span class="chip mono">bmo-note</span>
+                      <span class="pill pill-ok pop" style="--delay: 0.5s">
+                        <span class="pulse" />
+                        {m.live}
+                      </span>
+                    </div>
+                    <div class="health">
+                      <span>{m.health}</span>
+                      <span class="health-bar">
+                        <span />
+                      </span>
+                      <span class="mono health-word">{m.ready}</span>
+                    </div>
+                  </>
+                )}
+                {index === 5 && (
+                  <>
+                    <div class="bubble bubble-you faded">{m.request}</div>
+                    <div class="bubble-row pop">
+                      <Logo size={22} />
+                      <div class="bubble bubble-bmo">{m.shipped}</div>
+                    </div>
+                    <div class="item item-done pop" style="--delay: 0.35s">
+                      <div class="item-head">
+                        <span class="chip mono">#142</span>
+                        <span class="pill pill-ok">✓ {m.done}</span>
+                      </div>
+                      <strong>{m.item}</strong>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .story-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 64px;
+  }
+
+  .story-step {
+    display: grid;
+    gap: 24px;
+  }
+
+  .story-text h3 {
+    margin-top: 10px;
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 760;
+    letter-spacing: -0.03em;
+  }
+
+  .story-text p {
+    margin-top: 12px;
+    max-width: 460px;
+    color: var(--muted);
+    font-size: 16.5px;
+  }
+
+  .story-text .story-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--faint);
+    font-size: 14px;
+  }
+
+  .story-note svg {
+    flex: none;
+    color: var(--accent);
+  }
+
+  /* The drawing of the product at the step: a panel ringed by a hairline. */
+  .mock {
+    border-radius: var(--radius-lg);
+    background: var(--bg-raised);
+    box-shadow:
+      0 0 0 1px var(--ring),
+      0 30px 60px -40px var(--shadow);
+    overflow: hidden;
+    font-size: 14.5px;
+  }
+
+  .mock-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mock-title {
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mock-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: calc(var(--progress) * 100%);
+    background: var(--accent);
+  }
+
+  .mock-body {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 20px 18px 22px;
+  }
+
+  .bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    line-height: 1.45;
+  }
+
+  .bubble-you {
+    justify-self: end;
+    border-bottom-right-radius: 4px;
+    background: var(--tint-strong);
+    color: var(--text);
+  }
+
+  .bubble-bmo {
+    border-bottom-left-radius: 4px;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--ring);
+  }
+
+  .bubble-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .bubble-row :global(.logo),
+  .typing :global(.logo) {
+    flex: none;
+  }
+
+  .from {
+    justify-self: end;
+    margin-top: -6px;
+    color: var(--faint);
+    font-size: 12.5px;
+  }
+
+  .faded {
+    opacity: 0.7;
+  }
+
+  .typing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dots {
+    display: inline-flex;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--ring);
+  }
+
+  .dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .item {
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--ring);
+  }
+
+  .item-head,
+  .release-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .item-brief {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .log,
+  .checks-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .log li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--ring);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  .log-mark {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .log-mark-now {
+    background: transparent;
+    box-shadow: 0 0 0 2px var(--accent) inset;
+  }
+
+  .caret {
+    width: 7px;
+    height: 15px;
+    background: var(--accent);
+  }
+
+  .checks-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--ring);
+  }
+
+  .health {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--ring);
+  }
+
+  .health-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .health-bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+
+  .health-word {
+    color: var(--accent);
+    font-size: 13px;
+  }
+
+  /* Mono spaces stand wide between Korean, Japanese and Chinese words, so their log lines keep the text face. */
+  :is(:lang(ko), :lang(ja), :lang(zh)) :is(.log li, .health-word) {
+    font-family: var(--font);
+  }
+
+  /* Wide enough for two columns: each row stands taller than the window's middle, and its drawing holds still beside
+     its words until the next row takes over. */
+  @media (min-width: 1000px) {
+    .story-steps {
+      gap: 0;
+    }
+
+    .story-step {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 72px;
+      align-items: start;
+      min-height: min(78vh, 720px);
+      padding-bottom: 64px;
+    }
+
+    .story-text {
+      padding-top: 40px;
+    }
+
+    .mock {
+      position: sticky;
+      top: 112px;
+    }
+
+    .mock-body {
+      min-height: 300px;
+    }
+  }
+
+  /* With the script, the step in the window's middle is the current one and the others step back. */
+  @media (prefers-reduced-motion: no-preference) {
+    .story-text h3,
+    .story-text p,
+    .mock {
+      transition:
+        color 0.5s var(--ease),
+        opacity 0.5s var(--ease);
+    }
+
+    :global(.motion) .story-step:not(.is-current) .story-text h3 {
+      color: var(--muted);
+    }
+
+    :global(.motion) .story-step.is-in .pop {
+      animation: pop 0.6s var(--ease) both;
+      animation-delay: var(--delay, 0s);
+    }
+
+    :global(.motion) .story-step.is-in .health-bar span {
+      animation: fill 1.2s var(--ease) both;
+    }
+
+    :global(.motion) .dots i {
+      animation: blink 1.2s ease-in-out infinite;
+    }
+
+    :global(.motion) .dots i:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    :global(.motion) .dots i:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    :global(.motion) .caret {
+      animation: blink 1s steps(2, start) infinite;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.3;
+    }
+  }
+</style>

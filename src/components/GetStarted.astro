@@ -1,4 +1,5 @@
 ---
+import { messagesFor } from "../i18n";
 import { START } from "../i18n/start";
 import { RUNBOOK_PAGE_URL } from "../lib/runbook";
 
@@ -13,12 +14,14 @@ interface Props {
 // a machine without systemd, and the All-in-One desktop app.
 const { locale } = Astro.props;
 const words = START[locale];
+const eyebrow = messagesFor(locale).eyebrows.start;
 ---
 
 <section id="start" class="section" aria-labelledby="start-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="start-title">{words.title}</h2>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id="start-title" class="display">{words.title}</h2>
       <p>{words.sub}</p>
     </div>
     <figure class="start-line">
@@ -56,9 +59,9 @@ const words = START[locale];
   .start-line pre {
     margin: 0;
     padding: 16px 18px;
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    background: var(--bg);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    box-shadow: 0 0 0 1px var(--ring);
     font-family: var(--mono);
     font-size: 15px;
     white-space: pre-wrap;
@@ -83,9 +86,10 @@ const words = START[locale];
   .start-presets li {
     display: grid;
     gap: 4px;
-    padding: 14px 16px;
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    box-shadow: 0 0 0 1px var(--ring);
   }
 
   .start-presets span {

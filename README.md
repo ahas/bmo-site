@@ -3,10 +3,12 @@
 # bmo-site
 
 The BMO project's website, served at https://bmo.ahas.io: one landing page in English at `/`, Korean at `/ko/`,
-Japanese at `/ja/` and Simplified Chinese at `/zh/`, with the product's story, the console's screens, how BMO compares with the kinds of tool it is weighed against, the
+Japanese at `/ja/` and Simplified Chinese at `/zh/`, with the product's story, what sets it apart, a request followed from a chat room to a release step by step, the console's screens, how BMO compares with the kinds of tool it is weighed against, the
 what the release adds, the two desktop apps' downloads and the list of public repositories. The pages stand dark, and light where the reader's
 system asks for light. It is a static site built with [Astro](https://astro.build); nothing runs on a server and the pages
-ship no framework and no script to the browser.
+ship no framework to the browser. The faces (Mona Sans, JetBrains Mono, and Noto Sans for Korean, Japanese and
+Chinese) are npm packages the build serves from the site itself. The little script a page carries is inline and
+optional: it only adds motion where the reader allows it, and every part of the page stands drawn without it.
 
 ## Build and preview
 
@@ -38,7 +40,9 @@ the check does read to imports inside this repository.
 and 390 pixels wide, in the dark colour scheme and the light one: every key section stands with its heading, every
 picture loads, carries alternative text and is a capture in the page's own capture language and colour scheme, the
 comparison holds a row for every capability with every mark and footnote, the language menu reaches every version, nothing reaches past the window's right edge, and an unknown address
-answers with the not-found page. It needs the Chromium build `playwright-core` pins, and skips where it is missing.
+answers with the not-found page. The story holds its six steps, each drawing beside its words on a desktop and below
+them on a phone, where the call to action takes the whole width; every part stands opaque before it is scrolled to,
+with the script and without it; and every language holds the same lists at the same length. It needs the Chromium build `playwright-core` pins, and skips where it is missing.
 
 ## Deploying
 
@@ -58,6 +62,7 @@ the host serves.
 |---|---|
 | `src/pages/` | The English page, the Korean page under `ko/`, the not-found page and the sitemap |
 | `src/components/Home.astro` | Every section of the landing page, in the words of one language |
+| `src/components/Difference.astro`, `Story.astro` | The struck-through difference, and the request followed step by step with its drawings |
 | `src/layouts/Layout.astro` | The document head, the navigation and the footer |
 | `src/i18n/` | The words of the site, `en.ts`, `ko.ts`, `ja.ts` and `zh.ts` in one shape |
 | `src/lib/` | The addresses, the release read and the list of public repositories |
@@ -66,7 +71,7 @@ the host serves.
 | `scripts/shots/` | The capture scripts the screenshots were taken with |
 | `scripts/deploy/` | The deployment's check that the site's address serves the release's build |
 | `testbed.toml` | How the testbed checks, tests, builds and deploys the site |
-| `tests/` | The browser test of the built pages |
+| `tests/` | The browser test of the built pages, and the messages held to one shape |
 
 ## Screenshots
 

@@ -1,0 +1,160 @@
+---
+import { messagesFor } from "../i18n";
+
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+// What BMO is not, struck through, then what it is, and the three things that hold for every unit beneath.
+const { locale } = Astro.props;
+const t = messagesFor(locale);
+---
+
+<section id="difference" class="section difference" aria-labelledby="difference-title">
+  <div class="container">
+    <p class="eyebrow">{t.eyebrows.difference}</p>
+    <ul class="struck" data-reveal>
+      {
+        t.difference.struck.map((phrase) => (
+          <li>
+            <s>
+              {phrase.split(" ").map((word) => (
+                <span class="struck-word">{word}</span>
+              ))}
+            </s>
+          </li>
+        ))
+      }
+    </ul>
+    <h2 id="difference-title" class="difference-line display">
+      {t.difference.lines.map((line) => <span>{line}</span>)}
+    </h2>
+    <ul class="values">
+      {
+        t.values.map((value, index) => (
+          <li class="value">
+            <span class="label-mono">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{value.title}</h3>
+            <p>{value.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .struck {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.06em;
+    font-family: var(--font);
+    font-size: clamp(40px, 9vw, 112px);
+    font-weight: 780;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: var(--faint);
+  }
+
+  .struck s {
+    text-decoration: none;
+  }
+
+  /* Each word carries its own line, so a phrase that wraps on a narrow screen is struck on every line it takes. */
+  .struck-word {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .struck-word + .struck-word {
+    margin-left: 0.24em;
+  }
+
+  .struck-word::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 52%;
+    height: max(4px, 0.075em);
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 18px var(--glow);
+    transform-origin: left center;
+  }
+
+  .struck-word + .struck-word::after {
+    left: -0.24em;
+  }
+
+  .difference-line {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    font-size: clamp(36px, 6vw, 72px);
+  }
+
+  .difference-line span {
+    display: block;
+  }
+
+  .values {
+    list-style: none;
+    margin: 48px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: 1fr;
+  }
+
+  .value {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .value h3 {
+    margin-top: 10px;
+    font-size: 20px;
+  }
+
+  .value p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+
+  @media (min-width: 760px) {
+    .values {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.motion) .struck.is-in .struck-word::after {
+      animation: strike 0.9s var(--ease) both;
+    }
+
+    :global(.motion) .struck.is-in li:nth-child(2) .struck-word::after {
+      animation-delay: 0.15s;
+    }
+
+    :global(.motion) .struck.is-in li:nth-child(3) .struck-word::after {
+      animation-delay: 0.3s;
+    }
+  }
+
+  @keyframes strike {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>
