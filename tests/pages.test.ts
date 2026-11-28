@@ -251,6 +251,17 @@ describe.skipIf(!ready)("the built pages", () => {
           expect(now[index]!.mockTop).toBeGreaterThanOrEqual(0);
           expect(now[index]!.mockBottom).toBeLessThanOrEqual(width.viewport.height);
         }
+
+        // Scrolled down until the third step's words just reach the middle, then back up until only the second's
+        // stand there: the second step is current again.
+        const third = await page.locator("#how .story-text").nth(2).evaluate((text) => text.getBoundingClientRect().top + window.scrollY);
+        const middleOf = width.viewport.height / 2;
+
+        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), third - middleOf + 20);
+        await page.waitForTimeout(250);
+        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), third - middleOf - 140);
+        await page.waitForTimeout(250);
+        expect((await layout()).flatMap((step, at) => (step.shown ? [at] : []))).toEqual([1]);
       }
 
       const button = await page.locator("#primary-download").boundingBox();
