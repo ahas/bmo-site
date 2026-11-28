@@ -1,144 +1,130 @@
-// The comparison of BMO with the kinds of tool a reader may weigh it against, as the home page's matrix shows it.
-// Each kind is judged by two named examples, from their own official sites and documents as read in November 2026.
-// A mark says what those documents state, never what a tool lacks:
-// - "yes": both examples document the capability;
-// - "partial": one of them does, or both do only in part, and a footnote says which;
-// - "none": neither example's official documents were found to describe it.
-// BMO's column rests on its public repositories' READMEs and documents (bmo, bmo-receiver, bmo-telegram,
-// bmo-discord, bmo-brain, bmo-job, bmo-agency, bmo-testbed, bmo-arbiter, bmo-voice, bmo-research, bmo-calendar,
-// bmo-note, bmo-drive, bmo-mail, bmo-artifact, bmo-remote). The words of each row, kind and footnote are in
-// src/i18n/, under `compare`.
+// The comparison of BMO with the agent products that, like it, take work from a chat or an issue and carry it
+// toward a result, as the home page's matrix shows it: one column a product, each judged by its own official
+// documentation as read on 28 November 2026. The models and coding agents BMO runs on are no column of it.
+// A mark says what those documents state, never what a product lacks:
+// - "yes": its documents describe the capability;
+// - "partial": they describe part of it, and a footnote says which part;
+// - "none": its documents were not found to describe it.
+// BMO's column rests on its public repositories' READMEs and documents (bmo-receiver, bmo-telegram, bmo-discord,
+// bmo-web, bmo-job, bmo-agency, bmo-testbed, bmo-brain). The words of each row and footnote are in src/i18n/, under
+// `compare`.
 
 export type Mark = "yes" | "partial" | "none";
 
-export type Kind = "hosted" | "chatUi" | "framework" | "coding" | "workflow";
+export type Product = "devin" | "copilot" | "cursor" | "openhands";
 
-export type Capability = "selfHost" | "chatApps" | "memory" | "shipping" | "localGpu" | "voice" | "desk" | "research";
+export type Capability = "requests" | "finish" | "memory" | "team" | "models" | "selfHost";
 
-export const KINDS: Kind[] = ["hosted", "chatUi", "framework", "coding", "workflow"];
+export const PRODUCTS: Product[] = ["devin", "copilot", "cursor", "openhands"];
 
-/** The examples each kind is judged by; product names, the same in every language. */
-export const EXAMPLES: Record<Kind, string> = {
-  hosted: "ChatGPT, Claude.ai",
-  chatUi: "Open WebUI, LibreChat",
-  framework: "Letta, AutoGPT",
-  coding: "OpenHands, Devin",
-  workflow: "n8n, Dify",
+/** Each product by the name its own site gives it, the same in every language. */
+export const NAMES: Record<Product, string> = {
+  devin: "Devin",
+  copilot: "GitHub Copilot cloud agent",
+  cursor: "Cursor Cloud Agents",
+  openhands: "OpenHands",
 };
 
 export interface Row {
   capability: Capability;
-  others: Record<Kind, Mark>;
+  others: Record<Product, Mark>;
+  /** Where a row's answer is a list of products' names, each product's, shown under its mark. */
+  via?: Record<Product, string>;
 }
 
 export const ROWS: Row[] = [
   {
-    // BMO: every unit is its own repository, run on the owner's machines; MIT apart from bmo-note's server and
-    // native packages (README of bmo and of bmo-site).
-    // ChatGPT, Claude.ai: no self-hosting found in https://help.openai.com or https://support.claude.com.
-    // Open WebUI: https://docs.openwebui.com/license (BSD-3-Clause up to v0.6.5, a branding clause after).
-    // LibreChat: https://github.com/danny-avila/LibreChat (MIT, "open-source for self-hosting").
-    // Letta: https://docs.letta.com/self-hosting ("run entirely on infrastructure you control"; Apache-2.0).
-    // AutoGPT: https://github.com/Significant-Gravitas/AutoGPT ("Run AutoGPT on your own infrastructure").
-    // OpenHands: https://github.com/All-Hands-AI/OpenHands (MIT; runs locally, in Docker or on VMs).
-    // Devin: https://docs.devin.ai/cloud/outposts/overview (commands and edits on the customer's machines; the
-    // agent itself stays in Devin's cloud) - in part.
-    // n8n: https://github.com/n8n-io/n8n (self-hosted, Sustainable Use License).
-    // Dify: https://github.com/langgenius/dify (self-hosted, Dify Open Source License).
-    capability: "selfHost",
-    others: { hosted: "none", chatUi: "yes", framework: "yes", coding: "partial", workflow: "yes" },
+    // BMO: bmo-telegram and bmo-discord are chat providers of the one receiver, and the console of bmo-web is a
+    // room of its own.
+    // Devin: https://docs.devin.ai/integrations/overview (sessions started from Slack and Microsoft Teams by tagging
+    // @Devin, from Jira and Linear tickets, and from a pull request by commenting /devin).
+    // GitHub Copilot cloud agent: https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/about-copilot-integrations
+    // (Microsoft Teams, Slack, Linear, Azure Boards and Jira) and
+    // https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model (an issue
+    // assigned to Copilot on GitHub).
+    // Cursor Cloud Agents: https://cursor.com/docs/cloud-agent (Slack, Microsoft Teams, Jira, Linear, and @cursor on a
+    // GitHub pull request or issue).
+    // OpenHands: https://docs.openhands.dev/llms.txt (GitHub issues through its software factory, the Slack app and
+    // the Jira Cloud integration of OpenHands Cloud, Microsoft Teams channel commands for automations).
+    capability: "requests",
+    others: { devin: "yes", copilot: "yes", cursor: "yes", openhands: "yes" },
+    via: {
+      devin: "Slack, Microsoft Teams, Jira, Linear, GitHub",
+      copilot: "GitHub, Slack, Microsoft Teams, Jira, Linear, Azure Boards",
+      cursor: "Slack, Microsoft Teams, Jira, Linear, GitHub",
+      openhands: "GitHub, Slack, Jira, Microsoft Teams",
+    },
   },
   {
-    // BMO: bmo-telegram and bmo-discord are chat providers of the one receiver; the console is a room too.
-    // Claude.ai: https://code.claude.com/docs/en/channels (Telegram and Discord through Claude Code channels, a
-    // research preview, not the claude.ai chat) - in part; ChatGPT: none found.
-    // Open WebUI: https://docs.openwebui.com (only a community integration found); LibreChat:
-    // https://www.librechat.ai/docs/features/agent_channels (Slack only).
-    // Letta: https://docs.letta.com/configuration/channels (Telegram and Discord, local backend only);
-    // AutoGPT: https://agpt.co/docs/integrations/block-integrations/discord (Discord blocks) - in part.
-    // OpenHands: https://docs.openhands.dev/enterprise/integrations/overview (Slack); Devin:
-    // https://docs.devin.ai/integrations/overview (Slack, Microsoft Teams).
-    // n8n: https://docs.n8n.io/changelog (2.40: one agent connected to Slack, Telegram, Linear or Discord);
-    // Dify: none found.
-    capability: "chatApps",
-    others: { hosted: "partial", chatUi: "none", framework: "partial", coding: "none", workflow: "partial" },
+    // BMO: a request becomes a bmo-job item; bmo-agency runs a worker in the repository's checkout; bmo-testbed runs
+    // the checks and deploys a release once its health check answers; the supervisor tells the room.
+    // Devin: https://docs.devin.ai/_llms/en/cloud.txt (Testing & Video Recordings: tests a change end to end after
+    // opening a pull request and sends a recording) and https://docs.devin.ai/product-guides/devin-apps (web apps
+    // served from Devin's own machine) - in part.
+    // GitHub Copilot cloud agent: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
+    // (runs tests and linters, opens one pull request a task, Agent Merge works on failed workflows and conflicts) -
+    // in part.
+    // Cursor Cloud Agents: https://cursor.com/docs/cloud-agent (build and test in their own machine, merge-ready
+    // pull requests) - in part.
+    // OpenHands: https://docs.openhands.dev/openhands/usage/use-cases/software-factory.md (a GitHub issue to a
+    // tested, reviewed pull request, merged when acceptance checks pass) - in part.
+    // None of the four was found to document deploying a repository's own release.
+    capability: "finish",
+    others: { devin: "partial", copilot: "partial", cursor: "partial", openhands: "partial" },
   },
   {
-    // BMO: bmo-brain keeps each agent's memories as versioned rows about people, rooms and situations, with a
-    // person's sheet and a screen to set them right (docs/design.md of bmo-brain).
-    // ChatGPT: https://help.openai.com/en/articles/8590148-memory-faq; Claude.ai:
-    // https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context.
-    // Open WebUI: https://docs.openwebui.com/features/chat-conversations/memory/; LibreChat:
-    // https://www.librechat.ai/docs/features/memory.
-    // Letta: https://docs.letta.com/concepts/stateful-agents; AutoGPT: https://agpt.co/integrations/built-in/
-    // (a key-value store across runs, not a memory of conversations) - in part.
-    // Devin: https://docs.devin.ai/product-guides/memory; OpenHands: none found.
-    // n8n: https://docs.n8n.io/changelog (agents with memory); Dify:
-    // https://docs.dify.ai/en/self-host/use-dify/nodes/llm (memory does not persist between conversations).
+    // BMO: bmo-brain keeps each agent's memories as versioned rows about people, rooms and situations, recalled on
+    // every turn and run.
+    // Devin: https://docs.devin.ai/product-guides/memory (preferences, corrections and lessons carried into later
+    // sessions).
+    // GitHub Copilot cloud agent: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+    // (repository facts and personal preferences remembered across sessions).
+    // Cursor Cloud Agents: https://cursor.com/docs/rules (rules people write, in every run, Cloud Agents among
+    // them; its memories address leads to rules) - in part.
+    // OpenHands: https://docs.openhands.dev/sdk/guides/persistent-memory.md (an opt-in memory that survives across
+    // conversations).
     capability: "memory",
-    others: { hosted: "yes", chatUi: "yes", framework: "partial", coding: "partial", workflow: "partial" },
+    others: { devin: "yes", copilot: "yes", cursor: "partial", openhands: "yes" },
   },
   {
-    // BMO: a request becomes a bmo-job item; bmo-agency runs a Claude Code or Codex worker in the repository's
-    // checkout; bmo-testbed runs the checks and the suite and deploys a release once its health check answers.
-    // ChatGPT: https://learn.chatgpt.com/docs/cloud (Codex opens a pull request); Claude.ai:
-    // https://code.claude.com/docs/en/overview (Claude Code opens pull requests) - neither documents deploying.
-    // Open WebUI: https://docs.openwebui.com/features/ (a terminal for the model, no repository flow); LibreChat:
-    // https://www.librechat.ai/docs/features (a code sandbox) - none.
-    // AutoGPT: https://agpt.co/integrations/github/ (blocks that open pull requests) - in part; Letta: none found.
-    // Devin: https://docs.devin.ai/product-guides/deployment-capabilities (pull requests and deployed apps);
-    // OpenHands: https://docs.openhands.dev/openhands/usage/use-cases/daily-workflow (edits and runs checks).
-    // n8n, Dify: none found.
-    capability: "shipping",
-    others: { hosted: "partial", chatUi: "none", framework: "partial", coding: "partial", workflow: "none" },
+    // BMO: a supervisor in the room files the work, and bmo-agency runs it on the agents of a role - worker, builder,
+    // scout and the rest - each its own seat (docs/supervisors.md, docs/role-agents.md of bmo-agency).
+    // Devin: https://docs.devin.ai/_llms/en/cloud.txt (Devin Bots plan the work and start Devin sessions; Devin
+    // orchestrates managed sessions in parallel).
+    // GitHub Copilot cloud agent: https://docs.github.com/en/copilot/concepts/customizations/custom-agents (custom
+    // agents as specialist roles, a main agent delegating to subagents).
+    // Cursor Cloud Agents: https://cursor.com/docs/subagents (subagents with their own prompts, tools and models,
+    // in Cloud Agents too).
+    // OpenHands: https://docs.openhands.dev/llms.txt (the SDK's sub-agents; the software factory's triage,
+    // developer, reviewer and watchdog).
+    capability: "team",
+    others: { devin: "yes", copilot: "yes", cursor: "yes", openhands: "yes" },
   },
   {
-    // BMO: bmo-arbiter shares the GPU nodes' cards among the engines, for local text, vision (bmo-eye) and speech
-    // (bmo-voice).
-    // ChatGPT, Claude.ai: none found.
-    // Open WebUI: https://docs.openwebui.com/features/ (Ollama); LibreChat: https://www.librechat.ai/docs (Ollama).
-    // Letta: https://docs.letta.com/self-hosting (Ollama, LM Studio, llama.cpp); AutoGPT:
-    // https://agpt.co/docs/platform/ollama.
-    // OpenHands: https://docs.openhands.dev/openhands/usage/llms/local-llms; Devin: none found.
-    // n8n: https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatollama/;
-    // Dify: https://docs.dify.ai/en/self-host/use-dify/nodes/llm (Ollama, LocalAI, Xinference).
-    capability: "localGpu",
-    others: { hosted: "none", chatUi: "yes", framework: "yes", coding: "partial", workflow: "yes" },
+    // BMO: every agent names its provider and model, and fallback roads asked in order where its own cannot answer
+    // for a clear reason: switched off, no credential, its balance spent, signed out, or at a limit
+    // (docs/role-agents.md of bmo-agency, 「An agent's fallback roads」).
+    // Devin: https://docs.devin.ai/cli/adaptive.md (a model chosen with /model, or Adaptive routing by task) - in part.
+    // GitHub Copilot cloud agent: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model
+    // and https://docs.github.com/en/copilot/concepts/models/auto-model-selection (Auto chooses by real-time system
+    // health and availability).
+    // Cursor Cloud Agents: https://cursor.com/docs/cloud-agent and https://cursor.com/docs/cursor-router (a curated
+    // selection of models, Auto routing by task) - in part.
+    // OpenHands: https://docs.openhands.dev/sdk/guides/llm-fallback.md (alternate models tried when the primary
+    // fails with a transient error).
+    capability: "models",
+    others: { devin: "partial", copilot: "yes", cursor: "partial", openhands: "yes" },
   },
   {
-    // BMO: bmo-voice speaks with trained voices on the voice nodes and keeps a room's spoken briefings.
-    // ChatGPT: https://help.openai.com/en/articles/8400625-voice-mode-faq; Claude.ai:
-    // https://support.claude.com/en/articles/11101966-using-voice-mode.
-    // Open WebUI: https://docs.openwebui.com/features/; LibreChat:
-    // https://www.librechat.ai/docs/configuration/stt_tts.
-    // Letta, AutoGPT, OpenHands: none found; Devin: https://docs.devin.ai/release-notes/2025 (voice input only).
-    // Dify: https://docs.dify.ai/en/cloud/use-dify/build/additional-features (text to speech); n8n: none found.
-    capability: "voice",
-    others: { hosted: "yes", chatUi: "yes", framework: "none", coding: "none", workflow: "partial" },
-  },
-  {
-    // BMO: bmo-calendar, bmo-note, bmo-drive, bmo-mail, bmo-artifact and bmo-remote each bring a screen into the
-    // one console.
-    // ChatGPT: https://help.openai.com/en/articles/20001052-library (a library of files); Claude.ai:
-    // https://support.claude.com/en/articles/10166901-use-google-workspace-connectors (connectors to Google's
-    // apps, none of its own) - in part.
-    // Open WebUI: https://docs.openwebui.com/features/ (notes and a file browser) - in part; LibreChat: none found.
-    // Letta, AutoGPT, OpenHands, Devin: none found. n8n: https://docs.n8n.io/advanced-ai/chat-hub/ (a chat hub);
-    // Dify: none found.
-    capability: "desk",
-    others: { hosted: "partial", chatUi: "partial", framework: "none", coding: "none", workflow: "none" },
-  },
-  {
-    // BMO: bmo-research runs research by category and on request and files each run as a bmo-artifact document.
-    // ChatGPT: https://help.openai.com/en/articles/10500283-deep-research-faq; Claude.ai:
-    // https://support.claude.com/en/articles/11095361-use-research-on-claude.
-    // Open WebUI: https://docs.openwebui.com/features/chat-conversations/web-search/agentic-search/ (research by
-    // repeated searches, no report mode) - in part; LibreChat: web search only.
-    // Letta, AutoGPT, OpenHands: none found. Devin: https://docs.devin.ai/release-notes/2025 (Deep Research over
-    // the repository) - in part.
-    // Dify: https://dify.ai/blog/deepresearch-building-a-research-automation-app-with-dify (a template) - in part;
-    // n8n: none found.
-    capability: "research",
-    others: { hosted: "yes", chatUi: "partial", framework: "none", coding: "partial", workflow: "partial" },
+    // BMO: every unit is its own MIT-licensed repository, run on the owner's machines (README of bmo).
+    // Devin: https://docs.devin.ai/cloud/outposts/overview.md (commands, edits and repository access on your
+    // machines; the agent loop stays in Devin's cloud) - in part.
+    // GitHub Copilot cloud agent: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
+    // (GitHub Actions sessions on self-hosted runners) - in part.
+    // Cursor Cloud Agents: https://cursor.com/docs/cloud-agent (Self-Hosted Machines for tool execution) - in part.
+    // OpenHands: https://docs.openhands.dev/llms.txt (self-hosted installation; OpenHands Enterprise on your own
+    // infrastructure).
+    capability: "selfHost",
+    others: { devin: "partial", copilot: "partial", cursor: "partial", openhands: "yes" },
   },
 ];

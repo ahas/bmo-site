@@ -1,0 +1,126 @@
+---
+import Frame from "./Frame.astro";
+import { messagesFor } from "../../i18n";
+
+import type { Locale } from "../../i18n";
+
+// The agency's roles: each role with its tool bundle and how many of its seats run now, a bar beside the count.
+
+interface Props {
+  locale: Locale;
+  /** The words a screen reader reads for the whole drawing. */
+  label: string;
+}
+
+const { locale, label } = Astro.props;
+const a = messagesFor(locale).console.agents;
+const running = (busy: number, total: number): string => a.running.replace("{busy}", String(busy)).replace("{total}", String(total));
+---
+
+<Frame label={label} title={a.title}>
+  <div class="agents">
+    <div class="c-row agents-tabs">
+      {a.tabs.map((tab, index) => <span class:list={["agents-tab", index === 0 && "agents-tab-on"]}>{tab}</span>)}
+    </div>
+    <div class="agents-table">
+      <div class="agents-line c-head">
+        {a.head.map((cell) => <span class="c-clip">{cell}</span>)}
+      </div>
+      {
+        a.rows.map((row, index) => (
+          <div class="agents-line pop" style={`--delay: ${0.1 + index * 0.12}s`}>
+            <span class="mono">{row.role}</span>
+            <span class="c-clip">
+              <span class="chip">{row.bundle}</span>
+            </span>
+            <span class="agents-seats">
+              <span class="c-row">
+                {row.busy > 0 && <span class="pulse agents-pulse" />}
+                <span class:list={["c-clip", row.busy === 0 && "c-faint"]}>{running(row.busy, row.total)}</span>
+              </span>
+              <span class="agents-bar" style={`--load: ${row.busy / row.total}`}>
+                <span />
+              </span>
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Frame>
+
+<style>
+  .agents {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .agents-tabs {
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  .agents-tab {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .agents-tab-on {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 0 0 1px var(--ring);
+  }
+
+  .agents-table {
+    display: grid;
+  }
+
+  .agents-line {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .agents-line:last-child {
+    border-bottom: 0;
+  }
+
+  /* A bundle's name narrower than its column ends in an ellipsis rather than a cut. */
+  .agents-line .chip {
+    max-width: 100%;
+    vertical-align: middle;
+  }
+
+  .agents-seats {
+    display: grid;
+    gap: 6px;
+  }
+
+  .agents-seats .c-row {
+    gap: 8px;
+  }
+
+  .agents-pulse {
+    color: var(--accent);
+  }
+
+  .agents-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .agents-bar span {
+    display: block;
+    width: calc(var(--load) * 100%);
+    height: 100%;
+    background: var(--accent);
+  }
+</style>

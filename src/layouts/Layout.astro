@@ -5,7 +5,6 @@ import Logo from "../components/Logo.astro";
 import { LOCALES, messagesFor } from "../i18n";
 import { COFFEE_URL, GITHUB_OWNER_URL, LICENSE_URL, SITE_URL, SPONSOR_URL, STRUCTURE_URL, UMBRELLA_URL } from "../lib/site";
 import { shot } from "../lib/shots";
-import { SLOTS } from "../lib/slots";
 // The faces are served from the site itself: Mona Sans for every heading and line, JetBrains Mono for labels and
 // numbers, and a Noto Sans for the Korean, Japanese and Chinese glyphs, each fetched only for the characters a page holds.
 import "@fontsource-variable/mona-sans";
@@ -32,7 +31,8 @@ const languages = LOCALES.map((entry) => ({ ...entry, messages: messagesFor(entr
 const title = Astro.props.title ?? t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
 const canonical = new URL(`${t.path}${path}`, SITE_URL).href;
-const social = await getImage({ src: shot(SLOTS.hero.wide, locale).dark, width: 1200, format: "png" });
+// The picture a link to the page shows where it is shared: the console's room, captured in the page's language.
+const social = await getImage({ src: shot("console-room", locale).dark, width: 1200, format: "png" });
 const socialUrl = new URL(social.src, SITE_URL).href;
 const home = t.path;
 // The three reading sections, each marked where the page stands in it.

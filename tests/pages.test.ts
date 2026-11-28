@@ -10,10 +10,10 @@ import type { Browser, Page } from "playwright-core";
 
 // The built pages opened in a real browser at a desktop's width, a tablet's and a phone's, in the dark colour scheme
 // and the light one: every key section stands on the page with its heading, what's new holds its ten items and the
-// download section its two desktop apps, every picture has its words and is a
-// capture in the page's own language and in the scheme the
-// page stands in, both read from the picture's file name, the comparison stands whole, the language menu reaches
-// every version, and nothing is wider than the window. Run `bun run build` first; the test reads dist/ as a static host serves it, and is
+// download section its two desktop apps, no captured picture stands on the page and every screen it shows is drawn in
+// it, read as a picture by its words, its own words in the page's language and its colours the scheme's the page
+// stands in, the comparison stands whole, the language menu reaches every version, and nothing is wider than the
+// window. Run `bun run build` first; the test reads dist/ as a static host serves it, and is
 // skipped where the browser build Playwright pins is not on the machine.
 
 const ready = (() => {
@@ -30,20 +30,39 @@ const WIDTHS = [
   { name: "phone", viewport: { width: 390, height: 844 }, mobile: true },
 ];
 
+// Each page with the script its drawn screens' words are written in, and the scripts of the other languages, which
+// those words never hold.
+const KANA = /[\u3040-\u30ff]/;
+const HANGUL = /[\uac00-\ud7af]/;
+const HAN = /[\u4e00-\u9fff]/;
 const PAGES = [
-  { path: "/", lang: "en", capture: "en" },
-  { path: "/ko/", lang: "ko", capture: "ko" },
-  { path: "/ja/", lang: "ja", capture: "ja" },
-  { path: "/zh/", lang: "zh-Hans", capture: "zh" },
+  { path: "/", lang: "en", script: /[A-Za-z]/, foreign: [KANA, HANGUL, HAN] },
+  { path: "/ko/", lang: "ko", script: HANGUL, foreign: [KANA] },
+  { path: "/ja/", lang: "ja", script: KANA, foreign: [HANGUL] },
+  { path: "/zh/", lang: "zh-Hans", script: HAN, foreign: [KANA, HANGUL] },
 ];
 
 const SCHEMES = ["dark", "light"] as const;
 
 const SECTIONS = ["#hero-title", "#difference-title", "#new-title", "#how-title", "#features-title", "#screens-title", "#compare-title", "#start-title", "#download-title", "#repositories-title", "#closing-title"];
 
-// The comparison's capabilities and the kinds of tool BMO is set beside, as src/lib/comparison.ts holds them.
-const CAPABILITIES = 8;
-const KINDS = 5;
+// The comparison's capabilities and the products BMO is set beside, as src/lib/comparison.ts holds them.
+const CAPABILITIES = 6;
+const PRODUCTS = 4;
+
+// The console's screens the home page draws: the room in the hero, the settings beside what's new, and four more in
+// the screens section.
+const DRAWN = 6;
+
+/** The relative luminance of a computed colour, `rgb(r, g, b)`. */
+function luminance(colour: string): number {
+  const [r, g, b] = (colour.match(/[\d.]+/g) ?? []).slice(0, 3).map((part) => {
+    const value = Number(part) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+}
 
 let browser: Browser;
 let site: ReturnType<typeof serveDist>;
@@ -114,41 +133,33 @@ describe.skipIf(!ready)("the built pages", () => {
         expect(await page.locator("#start pre").textContent()).toContain("https://bmo.ahas.io/install.md");
         expect(await page.locator("a.repo").count()).toBeGreaterThan(30);
 
-        // Every picture loads and carries words for a reader who cannot see it.
-        await page.evaluate(async () => {
-          for (const image of Array.from(document.images)) image.loading = "eager";
-          await Promise.all(Array.from(document.images).map((image) => image.decode().catch(() => undefined)));
-        });
-        const pictures = await page.locator("img").evaluateAll((images) =>
-          (images as HTMLImageElement[]).map((image) => ({
-            alt: image.alt,
-            loaded: image.complete && image.naturalWidth > 0,
-            file: (image.currentSrc || image.src).split("/").pop() ?? "",
-            sources: Array.from(image.closest("picture")?.querySelectorAll("source") ?? []).flatMap((source) => source.srcset.split(",").map((one) => one.trim().split(" ")[0]!.split("/").pop()!)),
-          }))
+        // No captured picture stands on the page: every screen is drawn in it, a picture to a screen reader by its words,
+        // its own words written in the page's language, and drawn light or dark as the page stands.
+        expect(await page.locator("main img").count()).toBe(0);
+        const drawn = await page.locator(".console").evaluateAll((all) =>
+          all.map((screen) => ({ role: screen.getAttribute("role"), label: screen.getAttribute("aria-label") ?? "", text: screen.textContent ?? "", background: getComputedStyle(screen).backgroundColor }))
         );
 
-        expect(pictures.length).toBeGreaterThan(0);
-        for (const picture of pictures) {
-          expect(picture.alt.length).toBeGreaterThan(10);
-          expect(picture.loaded).toBe(true);
-          // Every file the picture may show is a capture in the page's capture language, and the one it shows is the
-          // capture of the scheme the page stands in.
-          for (const file of picture.sources) expect(file).toMatch(new RegExp(`-${entry.capture}-(dark|light)\\.`));
-          expect(picture.file).toMatch(new RegExp(`-${entry.capture}-${scheme}\\.`));
+        expect(drawn.length).toBe(DRAWN);
+        for (const screen of drawn) {
+          expect(screen.role).toBe("img");
+          expect(screen.label.length).toBeGreaterThan(10);
+          expect(screen.text).toMatch(entry.script);
+          for (const script of entry.foreign) expect(screen.text).not.toMatch(script);
+          expect(luminance(screen.background) < 0.2).toBe(scheme === "dark");
         }
 
         // The page stands in the scheme asked for.
         expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toContain(scheme);
 
-        // The comparison holds a row for every capability, BMO's answer and a mark for every kind in each, and every
+        // The comparison holds a row for every capability, BMO's answer and a mark for every product in each, and every
         // footnote a mark points to stands under it.
         const compare = page.locator("table.compare");
 
         await compare.scrollIntoViewIfNeeded();
         expect(await compare.locator("tbody tr").count()).toBe(CAPABILITIES);
         expect(await compare.locator("tbody td.compare-bmo").count()).toBe(CAPABILITIES);
-        expect(await compare.locator("tbody td[data-mark]").count()).toBe(CAPABILITIES * KINDS);
+        expect(await compare.locator("tbody td[data-mark]").count()).toBe(CAPABILITIES * PRODUCTS);
         for (const href of await compare.locator("a.note-ref").evaluateAll((links) => links.map((link) => link.getAttribute("href")!))) {
           expect(((await page.locator(href).textContent()) ?? "").trim().length).toBeGreaterThan(10);
         }

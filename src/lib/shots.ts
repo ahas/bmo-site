@@ -1,10 +1,8 @@
-import { SLOTS } from "./slots";
-
 import type { Locale } from "../i18n";
 
-// The screenshots a page shows, each captured in the page's own language and in both colour schemes. A capture's file
-// name ends in both, `<screen>-<language>-<scheme>.webp`, which the browser test reads: the page shows the dark capture
-// where it stands dark and the light one where it stands light. Which screen each place shows is src/lib/slots.ts.
+// The screenshots the guidebook's chapters show, each captured in the page's own language and in both colour schemes. A
+// capture's file name ends in both, `<screen>-<language>-<scheme>.webp`: the page shows the dark capture where it stands
+// dark and the light one where it stands light. Which screens a chapter shows is its front matter's.
 
 export interface Themed {
   dark: ImageMetadata;
@@ -24,9 +22,4 @@ export function shot(screen: string, locale: Locale): Themed {
   };
 
   return { dark: one("dark"), light: one("light") };
-}
-
-/** A group of slots' screens in a language, in the order the group names them, each by its slot's key. */
-export function slotShots<Group extends keyof typeof SLOTS>(group: Group, locale: Locale): { key: keyof (typeof SLOTS)[Group]; shot: Themed }[] {
-  return (Object.entries(SLOTS[group]) as [keyof (typeof SLOTS)[Group], string][]).map(([key, screen]) => ({ key, shot: shot(screen, locale) }));
 }

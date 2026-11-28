@@ -33,7 +33,6 @@
   --button-light: rgb(255 255 255 / 0.28);
   --window-bar: #121816;
   --window-dot: #2d3935;
-  --bezel: #1d2522;
   --glow-a: rgb(95 187 156 / 0.16);
   --glow-b: rgb(95 187 156 / 0.06);
   --method-get: #6fd0ae;
@@ -69,7 +68,6 @@
     --button-light: rgb(255 255 255 / 0.22);
     --window-bar: #eef3f1;
     --window-dot: #c9d5d1;
-    --bezel: #2a3431;
     --glow-a: rgb(11 115 86 / 0.1);
     --glow-b: rgb(11 115 86 / 0.04);
     --method-get: #0b7356;
@@ -609,35 +607,6 @@ main:focus {
   margin: 56px 0 0;
 }
 
-.window {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--bg-raised);
-  box-shadow:
-    0 0 0 1px var(--ring-strong),
-    0 40px 120px -50px var(--glow),
-    0 30px 80px -40px var(--shadow);
-}
-
-.window-bar {
-  display: flex;
-  gap: 8px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--window-bar);
-}
-
-.window-bar span {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--window-dot);
-}
-
-.window img {
-  width: 100%;
-}
-
 .hero-shot figcaption {
   margin-top: 16px;
   color: var(--faint);
@@ -963,128 +932,39 @@ main:focus {
   font-size: 18px;
 }
 
-/* Screens */
+/* The console's screens, drawn in the page: each with its words beneath, two to a row on a wide screen. */
 
-.screens {
-  display: grid;
-  gap: 28px;
-  grid-template-columns: 1fr;
-  align-items: start;
-}
-
-.screen {
+.drawn {
   margin: 0;
 }
 
-.screen-frame {
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--bg-raised);
-  box-shadow:
-    0 0 0 1px var(--ring-strong),
-    0 30px 70px -40px var(--shadow);
-}
-
-.screen-frame img {
-  width: 100%;
-}
-
-.screen-phone .screen-frame {
-  max-width: 300px;
-  margin: 0 auto;
-  border-radius: 28px;
-  border: 6px solid var(--bezel);
-}
-
-.screen figcaption {
+.drawn figcaption {
   margin-top: 16px;
   color: var(--muted);
   font-size: 14px;
 }
 
-.screen-phone figcaption {
-  text-align: center;
-}
-
-@media (max-width: 599px) {
-  .hero .window {
-    max-width: 360px;
-    margin: 0 auto;
-  }
-
-  .hero .window-bar {
-    display: none;
-  }
-
-  /* The hero already shows the phone's screen at this width. */
-  .screen-phone {
-    display: none;
-  }
-}
-
-@media (min-width: 900px) {
-  .screens {
-    grid-template-columns: 1fr 300px;
-    grid-template-areas:
-      "calendar phone"
-      "archive phone";
-    gap: 36px 40px;
-  }
-
-  .screen-calendar {
-    grid-area: calendar;
-  }
-
-  .screen-archive {
-    grid-area: archive;
-  }
-
-  .screen-phone {
-    grid-area: phone;
-    align-self: center;
-  }
-}
-
-/* The tour of more screens */
-
-.tour-title {
-  margin: 80px 0 8px;
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 740;
-  letter-spacing: -0.03em;
-}
-
-.tour-sub {
-  margin: 0 0 28px;
-  color: var(--muted);
-}
-
-.tour {
-  display: grid;
-  gap: 32px;
-  grid-template-columns: 1fr;
-  align-items: start;
-}
-
-.tour-shot {
-  margin: 0;
-}
-
-.tour-shot figcaption {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.tour-shot figcaption strong {
+.drawn figcaption strong {
   color: var(--text);
   font-weight: 650;
 }
 
+.drawn-new {
+  max-width: 760px;
+  margin: 56px auto 0;
+}
+
+.drawn-grid {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
 @media (min-width: 900px) {
-  .tour {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+  .drawn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 40px;
   }
 }
 
@@ -1149,14 +1029,6 @@ main:focus {
   vertical-align: bottom;
 }
 
-.compare-examples {
-  display: block;
-  margin-top: 4px;
-  color: var(--faint);
-  font-size: 12.5px;
-  font-weight: 500;
-}
-
 .compare tbody th {
   text-align: left;
   font-weight: 600;
@@ -1173,6 +1045,14 @@ main:focus {
 .compare thead .compare-bmo {
   color: var(--accent);
   font-size: 15px;
+}
+
+.compare-via {
+  display: block;
+  margin-top: 6px;
+  color: var(--faint);
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .compare-how {
@@ -1283,6 +1163,7 @@ main:focus {
 
   .compare td {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     min-height: 44px;
@@ -1290,6 +1171,11 @@ main:focus {
     border-bottom: 0;
     border-top: 1px solid var(--border);
     text-align: left;
+  }
+
+  .compare .compare-via {
+    flex-basis: 100%;
+    margin: -4px 0 4px;
   }
 
   .compare td::before {

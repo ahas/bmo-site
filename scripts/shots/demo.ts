@@ -179,18 +179,6 @@ export function doneOf(locale: Locale) {
   ];
 }
 
-/** The item a worker runs in the job screen: the note bug of BMO's room, as it was asked, in the language given. */
-export function runningItemOf(locale: Locale) {
-  const instruction = {
-    en: "Fix the bug where pasting several lines into the notes app loses the line breaks.",
-    ko: "노트 앱에서 여러 줄을 붙여넣으면 줄바꿈이 사라지는 버그를 고쳐 주세요.",
-    ja: "ノートアプリに複数行を貼り付けると改行が消えるバグを直してください。",
-    zh: "修复在笔记应用中粘贴多行文字时换行丢失的问题。",
-  }[locale];
-
-  return item(1284, TITLES[locale][1284], { instruction, worker: "note", status: "running", running: true, liveState: "running", attempts: 1, createdAt: NOW - 7200 });
-}
-
 /** Visible labels the server's stand-ins render themselves, swapped in the page for demo names. */
 const NEUTRAL_SWAPS: [string, string][] = [
   ["Agent A", "BMO"],

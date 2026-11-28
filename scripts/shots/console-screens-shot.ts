@@ -1,13 +1,11 @@
 // More of the console's screens on the console bmo-web stands up for its browser tests (its
 // tests/support/browser-console.ts), each in the language given and in both colour schemes: the agency's roles as its
-// stand-in serves them, the GPU cards of the monitor's services tab answered with a demo cluster, and a running TODO
-// item's job log answered with a demo run. The cluster's events and the worker's log are what the units write, in
-// English in every language. Usage: `bun scripts/shots/console-screens-shot.ts <en|ko|ja|zh> [agents|cards|job ...]`,
-// every screen where none is named.
+// stand-in serves them, and the GPU cards of the monitor's services tab answered with a demo cluster. The cluster's
+// events are what the units write, in English in every language. Usage:
+// `bun scripts/shots/console-screens-shot.ts <en|ko|ja|zh> [agents|cards ...]`, every screen where none is named.
 import { chromium } from "playwright-core";
 
 import { OUT, ORIGIN, demoContext, shown, signedIn, swapTexts } from "./console";
-import { NOW, runningItemOf } from "./demo";
 import { THEMES, localeOf } from "./locale";
 
 import type { BrowserContext, Page } from "playwright-core";
@@ -65,34 +63,8 @@ const CARDS = {
   ],
 };
 
-// --- A job's run: the item a worker runs, and its log ---
-
-const SEAT = "builder-2";
-const JOB = 9284;
 const [language, ...asked] = process.argv.slice(2);
 const locale = localeOf(language);
-const ITEM = runningItemOf(locale);
-const RUN = { id: JOB, kind: "worker", agent: SEAT, chatId: null, messageId: null, startedAt: NOW - 900, unit: `job-${JOB}`, capSeconds: null, depth: null, model: null, startedBy: null, todoId: ITEM.id, progress: null, stop: { kind: "item", id: String(ITEM.id) } };
-let lineId = 100;
-const line = (kind: "text" | "tool" | "tool-result", text: string, ago: number, name: string | null = null, ref: string | null = null) => ({
-  id: ++lineId, agent: SEAT, run: `job-${JOB}`, chatId: null, at: NOW - ago, kind, name, tool: name ? { name, icon: null } : null, parent: null, ref,
-  state: kind === "tool-result" ? "succeeded" : null, truncated: false, text, patches: [], patchesMore: 0, clock: null,
-});
-const call = (name: string, input: Record<string, string>, result: string, ago: number) => {
-  const ref = `call-${lineId + 1}`;
-
-  return [line("tool", JSON.stringify(input), ago, name, ref), line("tool-result", result, ago - 2, name, ref)];
-};
-const LOG = [
-  line("text", "Reading the note editor's paste handling first.", 840),
-  ...call("Bash", { command: "rg -n \"onPaste\" client/app/editor", description: "Find the paste handler" }, "client/app/editor/paste.ts:12:export function onPaste(event: ClipboardEvent) {\nclient/app/editor/blocks.ts:88:  editor.on(\"paste\", onPaste);", 820),
-  ...call("Read", { file_path: "client/app/editor/paste.ts" }, "12 export function onPaste(event: ClipboardEvent) {\n13   const text = event.clipboardData?.getData(\"text/plain\") ?? \"\";\n14   const paragraphs = text.split(\"\\n\");\n15   insertParagraphs(paragraphs.filter((one) => one.trim() !== \"\"));", 800),
-  line("text", "The handler splits a plain-text paste into one paragraph per line and drops the empty ones, so a pasted block loses its line breaks. It should keep them inside the block.", 760),
-  ...call("Edit", { file_path: "client/app/editor/paste.ts", description: "Keep a pasted block's line breaks" }, "The file client/app/editor/paste.ts has been updated.", 700),
-  ...call("Bash", { command: "bun test tests/browser/paste-keeps-lines.test.ts", description: "Run the new browser test" }, "paste-keeps-lines.test.ts:\n(pass) a pasted block keeps its line breaks [1840ms]\n\n 1 pass\n 0 fail", 520),
-  ...call("Bash", { command: "bmo check", description: "Run the checks the change reaches" }, "quick checks      ok\ntypecheck         ok\nlint              ok\ntouched tests     ok (14 tests)", 300),
-  line("text", "Every check passes. Closing the item: the commit goes onto main and waits for the next batch deployment.", 60),
-];
 
 // --- Driving ---
 
@@ -119,33 +91,6 @@ const SCREENS: Record<string, (context: BrowserContext) => Promise<Page>> = {
 
     await page.goto(`${ORIGIN}/monitor?tab=services`);
     await settle(page, "gpu-node-2", locale);
-
-    return page;
-  },
-  async job(context) {
-    await context.route(/\/api\/status$/, async (route) => {
-      const status = (await (await route.fetch()).json()) as Record<string, unknown>;
-      await route.fulfill({ json: { ...status, live: [RUN] } });
-    });
-    await context.route(/\/api\/todos(\?|$)/, async (route) => {
-      if (route.request().method() !== "GET") return route.continue();
-      const board = (await (await route.fetch()).json()) as any;
-      await route.fulfill({ json: { ...board, queue: [ITEM], done: [], standing: { ...board.standing, queue: 1, running: 1 } } });
-    });
-    await context.route(new RegExp(`/api/todos/${ITEM.id}$`), (route) => route.fulfill({ json: ITEM }));
-    // The item's approval record, which the stand-in does not hold: an item approved as it was asked.
-    await context.route(new RegExp(`/api/todos/${ITEM.id}/approvals$`), (route) => route.fulfill({ json: [] }));
-    await context.route(new RegExp(`/api/agents/${SEAT}/log`), (route) => {
-      const after = new URL(route.request().url()).searchParams.get("after");
-
-      return route.fulfill({ json: { lines: after ? [] : LOG, hasMore: false, hasOlder: false } });
-    });
-
-    const page = await context.newPage();
-
-    await page.goto(`${ORIGIN}/?todo=${ITEM.id}`);
-    await page.locator("[data-item-state-log]").click({ timeout: 60_000 });
-    await settle(page, "Every check passes.", locale);
 
     return page;
   },

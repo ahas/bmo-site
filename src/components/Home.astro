@@ -2,15 +2,18 @@
 import Difference from "./Difference.astro";
 import GetStarted from "./GetStarted.astro";
 import Icon from "./Icon.astro";
-import Shot from "./Shot.astro";
 import Story from "./Story.astro";
+import Agents from "./console/Agents.astro";
+import Job from "./console/Job.astro";
+import Memory from "./console/Memory.astro";
+import Report from "./console/Report.astro";
+import Room from "./console/Room.astro";
+import Settings from "./console/Settings.astro";
 import { messagesFor } from "../i18n";
 import { PRERELEASE_CHANNELS, currentRelease, megabytes } from "../lib/release";
 import { REPOSITORY_GROUPS } from "../lib/repositories";
 import { DESKTOP_DOC_URL, UMBRELLA_URL, repositoryUrl } from "../lib/site";
-import { EXAMPLES, KINDS, ROWS } from "../lib/comparison";
-import { shot, slotShots } from "../lib/shots";
-import { SLOTS } from "../lib/slots";
+import { NAMES, PRODUCTS, ROWS } from "../lib/comparison";
 
 import type { Locale } from "../i18n";
 import type { ReleaseApp, ReleaseFile } from "../lib/release";
@@ -40,12 +43,10 @@ const apps = [
   { key: "all-in-one", words: t.download.apps.allInOne, files: buttons(release?.allInOne), builds: prereleases.map(({ channel, build, line }) => ({ channel, line, files: buttons(build.allInOne) })) },
 ];
 const versionLine = release ? t.download.version.replace("{version}", release.version).replace("{date}", released) : "";
-// Every screenshot is the same screen in every language, captured in the page's own (src/lib/slots.ts).
-const SHOTS = { calendar: shot(SLOTS.screens.calendar, locale), archive: shot(SLOTS.screens.archive, locale), phone: shot(SLOTS.screens.phone, locale) };
-const TOUR = slotShots("tour", locale);
-const NEW = slotShots("whatsNew", locale);
+// The console's screens the screens section draws, each by the key its words stand under in src/i18n/.
+const SCREENS = { agents: Agents, job: Job, memory: Memory, report: Report };
 // The comparison's footnotes, numbered in the order their marks stand in the table.
-const notes = ROWS.flatMap((row) => KINDS.filter((kind) => row.others[kind] === "partial").map((kind) => ({ key: `${row.capability}.${kind}` as keyof typeof t.compare.notes })));
+const notes = ROWS.flatMap((row) => PRODUCTS.filter((product) => row.others[product] === "partial").map((product) => ({ key: `${row.capability}.${product}` as keyof typeof t.compare.notes })));
 const noteNumber = (key: string): number => notes.findIndex((note) => note.key === key) + 1;
 // The feature cards that take two columns of the grid, each holding a small drawing of the console beside its words.
 const WIDE = new Set(["rooms", "code", "check"]);
@@ -88,17 +89,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
     </ul>
     {release && <p class="hero-meta">v{release.version} · Windows · Linux</p>}
     <figure class="hero-shot">
-      <div class="window">
-        <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <Shot
-          shot={shot(SLOTS.hero.wide, locale)}
-          widths={[720, 1080, 1440, 2160, 2880]}
-          sizes="(max-width: 1200px) calc(100vw - 48px), 1168px"
-          phone={{ shot: shot(SLOTS.hero.phone, locale), widths: [390, 780], sizes: "calc(100vw - 32px)" }}
-          alt={t.hero.shotAlt}
-          eager
-        />
-      </div>
+      <Room locale={locale} label={t.hero.shotAlt} />
       <figcaption>{t.hero.shotNote}</figcaption>
     </figure>
   </div>
@@ -200,22 +191,12 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
         ))
       }
     </ul>
-    <h3 class="tour-title">{t.whatsNew.shotsTitle}</h3>
-    <p class="tour-sub">{t.whatsNew.shotsSub}</p>
-    <div class="tour">
-      {
-        NEW.map((entry) => (
-          <figure class="tour-shot">
-            <div class="screen-frame">
-              <Shot shot={entry.shot} widths={[640, 960, 1280, 1920]} sizes="(max-width: 899px) calc(100vw - 32px), 564px" alt={t.whatsNew.shots[entry.key].alt} />
-            </div>
-            <figcaption>
-              <strong>{t.whatsNew.shots[entry.key].title}</strong> {t.whatsNew.shots[entry.key].caption}
-            </figcaption>
-          </figure>
-        ))
-      }
-    </div>
+    <figure class="drawn drawn-new">
+      <Settings locale={locale} label={t.whatsNew.screen.alt} />
+      <figcaption>
+        <strong>{t.whatsNew.screen.title}</strong> {t.whatsNew.screen.caption}
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -226,37 +207,20 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
       <h2 id="screens-title" class="display">{t.screens.title}</h2>
       <p>{t.screens.sub}</p>
     </div>
-    <div class="screens">
+    <div class="drawn-grid">
       {
-        t.screens.items.map((item) => (
-          <figure class:list={["screen", `screen-${item.key}`]}>
-            <div class="screen-frame">
-              <Shot
-                shot={SHOTS[item.key as keyof typeof SHOTS]}
-                widths={item.key === "phone" ? [390, 780] : [640, 960, 1280, 1920]}
-                sizes={item.key === "phone" ? "(max-width: 760px) 70vw, 300px" : "(max-width: 760px) calc(100vw - 32px), 560px"}
-                alt={item.alt}
-              />
-            </div>
-            <figcaption>{item.caption}</figcaption>
-          </figure>
-        ))
-      }
-    </div>
-    <h3 class="tour-title">{t.tour.title}</h3>
-    <p class="tour-sub">{t.tour.sub}</p>
-    <div class="tour">
-      {
-        TOUR.map((entry) => (
-          <figure class="tour-shot">
-            <div class="screen-frame">
-              <Shot shot={entry.shot} widths={[640, 960, 1280, 1920]} sizes="(max-width: 899px) calc(100vw - 32px), 564px" alt={t.tour.items[entry.key].alt} />
-            </div>
-            <figcaption>
-              <strong>{t.tour.items[entry.key].title}</strong> {t.tour.items[entry.key].caption}
-            </figcaption>
-          </figure>
-        ))
+        t.screens.items.map((item) => {
+          const Screen = SCREENS[item.key as keyof typeof SCREENS];
+
+          return (
+            <figure class="drawn">
+              <Screen locale={locale} label={item.alt} />
+              <figcaption>
+                <strong>{item.title}</strong> {item.caption}
+              </figcaption>
+            </figure>
+          );
+        })
       }
     </div>
   </div>
@@ -284,14 +248,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
         <tr>
           <th scope="col">{t.compare.capability}</th>
           <th scope="col" class="compare-bmo">{t.compare.bmo}</th>
-          {
-            KINDS.map((kind) => (
-              <th scope="col">
-                {t.compare.kinds[kind]}
-                <span class="compare-examples">{EXAMPLES[kind]}</span>
-              </th>
-            ))
-          }
+          {PRODUCTS.map((product) => <th scope="col">{NAMES[product]}</th>)}
         </tr>
       </thead>
       <tbody>
@@ -304,12 +261,12 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
                 <span class="sr-only">{t.compare.marks.yes}: </span>
                 <span class="compare-how">{t.compare.rows[row.capability].bmo}</span>
               </td>
-              {KINDS.map((kind) => {
-                const mark = row.others[kind];
-                const number = mark === "partial" ? noteNumber(`${row.capability}.${kind}`) : 0;
+              {PRODUCTS.map((product) => {
+                const mark = row.others[product];
+                const number = mark === "partial" ? noteNumber(`${row.capability}.${product}`) : 0;
 
                 return (
-                  <td data-kind={t.compare.kinds[kind]} data-mark={mark}>
+                  <td data-kind={NAMES[product]} data-mark={mark}>
                     <span class:list={["mark", `mark-${mark}`]} aria-hidden="true">{MARK_SIGN[mark]}</span>
                     <span class="mark-word">{t.compare.marks[mark]}</span>
                     {number > 0 && (
@@ -317,6 +274,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
                         <sup>{number}</sup>
                       </a>
                     )}
+                    {row.via && <span class="compare-via">{row.via[product]}</span>}
                   </td>
                 );
               })}
