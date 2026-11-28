@@ -20,8 +20,11 @@ const t = messagesFor(locale);
         t.difference.struck.map((phrase) => (
           <li>
             <s>
-              {phrase.split(" ").map((word) => (
-                <span class="struck-word">{word}</span>
+              {phrase.split(" ").map((word, index) => (
+                <>
+                  {index > 0 && " "}
+                  <span class="struck-word">{word}</span>
+                </>
               ))}
             </s>
           </li>
@@ -71,10 +74,6 @@ const t = messagesFor(locale);
     white-space: nowrap;
   }
 
-  .struck-word + .struck-word {
-    margin-left: 0.24em;
-  }
-
   .struck-word::after {
     content: "";
     position: absolute;
@@ -88,8 +87,9 @@ const t = messagesFor(locale);
     transform-origin: left center;
   }
 
+  /* A word after the first draws its line back over the space before it, so the phrase reads as one stroke. */
   .struck-word + .struck-word::after {
-    left: -0.24em;
+    left: -0.26em;
   }
 
   .difference-line {
@@ -118,14 +118,14 @@ const t = messagesFor(locale);
   }
 
   .value h3 {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 20px;
   }
 
   .value p {
     margin-top: 8px;
     color: var(--muted);
-    font-size: 15.5px;
+    font-size: 16px;
   }
 
   @media (min-width: 760px) {

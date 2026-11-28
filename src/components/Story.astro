@@ -86,7 +86,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
                   <>
                     <div class="item-head">
                       <span class="chip mono">bmo-note · {m.checkout}</span>
-                      <span class="pill pill-live">
+                      <span class="pill pill-ok">
                         <span class="pulse" />
                         {m.running}
                       </span>
@@ -170,7 +170,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
   }
 
   .story-text h3 {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: clamp(26px, 3.2vw, 34px);
     font-weight: 760;
     letter-spacing: -0.03em;
@@ -180,7 +180,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     margin-top: 12px;
     max-width: 460px;
     color: var(--muted);
-    font-size: 16.5px;
+    font-size: 16px;
   }
 
   .story-text .story-note {
@@ -205,7 +205,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
       0 0 0 1px var(--ring),
       0 30px 60px -40px var(--shadow);
     overflow: hidden;
-    font-size: 14.5px;
+    font-size: 14px;
   }
 
   .mock-bar {
@@ -213,13 +213,13 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 18px;
+    padding: 16px 20px;
     border-bottom: 1px solid var(--border);
   }
 
   .mock-title {
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -239,12 +239,12 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     display: grid;
     align-content: start;
     gap: 12px;
-    padding: 20px 18px 22px;
+    padding: 20px 20px 24px;
   }
 
   .bubble {
     max-width: 85%;
-    padding: 10px 14px;
+    padding: 12px 16px;
     border-radius: var(--radius);
     line-height: 1.45;
   }
@@ -265,7 +265,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
   .bubble-row {
     display: flex;
     align-items: flex-end;
-    gap: 10px;
+    gap: 12px;
   }
 
   .bubble-row :global(.logo),
@@ -275,9 +275,9 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
 
   .from {
     justify-self: end;
-    margin-top: -6px;
+    margin-top: -8px;
     color: var(--faint);
-    font-size: 12.5px;
+    font-size: 14px;
   }
 
   .faded {
@@ -287,13 +287,13 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
   .typing {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
 
   .dots {
     display: inline-flex;
     gap: 4px;
-    padding: 12px 14px;
+    padding: 12px 16px;
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: 0 0 0 1px var(--ring);
@@ -308,8 +308,8 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
 
   .item {
     display: grid;
-    gap: 6px;
-    padding: 14px 16px;
+    gap: 8px;
+    padding: 16px 16px;
     border-radius: var(--radius);
     background: var(--bg);
     box-shadow: 0 0 0 1px var(--ring);
@@ -320,12 +320,12 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
   }
 
   .item-brief {
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .log,
@@ -334,19 +334,19 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 10px;
+    gap: 12px;
   }
 
   .log li {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
+    gap: 12px;
+    padding: 12px 12px;
     border-radius: var(--radius-sm);
     background: var(--bg);
     box-shadow: 0 0 0 1px var(--ring);
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .log-mark {
@@ -373,7 +373,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px 14px;
+    padding: 12px 16px;
     border-radius: var(--radius-sm);
     background: var(--bg);
     box-shadow: 0 0 0 1px var(--ring);
@@ -384,7 +384,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 12px;
-    padding: 14px 16px;
+    padding: 16px 16px;
     border-radius: var(--radius);
     background: var(--bg);
     box-shadow: 0 0 0 1px var(--ring);
@@ -392,7 +392,6 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
 
   .health-bar {
     height: 6px;
-    border-radius: 999px;
     background: var(--surface);
     overflow: hidden;
   }
@@ -406,7 +405,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
 
   .health-word {
     color: var(--accent);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   /* Mono spaces stand wide between Korean, Japanese and Chinese words, so their log lines keep the text face. */
@@ -443,14 +442,11 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     }
   }
 
-  /* With the script, the step in the window's middle is the current one and the others step back. */
+  /* With the script, the step in the window's middle is the current one and the others step back; a step's drawing
+     plays once as it comes into the window: its messages and rows arrive, its bar fills. */
   @media (prefers-reduced-motion: no-preference) {
-    .story-text h3,
-    .story-text p,
-    .mock {
-      transition:
-        color 0.5s var(--ease),
-        opacity 0.5s var(--ease);
+    .story-text h3 {
+      transition: color 0.5s var(--ease);
     }
 
     :global(.motion) .story-step:not(.is-current) .story-text h3 {
@@ -458,7 +454,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     }
 
     :global(.motion) .story-step.is-in .pop {
-      animation: pop 0.6s var(--ease) both;
+      animation: arrive 0.6s var(--ease) both;
       animation-delay: var(--delay, 0s);
     }
 
@@ -466,8 +462,8 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
       animation: fill 1.2s var(--ease) both;
     }
 
-    :global(.motion) .dots i {
-      animation: blink 1.2s ease-in-out infinite;
+    :global(.motion) :is(.dots i, .caret, .pulse) {
+      animation: blink 0.8s var(--ease) infinite alternate;
     }
 
     :global(.motion) .dots i:nth-child(2) {
@@ -477,20 +473,14 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
     :global(.motion) .dots i:nth-child(3) {
       animation-delay: 0.4s;
     }
-
-    :global(.motion) .caret {
-      animation: blink 1s steps(2, start) infinite;
-    }
   }
 
-  @keyframes pop {
+  @keyframes arrive {
     from {
       opacity: 0;
-      transform: translateY(10px) scale(0.98);
     }
     to {
       opacity: 1;
-      transform: none;
     }
   }
 
@@ -504,7 +494,7 @@ const titles = [m.room, m.room, m.session, m.queue, m.release, m.room];
   }
 
   @keyframes blink {
-    50% {
+    to {
       opacity: 0.3;
     }
   }

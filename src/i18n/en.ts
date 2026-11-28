@@ -85,7 +85,7 @@ export const en = {
       { title: "A worker takes it", body: "The agency starts a Claude Code or Codex session in that repository's own checkout.", note: "Claude Code or Codex" },
       { title: "The testbed checks it", body: "Quick checks, the touched tests and the build run in one queue shared by every repository.", note: "One queue for every repository" },
       { title: "It ships", body: "A release-based deployment goes live once its health check answers ready.", note: "Release-based, health-checked" },
-      { title: "BMO tells you", body: "Once the release is live, BMO tells the room, and the item is closed.", note: "Back in the room" },
+      { title: "BMO tells you", body: "Once the release is live, BMO tells the room.", note: "Told in the room" },
     ],
     mock: {
       room: "Personal room",

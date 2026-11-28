@@ -87,7 +87,7 @@ export const zh: Messages = {
       { title: "工作者接手", body: "代理服务在该仓库自己的检出目录里启动一个 Claude Code 或 Codex 会话。", note: "Claude Code 或 Codex" },
       { title: "测试台检查", body: "快速检查、受影响的测试和构建，都在所有仓库共用的同一个队列里运行。", note: "所有仓库共用一个队列" },
       { title: "正式上线", body: "按版本发布的部署在健康检查回答“就绪”后上线。", note: "按版本发布，带健康检查" },
-      { title: "BMO 告诉你", body: "版本上线后，BMO 会在聊天室里告诉你，这个工作项随之关闭。", note: "回到提出请求的聊天室" },
+      { title: "BMO 告诉你", body: "版本上线后，BMO 会在聊天室里告诉你。", note: "在聊天室里告知" },
     ],
     mock: {
       room: "个人聊天室",

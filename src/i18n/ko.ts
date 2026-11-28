@@ -46,7 +46,7 @@ export const ko: Messages = {
     repositories: "소스",
   },
   difference: {
-    struck: ["남의 서버", "남의 계정", "남의 원격 수집"],
+    struck: ["남의 서버", "남의 계정", "원격 수집"],
     lines: ["내 머신에서.", "내 기억, 내 코드로."],
   },
   values: [
@@ -88,7 +88,7 @@ export const ko: Messages = {
       { title: "워커가 맡습니다", body: "에이전시가 그 저장소의 체크아웃에서 Claude Code나 Codex 세션을 시작합니다.", note: "Claude Code 또는 Codex" },
       { title: "테스트베드가 검사합니다", body: "빠른 검사, 바뀐 부분의 테스트, 빌드가 모든 저장소가 함께 쓰는 하나의 대기열에서 돕니다.", note: "모든 저장소가 쓰는 대기열 하나" },
       { title: "배포됩니다", body: "릴리스 단위 배포가 상태 검사에 준비 완료로 답하면 라이브가 됩니다.", note: "릴리스 단위, 상태 검사까지" },
-      { title: "BMO가 알려 줍니다", body: "릴리스가 라이브가 되면 BMO가 방에 알리고, 항목이 닫힙니다.", note: "다시 그 방으로" },
+      { title: "BMO가 알려 줍니다", body: "릴리스가 라이브가 되면 BMO가 방에 알려 줍니다.", note: "방에서 알림" },
     ],
     mock: {
       room: "개인 대화방",
