@@ -462,34 +462,39 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
       entering.observe(part);
     });
   })();
-  // The story keeps exactly one current step: the last whose words stand in the window's middle, and the one before
-  // while none does, the first to begin with. On a wide screen the shared panel shows that step's drawing. Swapping
-  // the drawing is no motion, so it runs either way.
+  // The story keeps exactly one current step: the last whose words have risen to within a tenth of the window's height
+  // under its middle, the first until one has, so a drawing changes only as its words reach the middle. On a wide
+  // screen the shared panel shows that step's drawing. Swapping the drawing is no motion, so it runs either way.
   (function () {
     var steps = Array.prototype.slice.call(document.querySelectorAll(".story-step"));
-    if (!steps.length || !("IntersectionObserver" in window)) return;
-    var middling = steps.map(function () {
-      return false;
+    if (!steps.length) return;
+    var words = steps.map(function (step) {
+      return step.querySelector(".story-text");
     });
-    function mark(current) {
+    var current = null;
+    var pending = false;
+    function mark() {
+      pending = false;
+      var line = window.innerHeight * 0.6;
+      var at = 0;
+      words.forEach(function (text, index) {
+        var box = text.getBoundingClientRect();
+        if ((box.top + box.bottom) / 2 <= line) at = index;
+      });
+      if (steps[at] === current) return;
+      current = steps[at];
       steps.forEach(function (step) {
         step.classList.toggle("is-current", step === current);
       });
     }
-    mark(steps[0]);
+    function soon() {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(mark);
+    }
     document.documentElement.classList.add("story-live");
-    var middle = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          middling[steps.indexOf(entry.target.closest(".story-step"))] = entry.isIntersecting;
-        });
-        var last = middling.lastIndexOf(true);
-        if (last >= 0) mark(steps[last]);
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-    steps.forEach(function (step) {
-      middle.observe(step.querySelector(".story-text"));
-    });
+    mark();
+    window.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("resize", soon);
   })();
 </script>

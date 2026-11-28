@@ -1654,11 +1654,17 @@ main:focus {
   }
 }
 
+/* On a wide screen the brand and the legal line share a row and the links take the whole row under them, so the legal
+   line never narrows to a column beside a long run of links. */
 @media (min-width: 900px) {
   .footer-inner {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 24px;
+    gap: 16px 24px;
+  }
+
+  .footer-links {
+    grid-column: 1 / -1;
   }
 }
 

@@ -193,6 +193,13 @@ describe.skipIf(!ready)("the built pages", () => {
 
         expect(wider).toEqual([]);
 
+        // Beside a desktop's or a tablet's links the footer's legal line stands on one line, never narrowed to a column.
+        if (!width.mobile) {
+          const legal = await page.locator(".footer-legal").boundingBox();
+
+          expect(legal!.height).toBeLessThan(60);
+        }
+
         // The language menu opens, stands inside the window and reaches every version.
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.locator(".lang-menu summary").click();
@@ -213,7 +220,7 @@ describe.skipIf(!ready)("the built pages", () => {
 
   // On a phone the story's drawing follows its words and stays in the flow, and the call to action takes the whole
   // width; on a desktop and a tablet the six drawings share one panel beside the words that holds still through the
-  // whole story and shows only the drawing of the step in the window's middle.
+  // whole story and shows only the drawing of the last step whose words have reached the window's middle.
   for (const width of WIDTHS) {
     test(`the story and the call to action at the ${width.name}'s width`, async () => {
       const page = await opened(width, "/ko/");
@@ -252,14 +259,19 @@ describe.skipIf(!ready)("the built pages", () => {
           expect(now[index]!.mockBottom).toBeLessThanOrEqual(width.viewport.height);
         }
 
-        // Scrolled down until the third step's words just reach the middle, then back up until only the second's
-        // stand there: the second step is current again.
-        const third = await page.locator("#how .story-text").nth(2).evaluate((text) => text.getBoundingClientRect().top + window.scrollY);
-        const middleOf = width.viewport.height / 2;
+        // The third step's words scrolled up to just within a tenth of the window's height under its middle make the
+        // third step current; scrolled back until they stand a little lower, the second is current again, so a drawing
+        // never runs ahead of its words.
+        const third = await page.locator("#how .story-text").nth(2).evaluate((text) => {
+          const box = text.getBoundingClientRect();
+          return (box.top + box.bottom) / 2 + window.scrollY;
+        });
+        const line = width.viewport.height * 0.6;
 
-        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), third - middleOf + 20);
+        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), third - line + 20);
         await page.waitForTimeout(250);
-        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), third - middleOf - 140);
+        expect((await layout()).flatMap((step, at) => (step.shown ? [at] : []))).toEqual([2]);
+        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), third - line - 60);
         await page.waitForTimeout(250);
         expect((await layout()).flatMap((step, at) => (step.shown ? [at] : []))).toEqual([1]);
       }
