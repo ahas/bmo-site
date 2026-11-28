@@ -620,7 +620,7 @@ main:focus {
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  padding: clamp(40px, 6vw, 84px) 0 clamp(64px, 8vw, 112px);
+  padding: clamp(32px, 4vw, 56px) 0 clamp(64px, 8vw, 112px);
 }
 
 .hero-copy {
@@ -706,7 +706,7 @@ main:focus {
   --p: 1;
   position: relative;
   width: calc(100% - 2 * var(--gutter));
-  margin: clamp(48px, 5vw, 72px) auto 0;
+  margin: clamp(40px, 4vw, 56px) auto 0;
 }
 
 .hv::before {
@@ -789,7 +789,7 @@ main:focus {
 
 @media (min-width: 1024px) {
   .hero-copy {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(32px, 4vw, 64px);
   }
 }
@@ -2286,6 +2286,7 @@ main:has(.closing) + .footer {
   .footer-links a {
     display: inline-flex;
     align-items: center;
+    min-width: 44px;
     min-height: 44px;
   }
 

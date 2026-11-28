@@ -79,7 +79,10 @@ export interface ConsoleWords {
   };
   owner: string;
   rooms: { family: string; study: string; weekly: string };
-  /** The hero's room: the owner's request, filed, taken, deployed and told, in three turns that follow each other. */
+  /**
+   * The hero's room: the owner's request, filed, taken, deployed and told, in turns that follow each other. There are
+   * as many as the screen shows items at once, so no title stands twice on it.
+   */
   hero: {
     alt: string;
     variants: { request: string; title: string; area: string; effect: string }[];
@@ -211,6 +214,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       variants: [
         { request: "Pasting into notes drops the line breaks. Fix it.", title: "Keep line breaks on paste", area: "note", effect: "A pasted block keeps its line breaks now." },
         { request: "Show public holidays in the calendar's week view.", title: "Holidays in the week view", area: "calendar", effect: "The week view shows public holidays now." },
+        { request: "Let me sort my drive files by size.", title: "Sort files by size", area: "drive", effect: "Drive files sort by size now." },
+        { request: "Add a way to mark a whole mail folder as read.", title: "Mark a folder as read", area: "mail", effect: "A whole folder can be marked read in one go now." },
+        { request: "Let me pin a note to the top of the list.", title: "Pin a note to the top", area: "note", effect: "A pinned note stays at the top of the list now." },
         { request: "Let me pick an expiry for drive share links.", title: "Expiry for share links", area: "drive", effect: "You can pick an expiry when you share a link now." },
       ],
       filed: "Filed it as #{n}. {agent} takes it.",
@@ -366,6 +372,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       variants: [
         { request: "노트 붙여넣기 하면 줄바꿈이 사라져. 고쳐 줘.", title: "노트 붙여넣기 줄바꿈 유지", area: "note", effect: "이제 노트에 붙여넣어도 줄바꿈이 그대로예요." },
         { request: "캘린더 주간 보기에 공휴일도 보여 줘.", title: "캘린더 주간 보기 공휴일 표시", area: "calendar", effect: "이제 캘린더 주간 보기에 공휴일이 보여요." },
+        { request: "드라이브 파일을 크기순으로 정렬하게 해 줘.", title: "드라이브 파일 크기순 정렬", area: "drive", effect: "이제 드라이브 파일을 크기순으로 정렬할 수 있어요." },
+        { request: "메일 폴더를 통째로 읽음 표시할 수 있게 해 줘.", title: "메일 폴더 전체 읽음 표시", area: "mail", effect: "이제 폴더의 메일을 한 번에 읽음으로 표시할 수 있어요." },
+        { request: "노트를 목록 맨 위에 고정할 수 있게 해 줘.", title: "노트 맨 위 고정", area: "note", effect: "이제 고정한 노트가 목록 맨 위에 남아요." },
         { request: "드라이브 공유 링크에 만료일을 고를 수 있게 해 줘.", title: "드라이브 공유 링크 만료일 선택", area: "drive", effect: "이제 링크를 공유할 때 만료일을 고를 수 있어요." },
       ],
       filed: "#{n}으로 올렸어요. {agent}가 맡아요.",
@@ -521,6 +530,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       variants: [
         { request: "ノートに貼り付けると改行が消えます。直してください。", title: "貼り付け時の改行を保つ", area: "note", effect: "ノートに貼り付けても改行がそのまま残るようになりました。" },
         { request: "カレンダーの週表示に祝日も出してください。", title: "週表示に祝日を表示", area: "calendar", effect: "カレンダーの週表示に祝日が出るようになりました。" },
+        { request: "ドライブのファイルをサイズ順に並べられるようにしてください。", title: "ファイルをサイズ順に並べる", area: "drive", effect: "ドライブのファイルをサイズ順に並べられるようになりました。" },
+        { request: "メールのフォルダーをまとめて既読にできるようにしてください。", title: "フォルダーをまとめて既読に", area: "mail", effect: "フォルダーのメールをまとめて既読にできるようになりました。" },
+        { request: "ノートを一覧の先頭に固定できるようにしてください。", title: "ノートを先頭に固定", area: "note", effect: "固定したノートが一覧の先頭に残るようになりました。" },
         { request: "ドライブの共有リンクに有効期限を付けられるようにしてください。", title: "共有リンクの有効期限", area: "drive", effect: "リンクを共有するときに有効期限を選べるようになりました。" },
       ],
       filed: "#{n} として登録しました。{agent} が担当します。",
@@ -676,6 +688,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       variants: [
         { request: "往笔记里粘贴会丢掉换行，帮我修一下。", title: "粘贴时保留换行", area: "note", effect: "现在粘贴到笔记里，换行都会保留。" },
         { request: "日历的周视图里也显示公共假日吧。", title: "周视图显示公共假日", area: "calendar", effect: "现在日历的周视图会显示公共假日。" },
+        { request: "网盘文件要能按大小排序。", title: "网盘文件按大小排序", area: "drive", effect: "现在网盘文件可以按大小排序了。" },
+        { request: "让我能把整个邮件文件夹一次标为已读。", title: "整个文件夹标为已读", area: "mail", effect: "现在可以把整个文件夹的邮件一次标为已读了。" },
+        { request: "让我能把笔记置顶。", title: "笔记置顶", area: "note", effect: "现在置顶的笔记会留在列表最上面了。" },
         { request: "网盘的分享链接要能选有效期。", title: "分享链接有效期", area: "drive", effect: "现在分享链接时可以选有效期了。" },
       ],
       filed: "已登记为 #{n}，由 {agent} 接手。",

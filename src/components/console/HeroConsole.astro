@@ -18,7 +18,8 @@ import type { TodoItem } from "../../lib/todo";
 // unfolds in the queue and starts; another room gets a message; the item before it closes and waits for the deploy;
 // the one before that deploys and is done, and BMO says what went live. Each turn hands its items on to the next, so
 // the panel, the rooms and the agents stand at the end of a turn as they stood at its start, and the script rewrites
-// the words that move on (`data-cy`): numbers count up, the coders take turns and the counts keep growing.
+// the words that move on (`data-cy`): numbers count up, the coders take turns and the counts keep growing. The
+// sidebar holds as many rooms as let it stand whole from its top at the canvas's height.
 
 interface Props {
   locale: Locale;
@@ -69,7 +70,7 @@ const text = (spec: Cy, c = 0): string => {
 };
 const cy = (spec: Cy) => JSON.stringify(spec);
 
-// The conversation: the last turn's three messages, then this turn's.
+// The conversation: three turns before this one, enough to fill the room's column at every tick, then this turn's.
 const turn = (d: number, shown: Record<number, 0 | 1> | null, at: Record<"req" | "filed" | "shipped", number>): RoomLine[] => {
   const req: Cy = { f: "req", d };
   const reqMeta: Cy = { f: "meta", m: 1 + d * TURN };
@@ -86,7 +87,7 @@ const turn = (d: number, shown: Record<number, 0 | 1> | null, at: Record<"req" |
   ];
 };
 const lines: RoomLine[] = [
-  ...turn(-1, null, { req: 0, filed: 0, shipped: 0 }),
+  ...[-3, -2, -1].flatMap((d) => turn(d, null, { req: 0, filed: 0, shipped: 0 })),
   {
     kind: "run",
     text: "",
@@ -130,7 +131,6 @@ const rooms: RoomEntry[] = [
     live: { row: line.part({ o: { 0: 0, 1: 1, 6: 0 } }).attrs, count: { text: "3", attrs: { ...line.part({ t: { 0: "2", 6: "3" } }).attrs, "data-unread": "2" } } },
   },
   { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1, live: { row: { style: "order: 2" } } },
-  { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 3, live: { row: { style: "order: 3" } } },
 ];
 const busy = (track: Record<number, string>, name: string) => ({ ...line.part({ a: track }).attrs, "data-coder": name });
 const agents: AgentEntry[] = [
@@ -147,7 +147,7 @@ const data = JSON.stringify({ first: FIRST, coders: CODERS, start: START, turn: 
 ---
 
 <Canvas label={label} class="hv-3d" attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 4000, 8000, 12000, 16000, 20000, 24000, 28000, 32000, 36000]), "data-hold": "4000", "data-hero": data }}>
-  <Shell locale={locale} on="personal" rooms={rooms} agents={agents} end drawer={false}>
+  <Shell locale={locale} on="personal" rooms={rooms} agents={agents} drawer={false}>
     <Fragment slot="page">
       <RoomPage
         locale={locale}

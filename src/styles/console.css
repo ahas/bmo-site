@@ -767,6 +767,15 @@
   height: 24px;
 }
 
+/* While the pill shows, the conversation stands above it, lifted by the pill's height and its margins. */
+.room-msgs {
+  transition: padding-bottom 0.15s var(--ui-move);
+}
+
+.room-msgs:has(> .typing-pill:not(.off)) {
+  padding-bottom: 60px;
+}
+
 .run {
   display: flex;
   flex-direction: column;

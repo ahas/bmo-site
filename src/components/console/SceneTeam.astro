@@ -12,11 +12,12 @@ import type { RoomLine } from "./RoomPage.astro";
 import type { AgentEntry, RoomEntry } from "./Shell.astro";
 import type { TodoItem } from "../../lib/todo";
 
-// The story's first scene: one night in the owner's room. The supervisor hands twelve items to three coders on two
-// machines, one line a launch; two items need the owner's authority and wait for his approval, said in one line; a
-// coder whose job closed takes the next item while its last waits for the deploy; at each hour the deploy queue's flush
-// puts what waits live, and the supervisor says once what went live and what still waits. By morning only the two
-// items awaiting approval are left for him.
+// The story's first scene: one night in the owner's room, its twelve items queued from the start, so the scene's first
+// sight on a phone, where the TODO panel stands open as a drawer, is the night's work. The supervisor hands them to
+// three coders on two machines, one line a launch; two items need the owner's authority and wait for his approval, said
+// in one line; a coder whose job closed takes the next item while its last waits for the deploy; at each hour the
+// deploy queue's flush puts what waits live, and the supervisor says once what went live and what still waits. By
+// morning only the two items awaiting approval are left for him.
 
 interface Props {
   locale: Locale;
@@ -73,13 +74,7 @@ const states: Record<number, TodoItem["state"]> = {
   1311: { 0: "waiting", 18: "running" },
   1312: { 0: "pending" },
 };
-const items: TodoItem[] = Object.entries(states).map(([n, state]) => ({
-  n: Number(n),
-  title: night.titles[Number(n)]!,
-  area: AREA[Number(n)]!,
-  state,
-  shown: { 0: 0, [state[0] === "pending" ? 6 : 4]: 1 },
-}));
+const items: TodoItem[] = Object.entries(states).map(([n, state]) => ({ n: Number(n), title: night.titles[Number(n)]!, area: AREA[Number(n)]!, state }));
 const todo = todoParts(line, items);
 const rooms: RoomEntry[] = [
   { key: "personal", name: "BMO", letter: "B", fill: "orange" },
@@ -104,7 +99,7 @@ const agents: AgentEntry[] = [
         room={{ name: "BMO", letter: "B", fill: "orange" }}
         lines={lines}
         usage={{ account: { text: "account 1" }, session: { text: "74%" }, weekly: { text: "58%" } }}
-        todoCount={line.part({ t: { 0: "0", 4: "10", 6: "12", 11: "10", 13: "9", 17: "7", 20: "5" } })}
+        todoCount={line.part({ t: { 0: "12", 11: "10", 13: "9", 17: "7", 20: "5" } })}
       />
     </Fragment>
     <Fragment slot="panel">
