@@ -159,6 +159,20 @@ describe.skipIf(!ready)("the built pages", () => {
           }
         }
 
+        if (width.mobile) {
+          // At a phone's width every link, button and menu toggle the page draws is a target a finger reaches, the skip
+          // link that waits above the window among them.
+          const small = await page.evaluate(() =>
+            Array.from(document.querySelectorAll("a, button, summary"))
+              .filter((control) => !control.closest("[aria-hidden=true]"))
+              .map((control) => ({ control, box: control.getBoundingClientRect() }))
+              .filter(({ box }) => box.width > 0 && box.height > 0 && box.height < 44)
+              .map(({ control, box }) => `${control.tagName}.${(control as HTMLElement).className} "${(control.textContent ?? "").trim().slice(0, 30)}" ${Math.round(box.height)}px`)
+          );
+
+          expect(small).toEqual([]);
+        }
+
         // Nothing reaches past the window's right edge, at the top or after scrolling to the end.
         for (const at of ["top", "end"]) {
           if (at === "end") await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -198,26 +212,44 @@ describe.skipIf(!ready)("the built pages", () => {
   }
 
   // On a phone the story's drawing follows its words and stays in the flow, and the call to action takes the whole
-  // width; on a desktop the drawing holds still beside its words while they scroll.
-  for (const width of [WIDTHS[0]!, WIDTHS[2]!]) {
+  // width; on a desktop and a tablet the six drawings share one panel beside the words that holds still through the
+  // whole story and shows only the drawing of the step in the window's middle.
+  for (const width of WIDTHS) {
     test(`the story and the call to action at the ${width.name}'s width`, async () => {
       const page = await opened(width, "/ko/");
-      const steps = await page.locator("#how .story-step").evaluateAll((all) =>
-        all.map((step) => {
-          const text = step.querySelector(".story-text")!.getBoundingClientRect();
-          const mock = step.querySelector(".mock")!;
-          const box = mock.getBoundingClientRect();
-          return { position: getComputedStyle(mock).position, textBottom: text.bottom, textRight: text.right, mockTop: box.top, mockLeft: box.left };
-        })
-      );
+      const layout = () =>
+        page.locator("#how .story-step").evaluateAll((all) =>
+          all.map((step) => {
+            const text = step.querySelector(".story-text")!.getBoundingClientRect();
+            const mock = step.querySelector(".mock")!;
+            const box = mock.getBoundingClientRect();
+            return { position: getComputedStyle(mock).position, shown: getComputedStyle(mock).visibility === "visible", textBottom: text.bottom, textRight: text.right, mockTop: box.top, mockBottom: box.bottom, mockLeft: box.left };
+          })
+        );
+      const steps = await layout();
 
       for (const step of steps) {
         if (width.mobile) {
           expect(step.position).toBe("static");
+          expect(step.shown).toBe(true);
           expect(step.mockTop).toBeGreaterThanOrEqual(step.textBottom);
         } else {
           expect(step.position).toBe("sticky");
-          expect(step.mockLeft).toBeGreaterThanOrEqual(step.textRight);
+          expect(step.mockLeft).toBe(steps[0]!.mockLeft);
+          expect(step.mockLeft).toBeGreaterThanOrEqual(Math.max(...steps.map((one) => one.textRight)));
+        }
+      }
+
+      if (!width.mobile) {
+        // Each step's words brought to the window's middle: its drawing alone shows, whole inside the window.
+        for (let index = 0; index < steps.length; index++) {
+          await page.locator("#how .story-text").nth(index).evaluate((text) => text.scrollIntoView({ block: "center" }));
+          await page.waitForTimeout(250);
+          const now = await layout();
+
+          expect(now.flatMap((step, at) => (step.shown ? [at] : []))).toEqual([index]);
+          expect(now[index]!.mockTop).toBeGreaterThanOrEqual(0);
+          expect(now[index]!.mockBottom).toBeLessThanOrEqual(width.viewport.height);
         }
       }
 
@@ -229,6 +261,30 @@ describe.skipIf(!ready)("the built pages", () => {
       await page.context().close();
     });
   }
+
+  // Without the script a desktop shows every step's drawing beside its own words, none of them held still.
+  test("the story without the script at the desktop's width", async () => {
+    const context = await browser.newContext({ viewport: WIDTHS[0]!.viewport, javaScriptEnabled: false });
+    const page = await context.newPage();
+
+    await page.goto(`${site.origin}/`, { waitUntil: "load" });
+    const steps = await page.locator("#how .story-step").evaluateAll((all) =>
+      all.map((step) => {
+        const text = step.querySelector(".story-text")!.getBoundingClientRect();
+        const mock = step.querySelector(".mock")!;
+        const box = mock.getBoundingClientRect();
+        return { position: getComputedStyle(mock).position, shown: getComputedStyle(mock).visibility === "visible", textRight: text.right, textTop: text.top, mockLeft: box.left, mockTop: box.top, mockBottom: box.bottom };
+      })
+    );
+
+    for (const [at, step] of steps.entries()) {
+      expect(step.position).toBe("static");
+      expect(step.shown).toBe(true);
+      expect(step.mockLeft).toBeGreaterThanOrEqual(step.textRight);
+      if (at > 0) expect(step.mockTop).toBeGreaterThanOrEqual(steps[at - 1]!.mockBottom);
+    }
+    await context.close();
+  });
 
   // Motion only adds: with the script off, or with it on before anything is scrolled to, every part stands drawn and
   // fully opaque once the page's first entrance has played.

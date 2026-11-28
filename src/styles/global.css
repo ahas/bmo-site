@@ -22,7 +22,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --container: 1168px;
   --cjk: "Noto Sans KR Variable";
-  --nav-bg: rgb(11 14 13 / 0.82);
+  --nav-bg: #0b0e0d;
   --nav-border: rgb(37 48 44 / 0.7);
   --glass: rgb(21 27 25 / 0.6);
   --shadow: rgb(0 0 0 / 0.8);
@@ -58,7 +58,7 @@
     --accent: #0b7356;
     --accent-strong: #0a6a4f;
     --on-accent: #ffffff;
-    --nav-bg: rgb(246 249 248 / 0.86);
+    --nav-bg: #f6f9f8;
     --nav-border: rgb(191 205 200 / 0.7);
     --glass: rgb(255 255 255 / 0.7);
     --shadow: rgb(20 40 33 / 0.28);
@@ -253,8 +253,6 @@ main:focus {
   top: 0;
   z-index: 10;
   background: var(--nav-bg);
-  backdrop-filter: saturate(140%) blur(12px);
-  -webkit-backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid var(--nav-border);
 }
 
@@ -1636,6 +1634,24 @@ main:focus {
 .footer-links a:hover {
   color: var(--text);
   text-decoration: underline;
+}
+
+/* On a phone every link a finger presses stands at least 44px high: the skip link, the brand, the text links and the
+   footer's. */
+@media (max-width: 599px) {
+  .skip,
+  .brand,
+  .text-link,
+  .footer-legal a,
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer-links {
+    gap: 0 18px;
+  }
 }
 
 @media (min-width: 900px) {
