@@ -5,7 +5,7 @@ export const en = {
   meta: {
     title: "BMO: the AI team that carries what you say to the end",
     description:
-      "Say one line in a chat room. BMO files it, a coding agent makes the change, the tests run, it ships, and BMO tells you it's done. Open source.",
+      "Say one line in a chat room. BMO's team carries it to the end while you're away: it remembers what you told it, carries on with the next login when one hits its limit, and puts the previous release back if a deploy fails. Open source.",
   },
   nav: {
     features: "Features",
@@ -25,11 +25,11 @@ export const en = {
     eyebrow: "Open source · MIT licensed",
     titleLines: ["Say it once.", "BMO carries it", "to the end."],
     titleMark: "to the end",
-    sub: "One line in Telegram, Discord or the console is enough. BMO files it, a coding agent makes the change in the repository, the tests run, it ships, and BMO comes back to tell you it's done.",
+    sub: "One line in Telegram, Discord or the console is enough. BMO's team keeps at it while you're away, remembers what you told it last month, carries on with the next login when one hits its limit, and puts the previous release back if a deploy fails.",
     download: "Download the desktop app",
     source: "View the source",
     shotAlt: "The BMO console's room screen. Alex asks BMO to fix the line breaks lost when pasting into notes; BMO files it as #1290 and a coder takes it, while the TODO panel moves earlier work on to deploy and done, and BMO says what went live.",
-    checks: ["Tested before it ships", "Reported back in the room", "Runs on your own machines"],
+    checks: ["Keeps working while you're away", "Remembers what you told it", "Carries on past a usage limit", "Rolls back a deploy that fails"],
   },
   eyebrows: {
     difference: "The difference",
@@ -195,7 +195,7 @@ export const en = {
   },
   closing: {
     lines: ["Now", "just say it."],
-    sub: "Install BMO, connect a room and say what needs doing. It takes the work through the tests and the deploy, and tells you when it's done.",
+    sub: "Install BMO, connect a room and say what needs doing. Its team carries the work to the end, through the night and past a usage limit, and tells you in the room once it's live.",
     cta: "Start on GitHub",
   },
   footer: {

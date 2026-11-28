@@ -1582,6 +1582,11 @@
   .brain-tools .cell:not(:first-child):not(.end) {
     display: none;
   }
+
+  /* A phone's width holds the type, the text and the layer; the other columns would squeeze the text to nothing. */
+  .brain-table .tbl :is(th, td):nth-child(n + 4) {
+    display: none;
+  }
 }
 
 /* The agency */

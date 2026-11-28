@@ -120,13 +120,13 @@ describe.skipIf(!ready)("the built pages", () => {
 
         expect(await page.locator("#features .feature").count()).toBe(9);
         // The story tells four things only a running system gives, each with its words and a scene of the console; the
-        // difference strikes four things through; the call to action stands over its reassurance; the FAQ holds its
-        // questions, each a target a finger reaches.
+        // difference strikes four things through; the call to action stands over its reassurance, a check for each of
+        // the four; the FAQ holds its questions, each a target a finger reaches.
         expect(await page.locator("#how .st").count()).toBe(4);
         expect(await page.locator("#how .console").count()).toBe(4);
         expect(await page.locator("#difference .strikes li").count()).toBe(4);
         expect(await page.locator("#faq details").count()).toBeGreaterThanOrEqual(5);
-        expect(await page.locator(".hero .assurances li").count()).toBe(3);
+        expect(await page.locator(".hero .assurances li").count()).toBe(4);
         // What the release adds, every item with its words, and the two desktop apps, each with its words.
         expect(await page.locator("#new .feature").count()).toBe(10);
         for (const text of await page.locator("#new .feature p").allTextContents()) expect(text.trim().length).toBeGreaterThan(20);

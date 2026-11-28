@@ -10,8 +10,8 @@ interface Props {
 }
 
 // The get-started section: the one line a person hands their coding agent, which reads the install runbook at
-// /install.md and carries the install out, the three kinds of install the agent offers, and where else it installs:
-// a machine without systemd, and the All-in-One desktop app.
+// /install.md and carries the install out, what the first sign-in to the console asks for, the three kinds of install
+// the agent offers, and where else it installs: a machine without systemd, and the All-in-One desktop app.
 const { locale } = Astro.props;
 const words = START[locale];
 const eyebrow = messagesFor(locale).eyebrows.start;
@@ -28,6 +28,7 @@ const eyebrow = messagesFor(locale).eyebrows.start;
       <figcaption>{words.lineLabel}</figcaption>
       <pre><code>{words.line}</code></pre>
     </figure>
+    <p class="start-first">{words.firstSignIn}</p>
     <h3 class="start-presets-title">{words.presetsTitle}</h3>
     <ul class="start-presets">
       {
@@ -67,6 +68,13 @@ const eyebrow = messagesFor(locale).eyebrows.start;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     user-select: all;
+  }
+
+  .start-first {
+    max-width: 720px;
+    margin: -12px 0 32px;
+    color: var(--muted);
+    font-size: 15px;
   }
 
   .start-presets-title {

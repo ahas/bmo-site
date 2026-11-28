@@ -8,6 +8,8 @@ export interface StartWords {
   // What the person hands their coding agent, the runbook's address inside it.
   line: string;
   lineLabel: string;
+  // What the first sign-in to the console asks while the platform has no AI to answer with: a login for one first.
+  firstSignIn: string;
   presetsTitle: string;
   presets: { name: string; body: string }[];
   // Where the agent installs it besides a server of its own: a machine without systemd, and the All-in-One app.
@@ -23,6 +25,7 @@ export const START: Record<Locale, StartWords> = {
     sub: "Your coding agent installs BMO, not you. Open Claude Code or Codex on the machine that will run BMO and give it this one line. It asks which install you want, asks you only for what only you have (a chat bot's token, an AI provider sign-in, a domain), and gives you the console's address when it's done.",
     line: `Read ${ADDRESS} and install BMO on this machine.`,
     lineLabel: "Give this line to your agent",
+    firstSignIn: "Then sign in to the console. While BMO has no AI to answer with yet, the first sign-in opens Getting started and asks for that login before anything else: Claude signed in on the server, a provider's key or a local AI.",
     presetsTitle: "Three ways to install",
     presets: [
       { name: "Personal", body: "Your own BMO, just for you: the console, memory, coding agents, one chat service, documents, notes, calendar, files, mail and remote desktop." },
@@ -37,6 +40,7 @@ export const START: Record<Locale, StartWords> = {
     sub: "BMO는 직접 설치하지 않아도 돼요. 코딩 에이전트가 설치해요. BMO를 돌릴 컴퓨터에서 Claude Code나 Codex를 열고 아래 한 줄을 건네세요. 에이전트는 어떤 설치를 원하는지, 그리고 채팅 봇 토큰, AI 공급자 로그인, 도메인처럼 나만 가진 것만 묻고, 끝나면 콘솔 주소를 알려 줘요.",
     line: `${ADDRESS} 를 읽고 이 컴퓨터에 BMO를 설치해 줘.`,
     lineLabel: "에이전트에게 건넬 한 줄",
+    firstSignIn: "그다음 콘솔에 로그인하세요. BMO가 아직 답할 AI가 없으면 첫 로그인에서 시작 안내가 열리고, 무엇보다 먼저 그 로그인부터 물어요. 서버에서 로그인한 Claude, 공급자의 키, 로컬 AI 중 하나면 돼요.",
     presetsTitle: "설치는 세 가지예요",
     presets: [
       { name: "개인", body: "혼자 쓰는 나만의 BMO예요. 콘솔, 기억, 코딩 에이전트, 채팅 서비스 하나, 문서, 노트, 캘린더, 파일, 메일, 원격 데스크톱이 들어가요." },
@@ -51,6 +55,7 @@ export const START: Record<Locale, StartWords> = {
     sub: "BMO をインストールするのは、あなたではなくコーディングエージェントです。BMO を動かすマシンで Claude Code か Codex を開き、次の 1 行を渡してください。エージェントが尋ねるのは、インストールの種類と、チャットボットのトークン、AI プロバイダーへのサインイン、ドメインなど、あなたにしか用意できないものだけ。終わるとコンソールのアドレスを伝えます。",
     line: `${ADDRESS} を読んで、このマシンに BMO をインストールして。`,
     lineLabel: "エージェントに渡す 1 行",
+    firstSignIn: "次にコンソールにサインインします。BMO にまだ答えるための AI がなければ、最初のサインインで「はじめに」が開き、何より先にそのログインを尋ねます。サーバーでログインした Claude、プロバイダーのキー、ローカル AI のどれかです。",
     presetsTitle: "インストールは 3 種類",
     presets: [
       { name: "個人", body: "ひとりで使う、自分だけの BMO。コンソール、記憶、コーディングエージェント、チャットサービスひとつ、文書、ノート、カレンダー、ファイル、メール、リモートデスクトップが入ります。" },
@@ -65,6 +70,7 @@ export const START: Record<Locale, StartWords> = {
     sub: "BMO 不用你亲手装，交给编程智能体就行。在要运行 BMO 的机器上打开 Claude Code 或 Codex，把下面这一行交给它。它会问你要哪种安装，只向你要只有你才有的东西（聊天机器人的令牌、AI 服务商的登录、域名），装好后告诉你控制台的地址。",
     line: `阅读 ${ADDRESS}，在这台机器上安装 BMO。`,
     lineLabel: "交给智能体的一行",
+    firstSignIn: "然后登录控制台。如果 BMO 还没有能用来回答的 AI，第一次登录会打开入门指南，最先问的就是这个登录：在服务器上登录的 Claude、服务商的密钥或本地 AI，任选其一。",
     presetsTitle: "三种安装",
     presets: [
       { name: "个人", body: "只属于你自己的 BMO：控制台、记忆、编程智能体、一个聊天服务、文档、笔记、日历、文件、邮件和远程桌面。" },
