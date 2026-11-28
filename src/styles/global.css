@@ -160,6 +160,12 @@
   --ui-ansi-red: #ffa2a2;
   --ui-ansi-green: #05df72;
   --ui-scrim: rgb(0 0 0 / 0.5);
+  --ui-face: #5fbf9c;
+  --ui-pill: #18181b;
+  --ui-pill-text: #e4e4e7;
+  --ui-knob: #ffffff;
+  --ui-on-avatar: #ffffff;
+  --ui-doc-accent: #ff6467;
 }
 
 @media (prefers-color-scheme: light) {
@@ -193,6 +199,7 @@
     --ui-ansi-red: #9f0712;
     --ui-ansi-green: #016630;
     --ui-scrim: rgb(0 0 0 / 0.3);
+    --ui-doc-accent: #c10007;
   }
 }
 
@@ -1477,7 +1484,8 @@ main:focus {
 
 @media (min-width: 1024px) {
   .st-slot .console,
-  .story-stage {
+  .story-stage,
+  .story-stage .console {
     --cw: 1024px;
     --ch: 720px;
   }
@@ -1589,7 +1597,8 @@ main:focus {
 
 @media (min-width: 1280px) {
   .st-slot .console,
-  .story-stage {
+  .story-stage,
+  .story-stage .console {
     --cw: 1280px;
     --ch: 800px;
   }

@@ -93,10 +93,9 @@
   overflow: hidden;
 }
 
-.ui-console.instant,
-.ui-console .instant,
-.ui-console.instant *,
-.ui-console .instant * {
+/* A screen set back to its first tick stands there at once; its root keeps its own motion, and the panes the story's
+   stage fades between keep theirs. */
+.ui-console.instant *:not(.pg, .pn, .sb) {
   transition: none !important;
   animation: none !important;
 }
@@ -391,7 +390,7 @@
   height: 20px;
   border-radius: 50%;
   background: var(--av, var(--ui-avatar-teal));
-  color: #ffffff;
+  color: var(--ui-on-avatar);
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
@@ -410,7 +409,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #5fbf9c;
+  background: var(--ui-face);
 }
 
 .busy {
@@ -757,9 +756,9 @@
   gap: 8px;
   padding: 6px 12px 6px 6px;
   border-radius: 16px;
-  background: #18181b;
+  background: var(--ui-pill);
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.15);
-  color: #e4e4e7;
+  color: var(--ui-pill-text);
   translate: -50% 0;
 }
 
@@ -1186,7 +1185,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--ui-knob);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
   transition: translate 0.2s var(--ui-move);
 }
@@ -1781,7 +1780,7 @@
 }
 
 .doc-kind {
-  color: #ff6467;
+  color: var(--ui-doc-accent);
   font-weight: 600;
 }
 
@@ -1795,7 +1794,7 @@
 .doc-lead {
   margin-top: 16px !important;
   padding: 12px 16px;
-  border-left: 4px solid #ff6467;
+  border-left: 4px solid var(--ui-doc-accent);
   border-radius: 4px;
   background: var(--ui-bg-elevated);
   font-size: 16px;

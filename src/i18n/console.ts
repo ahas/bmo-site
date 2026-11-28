@@ -603,7 +603,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     ui: {
       search: "搜索…",
       sections: { admin: "系统服务", apps: "应用", room: "房间", agents: "智能体" },
-      screens: { db: "DB", research: "调研", monitor: "监控", documents: "文档查看器", catalogue: "应用商店", siren: "缓存警报", brain: "大脑", agency: "代理中心", org: "组织", platform: "平台设置" },
+      screens: { db: "DB", research: "调研", monitor: "监控", documents: "文档查看器", catalogue: "应用商店", siren: "缓存警报", brain: "Brain", agency: "代理中心", org: "组织", platform: "平台设置" },
       appScreens: { notes: "笔记", calendar: "日历", documents: "文档", catalogue: "应用目录" },
       message: "消息",
       typing: "正在输入…",

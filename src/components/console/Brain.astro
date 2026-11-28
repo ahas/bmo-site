@@ -9,9 +9,8 @@ import type { timeline } from "../../lib/live";
 // The brain's screen: its toolbar (the brain, the view, the search words, the filter and the create button), the
 // index with its three tabs, the memories' table and the open memory with its fields. The memory open is a tip the
 // owner gave in October, stored in English as the brain stores every memory and read in the console's language. Where
-// the screen plays in the story (`line`), its rows arrive, the tip is selected and opened, and its use counts up once
-// a coder has read it; at a canvas narrower than the brain's three panes the index steps aside and the memory stands
-// over the table.
+// the screen plays in the story (`line`), its rows arrive and the tip is selected and opened; on a page narrower than
+// the brain's three panes the index steps aside and the memory stands over the table.
 
 interface Props {
   locale: Locale;
@@ -30,7 +29,6 @@ const rows = [
 const live = (keys: Parameters<ReturnType<typeof timeline>["part"]>[0], base = "") => (line ? line.part(keys, base) : { attrs: base ? { class: base } : {}, text: "" });
 const rowAttrs = (on: boolean) => (on ? live({ s: { 0: 0, 1: 1 }, a: { 0: "off", 1: "on" } }, "rise").attrs : live({ s: { 0: 0, 1: 1 } }, "rise").attrs);
 const pane = live({ s: { 0: 0, 2: 1 } }, "brain-pane").attrs;
-const uses = line ? line.part({ t: { 0: "12", 7: "13" } }) : { attrs: {}, text: "13" };
 ---
 
 <header class="tb"><Sym name="psychology-outline" /><span class="tb-name">{b.title}</span></header>
@@ -107,7 +105,7 @@ const uses = line ? line.part({ t: { 0: "12", 7: "13" } }) : { attrs: {}, text: 
       <dd>{fill(b.versionOf, { n: 1, of: 1 })}</dd>
       <dt>{b.fields.use}</dt>
       <dd>
-        {fill(b.useLine, { uses: "@", importance: 8 }).split("@")[0]}<span class:list={["roll", uses.attrs.class]} {...rest(uses.attrs)}>{uses.text}</span>{fill(b.useLine, { uses: "@", importance: 8 }).split("@")[1]}
+        {fill(b.useLine, { uses: 13, importance: 8 })}
       </dd>
       <dt>{b.fields.writer}</dt>
       <dd>bmo · {date("2026-10-14")}</dd>

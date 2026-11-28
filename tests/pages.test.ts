@@ -379,7 +379,7 @@ describe.skipIf(!ready)("the built pages", () => {
     const rows = () => page.locator(".hv .todo-row:not(.off)").count();
     const before = await rows();
 
-    await page.evaluate(() => window.scrollTo(0, 420));
+    await page.evaluate(() => window.scrollTo({ top: 420, behavior: "instant" }));
     let last = await changes(".hv");
     for (let window = 0; window < 4; window++) {
       await page.waitForTimeout(4500);
@@ -392,13 +392,13 @@ describe.skipIf(!ready)("the built pages", () => {
     await page.waitForTimeout(2000);
     expect(await rows()).toBeGreaterThan(before - 1);
 
-    await page.locator("#download").evaluate((section) => section.scrollIntoView());
+    await page.locator("#download").evaluate((section) => section.scrollIntoView({ behavior: "instant" }));
     await page.waitForTimeout(600);
     const away = await changes(".hv");
     await page.waitForTimeout(6000);
     expect(await changes(".hv")).toBe(away);
 
-    await page.evaluate(() => window.scrollTo(0, 420));
+    await page.evaluate(() => window.scrollTo({ top: 420, behavior: "instant" }));
     await page.waitForTimeout(4600);
     expect(await changes(".hv")).toBeGreaterThan(away);
     await context.close();
@@ -440,7 +440,7 @@ describe.skipIf(!ready)("the built pages", () => {
       }).observe(document.querySelector("main")!, { subtree: true, childList: true, attributes: true, characterData: true });
     });
     for (const at of [0, 420, 4000]) {
-      await page.evaluate((y) => window.scrollTo(0, y), at);
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), at);
       await page.waitForTimeout(3000);
     }
     expect(await page.evaluate(() => (window as unknown as { moved: number }).moved)).toBe(0);
