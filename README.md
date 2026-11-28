@@ -3,12 +3,13 @@
 # bmo-site
 
 The BMO project's website, served at https://bmo.ahas.io: one landing page in English at `/`, Korean at `/ko/`,
-Japanese at `/ja/` and Simplified Chinese at `/zh/`, with the product's story, what sets it apart, a request followed from a chat room to a release step by step, the console's screens drawn in the page, how BMO compares with the agent products that also carry work from a chat toward a result,
-what the release adds, the two desktop apps' downloads and the list of public repositories. The pages stand dark, and light where the reader's
+Japanese at `/ja/` and Simplified Chinese at `/zh/`, with what an agent harness still leaves undone, the four things only BMO's running system gives (a team that doesn't stop, memory that builds up, subscriptions used to the end, deploys that don't break things), the console's screens drawn in the page and playing while they are in view, how BMO compares with the agent products that also carry work from a chat toward a result,
+what the release adds, the two desktop apps' downloads, how a unit is added, the list of public repositories and the questions people ask. The pages stand dark, and light where the reader's
 system asks for light. It is a static site built with [Astro](https://astro.build); nothing runs on a server and the pages
-ship no framework to the browser. The faces (Mona Sans, JetBrains Mono, and Noto Sans for Korean, Japanese and
-Chinese) are npm packages the build serves from the site itself. The little script a page carries is inline and
-optional: it only adds motion where the reader allows it, and every part of the page stands drawn without it.
+ship no framework to the browser. The faces (Mona Sans, JetBrains Mono, Noto Sans for Korean, Japanese and Chinese,
+and the console's Pretendard) are npm packages the build serves from the site itself. The script a page carries is
+inline and optional: it only adds motion where the reader allows it, plays the drawn screens while they are in view
+and lifts the story's scenes into its stage, and every part of the page stands drawn without it.
 
 ## Build and preview
 
@@ -41,9 +42,12 @@ and 390 pixels wide, in the dark colour scheme and the light one: every key sect
 captured picture stands on the home page and every screen it shows is drawn in it, read as a picture by its words,
 written in the page's language and drawn in the scheme the page stands in, the
 comparison holds a row for every capability with every mark and footnote, the language menu reaches every version, nothing reaches past the window's right edge, and an unknown address
-answers with the not-found page. The story holds its six steps, each drawing beside its words on a desktop and below
-them on a phone, where the call to action takes the whole width; every part stands opaque before it is scrolled to,
-with the script and without it; and every language holds the same lists at the same length. It needs the Chromium build `playwright-core` pins, and skips where it is missing.
+answers with the not-found page. The story holds its four steps, each scene beside its words without the script and
+in one stage that follows the step crossing the window's middle with it, below its words on a phone, where the call
+to action takes the whole width; the hero's console and the current scene keep changing while idle in view, stand
+still out of view, and nothing moves under reduced motion; the comparison's head stays under the header; every part
+stands opaque before it is scrolled to, with the script and without it; no home page shows an em dash or calls a
+screen a demo; and every language holds the same lists at the same length. It needs the Chromium build `playwright-core` pins, and skips where it is missing.
 
 ## Deploying
 
@@ -63,13 +67,14 @@ the host serves.
 |---|---|
 | `src/pages/` | The English page, the Korean page under `ko/`, the not-found page and the sitemap |
 | `src/components/Home.astro` | Every section of the landing page, in the words of one language |
-| `src/components/Difference.astro`, `Story.astro` | The struck-through difference, and the request followed step by step with its drawings |
-| `src/components/console/` | The console's screens the home page draws, each in the words of the page's language |
+| `src/components/Difference.astro`, `Story.astro`, `Faq.astro` | The struck-through difference, the four steps with their scenes, and the questions people ask |
+| `src/components/LiveScript.astro` | The page's one inline script: reveals, the hero's tilt, the drawn screens' timelines and the story's stage |
+| `src/components/console/` | The console's shell, parts and screens the home page draws, one component a screen |
 | `src/layouts/Layout.astro` | The document head, the navigation and the footer |
 | `src/i18n/` | The words of the site, `en.ts`, `ko.ts`, `ja.ts` and `zh.ts` in one shape |
 | `src/lib/` | The addresses, the release read and the list of public repositories |
 | `src/assets/shots/` | The screenshots the guidebook shows, as WebP sources the build turns into AVIF and WebP sizes |
-| `src/styles/global.css` | The one stylesheet |
+| `src/styles/global.css`, `console.css` | The page's stylesheet with every token, and the console's shell and parts |
 | `scripts/shots/` | The capture scripts the screenshots were taken with |
 | `scripts/deploy/` | The deployment's check that the site's address serves the release's build |
 | `testbed.toml` | How the testbed checks, tests, builds and deploys the site |
@@ -77,12 +82,16 @@ the host serves.
 
 ## Screens on the home page
 
-The home page shows no screenshot. Every screen it shows, the console's room and TODO board in the hero, a team's
-settings beside what's new, and the agency, a job's run, the brain and a research document in the screens section,
-is drawn in the page by a component under `src/components/console/`, from the stylesheet's tokens and the words in
-`src/i18n/` under `console`. It stands in the page's language, dark or light with the page, laid out at every width,
-and its small live parts move only where the reader allows motion. Each is one picture to a screen reader, read by
-its words, and shows demo data only.
+The home page shows no screenshot. Every screen it shows, the console's room and TODO panel in the hero, the four
+scenes of the story, the organisation beside what's new, and the agency, a job's run, the brain and a research
+document in the screens section, is drawn in the page by a component under `src/components/console/`, in the
+console's own composition and tokens (the `.ui-console` scope) and with the console's own labels, held with the rest
+of their words in `src/i18n/console.ts`. A screen is laid out on a canvas of the console's size and scaled to its
+place, so its sidebar, bars and panels keep their measures, and the canvas answers to its own width as the console
+does: the phone's console below 768. A live screen plays a timeline (`src/lib/live.ts`): each part carries its tracks,
+the page is built at the tick that tells the screen's story, and the script plays the ticks while the screen is in
+view. Each is one picture to a screen reader, read by its words. It holds invented, harmless data, every state and
+event in it is one BMO's documents describe, and nothing on the page calls it a demo.
 
 ## Screenshots
 

@@ -1,0 +1,94 @@
+---
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+import { rest } from "../../lib/live";
+
+import type { Locale } from "../../i18n";
+
+// An agent's run log, as the console opens it on a TODO item: the agent and its uptime at the head, then each line by
+// its time and its kind (시작, 생각, 텍스트, 툴 호출, 툴 결과, 컨텍스트, 메모, 끝) with its body. A tool call is its
+// description over the terminal's look: the prompt line with the agent, the checkout and the time, the blue prompt
+// mark and the command, then its result settling once it is done.
+
+export interface LogLine {
+  kind: "start" | "thinking" | "text" | "tool" | "result" | "context" | "note" | "end";
+  time: string;
+  body?: string;
+  /** A tool call: what it is for, the tool, the checkout and the command, and its result. */
+  call?: {
+    describe: string;
+    tool: string;
+    checkout?: string;
+    /** The shell line it ran; a call of another tool stands with its result alone. */
+    command?: string;
+    output?: string[];
+    result: { attrs: Record<string, string>; done: string };
+  };
+  attrs?: Record<string, string>;
+}
+
+interface Props {
+  locale: Locale;
+  agent: string;
+  uptime: string;
+  /** The seconds the uptime starts from, which the script counts on while the screen is in view. */
+  clockFrom?: number;
+  lines: LogLine[];
+}
+
+const { locale, agent, uptime, clockFrom, lines } = Astro.props;
+const ui = CONSOLE[locale].ui;
+const KIND_CLASS: Partial<Record<LogLine["kind"], string>> = { tool: "k-tool", note: "k-note", text: "k-text" };
+const clock = clockFrom === undefined ? {} : { "data-clock": JSON.stringify({ from: clockFrom, fmt: ui.log.uptime }) };
+---
+
+<div class="log-head">
+  <Sym name="smart-toy-outline" />
+  {agent}
+  <span class="dim" {...clock}>{uptime}</span>
+</div>
+<div class="log">
+  {
+    lines.map((line) => (
+      <div class:list={["ll", line.attrs?.class]} {...rest(line.attrs)}>
+        <time>{line.time}</time>
+        <span class:list={["kind", KIND_CLASS[line.kind]]}>{ui.log[line.kind]}</span>
+        {line.body && <p class="body">{line.body}</p>}
+        {line.call && (
+          <div class="body tc">
+            <span class="tc-top">
+              <Sym name={line.call.command ? "terminal" : "psychology-outline"} size={16} />
+              <span>{line.call.describe}</span>
+              <span class="tool">{line.call.tool}</span>
+            </span>
+            <span class="term">
+              {line.call.checkout && (
+                <span class="tl">
+                  <span class="g">{line.call.checkout}</span> <span class="y">{line.time}</span>
+                </span>
+              )}
+              {line.call.command && (
+                <span class="tl">
+                  <span class="b">❯</span> <span class="cmd">{line.call.command}</span>
+                </span>
+              )}
+              {line.call.output?.map((out) => (
+                <span class="tl out g">{out}</span>
+              ))}
+            </span>
+            <span class:list={["tc-res", line.call.result.attrs.class]} {...rest(line.call.result.attrs)}>
+              <span class="r-run">
+                <Sym name="progress-activity" size={16} class="spin" />
+                {ui.log.running.replace("{time}", "")}
+              </span>
+              <span class="r-ok">
+                <Sym name="check-circle-outline" size={16} />
+                {line.call.result.done}
+              </span>
+            </span>
+          </div>
+        )}
+      </div>
+    ))
+  }
+</div>

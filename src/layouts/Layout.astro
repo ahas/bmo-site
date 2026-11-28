@@ -12,7 +12,10 @@ import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/noto-sans-kr";
 import "@fontsource-variable/noto-sans-jp";
 import "@fontsource-variable/noto-sans-sc";
+// The console's own face, for the screens the home page draws of it: Pretendard, split by the characters a page holds.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "../styles/global.css";
+import "../styles/console.css";
 
 import type { Locale } from "../i18n";
 
@@ -80,7 +83,7 @@ const sections = [
           <a href={`${home}#compare`}>{t.nav.compare}</a>
           <a href={`${home}#download`}>{t.nav.download}</a>
           {sections.map((section) => <a href={section.href} aria-current={section.current ? "page" : undefined}>{section.label}</a>)}
-          <a href={`${home}#repositories`}>{t.nav.repositories}</a>
+          <a href={`${home}#repositories`}>{t.nav.extend}</a>
         </nav>
         <div class="nav-end">
           <details class="lang-menu">

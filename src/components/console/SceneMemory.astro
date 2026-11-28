@@ -1,0 +1,94 @@
+---
+import Brain from "./Brain.astro";
+import Canvas from "./Canvas.astro";
+import RunLog from "./RunLog.astro";
+import Shell from "./Shell.astro";
+import { CONSOLE } from "../../i18n/console";
+import { ticksAttr, timeline } from "../../lib/live";
+
+import type { Locale } from "../../i18n";
+import type { LogLine } from "./RunLog.astro";
+import type { RoomEntry } from "./Shell.astro";
+
+// The story's second scene: the supervisor's brain open on a tip the owner gave in October, and beside it the run log
+// of coder-03 starting #1290 in November. The coder reads the brain of the supervisor it works for by its situation
+// before the work, as its standing rules tell it, finds the tip, adds the browser test it asks for and says so; the
+// tip's use counts up. Then the job goes on, a call at a time. Two agents' brains share nothing: what the coder reads
+// is its supervisor's.
+
+interface Props {
+  locale: Locale;
+  label: string;
+}
+
+const { locale, label } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const lesson = words.lesson;
+const TIMES = [0, 200, 800, 1600, 2600, 3400, 4000, 4400, 8400, 9400, 12400, 13400, 16400, 17400];
+// Built once the coder has read the tip and said it followed it.
+const line = timeline(TIMES.length - 1, 7);
+const shown = (from: number, to?: number) => line.part({ s: to === undefined ? { 0: 0, [from]: 1 } : { 0: 0, [from]: 1, [to]: 0 } }, "rise").attrs;
+const result = (run: number, ok: number) => line.part({ a: { 0: "run", [run]: "run", [ok]: "ok" } }).attrs;
+const done = (seconds: number) => `${ui.log.done} · ${ui.duration.s.replace("{s}", String(seconds))}`;
+const CHECKOUT = "coder-03@bmo-note ~/bmo-note";
+const lines: LogLine[] = [
+  { kind: "start", time: "14:02", body: lesson.start, attrs: shown(3) },
+  {
+    kind: "tool",
+    time: "14:02",
+    attrs: shown(3),
+    call: { describe: lesson.read, tool: "bmo/brain_list", output: [`tip · ${lesson.stored}`, `recallCondition: ${lesson.condition}`], result: { attrs: result(3, 4), done: done(1) } },
+  },
+  {
+    kind: "tool",
+    time: "14:19",
+    attrs: shown(5),
+    call: { describe: words.job.describe[1]!, tool: "Bash", checkout: CHECKOUT, command: "bun test paste-keeps-lines.test.ts", output: [lesson.passed], result: { attrs: result(5, 6), done: done(6) } },
+  },
+  { kind: "text", time: "14:20", body: lesson.said, attrs: shown(7) },
+  {
+    kind: "tool",
+    time: "14:21",
+    attrs: shown(8, 10),
+    call: { describe: words.job.describe[2]!, tool: "Bash", checkout: CHECKOUT, command: "bun run check", output: ["0 errors · 0 warnings"], result: { attrs: result(8, 9), done: done(38) } },
+  },
+  {
+    kind: "tool",
+    time: "14:23",
+    attrs: shown(10, 12),
+    call: { describe: words.job.describe[2]!, tool: "Bash", checkout: CHECKOUT, command: "bmo check", output: ["quick ok · typecheck ok · touched tests ok"], result: { attrs: result(10, 11), done: done(54) } },
+  },
+  {
+    kind: "tool",
+    time: "14:25",
+    attrs: shown(12),
+    call: { describe: words.job.commit, tool: "Bash", checkout: CHECKOUT, command: 'git commit -m "Keep line breaks on paste (#1290)"', output: ["2 files changed, 41 insertions(+), 3 deletions(-)"], result: { attrs: result(12, 13), done: done(1) } },
+  },
+];
+const rooms: RoomEntry[] = [
+  { key: "personal", name: "BMO", letter: "B", fill: "orange" },
+  { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1 },
+  { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
+];
+---
+
+<Canvas label={label} class="scene" attrs={{ "data-live": "step", "data-ticks": ticksAttr(TIMES), "data-hold": "3000", "data-loop": "8" }}>
+  <Shell
+    locale={locale}
+    on="brain"
+    rooms={rooms}
+    agents={[
+      { name: "bmo", letter: "B", fill: "orange" },
+      { name: "coder-03", letter: "C", fill: "violet", busy: { "data-st": "on" } },
+    ]}
+    drawer
+  >
+    <Fragment slot="page">
+      <Brain locale={locale} line={line} />
+    </Fragment>
+    <Fragment slot="panel">
+      <RunLog locale={locale} agent="coder-03" uptime={ui.log.uptime.replace("{time}", "23:41")} clockFrom={1421} lines={lines} />
+    </Fragment>
+  </Shell>
+</Canvas>

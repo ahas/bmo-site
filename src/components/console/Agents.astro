@@ -1,126 +1,142 @@
 ---
-import Frame from "./Frame.astro";
-import { messagesFor } from "../../i18n";
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+import { fill, rest } from "../../lib/live";
 
 import type { Locale } from "../../i18n";
+import type { timeline } from "../../lib/live";
 
-// The agency's roles: each role with its tool bundle and how many of its seats run now, a bar beside the count.
+// The agency's screen. On its roles tab (`roles`) the table of the roles the agency runs work in: each role's run line,
+// its feature bundles, its skills and prompt, and how many of its seats run now. On its agents tab (`agents`) the role
+// agents' table, each agent with its state, its role, its own road (provider and model), its sessions and switches, and
+// the settings dialog of coder-02 open over it on its fallbacks, which stand beside the agent's road and never in its
+// place. Where the screen plays in the story (`line`), coder-02's state names the fallback its job moved to.
 
 interface Props {
   locale: Locale;
-  /** The words a screen reader reads for the whole drawing. */
-  label: string;
+  state: "roles" | "agents";
+  line?: ReturnType<typeof timeline>;
+  /** The tick at which coder-02's job moves to its first fallback. */
+  movedAt?: number;
 }
 
-const { locale, label } = Astro.props;
-const a = messagesFor(locale).console.agents;
-const running = (busy: number, total: number): string => a.running.replace("{busy}", String(busy)).replace("{total}", String(total));
+const { locale, state, line, movedAt = 0 } = Astro.props;
+const ui = CONSOLE[locale].ui;
+const a = ui.agents;
+const ROLES = [
+  { role: "worker", line: "worker", bundle: a.bundles.read, busy: 2, total: 3 },
+  { role: "coder", line: "worker", bundle: a.bundles.read, busy: 3, total: 3 },
+  { role: "helper", line: "worker", bundle: a.bundles.read, busy: 0, total: 2 },
+  { role: "producer", line: "worker", bundle: a.bundles.read, busy: 0, total: 2 },
+  { role: "voyager", line: "search", bundle: a.bundles.sites, busy: 0, total: 4 },
+  { role: "seeker", line: "browse", bundle: a.bundles.sites, busy: 1, total: 4 },
+];
+const job = line ? line.part({ t: { 0: "#1290 · Claude Code · opus", [movedAt]: "#1290 · Codex · gpt-5.6" } }) : { attrs: {}, text: "#1290 · Codex · gpt-5.6" };
+const AGENTS = [
+  { name: "coder-01", job: "#1288 · Claude Code · opus", road: "Claude Code · opus" },
+  { name: "coder-02", job: "", road: "Claude Code · opus" },
+  { name: "coder-03", job: "", road: "qwen3.8-flash" },
+  { name: "seeker-01", job: "", road: "OpenRouter · openai/gpt-5.6", role: "seeker" },
+];
 ---
 
-<Frame label={label} title={a.title}>
-  <div class="agents">
-    <div class="c-row agents-tabs">
-      {a.tabs.map((tab, index) => <span class:list={["agents-tab", index === 0 && "agents-tab-on"]}>{tab}</span>)}
+<div class="tabs agency-tabs">
+  <span class:list={["tab", state === "roles" && "on"]}><Sym name="badge-outline" size={16} />{a.tabs.roles}</span>
+  <span class:list={["tab", state === "agents" && "on"]}><Sym name="group-outline" size={16} />{a.tabs.agents}</span>
+  <span class="tab"><Sym name="folder-outline" size={16} />{a.tabs.repositories}</span>
+  <span class="tab wide-only"><Sym name="deployed-code-outline" size={16} />{a.tabs.models}</span>
+  <span class="field agency-find wide-only"><Sym name="search" size={16} />{a.find}</span>
+</div>
+{
+  state === "roles" ? (
+    <table class="tbl agency-table">
+      <thead>
+        <tr>
+          <th>{a.roleColumns.role}</th>
+          <th>{a.roleColumns.line}</th>
+          <th>{a.roleColumns.bundles}</th>
+          <th class="wide-only">{a.roleColumns.skills}</th>
+          <th class="wide-only">{a.roleColumns.prompt}</th>
+          <th>{a.roleColumns.agents}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ROLES.map((role) => (
+          <tr>
+            <td class="mono">{role.role}</td>
+            <td class="mono">{role.line}</td>
+            <td>
+              <span class="chip neutral">{role.bundle}</span>
+            </td>
+            <td class="dim wide-only">{a.byDefault}</td>
+            <td class="dim wide-only">{a.none}</td>
+            <td>{fill(a.running, role)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <div class="agency-agents">
+      <table class="tbl agency-table">
+        <thead>
+          <tr>
+            <th>{a.columns.agent}</th>
+            <th>{a.columns.state}</th>
+            <th>{a.columns.role}</th>
+            <th>{a.columns.road}</th>
+            <th class="wide-only">{a.columns.sessions}</th>
+            <th class="wide-only">{a.columns.enabled}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {AGENTS.map((agent) => (
+            <tr>
+              <td class="mono">{agent.name}</td>
+              <td>
+                {agent.name === "coder-02" ? (
+                  <span class="agent-job">
+                    <Sym name="progress-activity" size={16} class="spin pr-ink" />
+                    <span class:list={[job.attrs.class]} {...rest(job.attrs)}>
+                      {job.text}
+                    </span>
+                  </span>
+                ) : agent.job ? (
+                  <span class="agent-job">
+                    <Sym name="progress-activity" size={16} class="spin pr-ink" />
+                    {agent.job}
+                  </span>
+                ) : null}
+              </td>
+              <td class="mono">{agent.role ?? "coder"}</td>
+              <td>{agent.road}</td>
+              <td class="wide-only">{agent.job || agent.name === "coder-02" ? 1 : 0}</td>
+              <td class="wide-only">
+                <span class="sw" data-st="on" />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <section class="dialog">
+        <p class="dialog-head">
+          <span>coder-02</span>
+          <Sym name="close" size={20} />
+        </p>
+        <p class="dialog-field">
+          <span class="dim">{a.columns.road}</span>
+          <span>Claude Code · opus</span>
+        </p>
+        <p class="dialog-sec">{a.fallbacks}</p>
+        <ol class="dialog-list">
+          <li>
+            <span class="num">1</span>Codex · gpt-5.6
+          </li>
+          <li>
+            <span class="num">2</span>OpenRouter · openai/gpt-5.6
+          </li>
+        </ol>
+        <p class="dialog-hint">{a.fallbacksHint}</p>
+      </section>
     </div>
-    <div class="agents-table">
-      <div class="agents-line c-head">
-        {a.head.map((cell) => <span class="c-clip">{cell}</span>)}
-      </div>
-      {
-        a.rows.map((row, index) => (
-          <div class="agents-line pop" style={`--delay: ${0.1 + index * 0.12}s`}>
-            <span class="mono">{row.role}</span>
-            <span class="c-clip">
-              <span class="chip">{row.bundle}</span>
-            </span>
-            <span class="agents-seats">
-              <span class="c-row">
-                {row.busy > 0 && <span class="pulse agents-pulse" />}
-                <span class:list={["c-clip", row.busy === 0 && "c-faint"]}>{running(row.busy, row.total)}</span>
-              </span>
-              <span class="agents-bar" style={`--load: ${row.busy / row.total}`}>
-                <span />
-              </span>
-            </span>
-          </div>
-        ))
-      }
-    </div>
-  </div>
-</Frame>
-
-<style>
-  .agents {
-    display: grid;
-    gap: 16px;
-    padding: 16px;
-  }
-
-  .agents-tabs {
-    gap: 4px;
-    overflow: hidden;
-  }
-
-  .agents-tab {
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .agents-tab-on {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: 0 0 0 1px var(--ring);
-  }
-
-  .agents-table {
-    display: grid;
-  }
-
-  .agents-line {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.3fr);
-    align-items: center;
-    gap: 12px;
-    padding: 12px 4px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .agents-line:last-child {
-    border-bottom: 0;
-  }
-
-  /* A bundle's name narrower than its column ends in an ellipsis rather than a cut. */
-  .agents-line .chip {
-    max-width: 100%;
-    vertical-align: middle;
-  }
-
-  .agents-seats {
-    display: grid;
-    gap: 6px;
-  }
-
-  .agents-seats .c-row {
-    gap: 8px;
-  }
-
-  .agents-pulse {
-    color: var(--accent);
-  }
-
-  .agents-bar {
-    height: 4px;
-    border-radius: 999px;
-    background: var(--surface);
-    overflow: hidden;
-  }
-
-  .agents-bar span {
-    display: block;
-    width: calc(var(--load) * 100%);
-    height: 100%;
-    background: var(--accent);
-  }
-</style>
+  )
+}

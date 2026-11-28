@@ -15,7 +15,7 @@ You don't install BMO by typing commands one by one. Open a coding agent such as
 Read https://bmo.ahas.io/install.md and install BMO on this machine.
 ```
 
-The agent reads the install runbook from start to finish and then runs every command itself. It asks you only for what only you have: which install you want, your chat bot's token, the name and password for the console, a domain, any sign-in that has to happen in a browser, and your approval when the computer asks for administrator rights. It gathers the questions a step needs and asks them all at once.
+The agent reads the install guide from start to finish and then runs every command itself. It asks you only for what only you have: which install you want, your chat bot's token, the name and password for the console, a domain, any sign-in that has to happen in a browser, and your approval when the computer asks for administrator rights. It gathers the questions a step needs and asks them all at once.
 
 ## The computer you need
 
@@ -113,7 +113,7 @@ If you already have a BMO server, use the **BMO Remote Controller** app instead.
 
 ## Good to know
 
-- The original install runbook is [install.md](https://bmo.ahas.io/install.md), and the install kinds are in `presets.toml` in the [bmo repository](https://github.com/ahas/bmo).
+- The original install guide is [install.md](https://bmo.ahas.io/install.md), and the install kinds are in `presets.toml` in the [bmo repository](https://github.com/ahas/bmo).
 - All settings and secrets live under one data folder (`~/.local/share/bmo/data`).
 - Ports already used by other programs are skipped, and the next free one is used.
 - The All-in-One app's Windows path is built, but according to its documentation it has not yet been run on a real Windows machine.

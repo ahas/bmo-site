@@ -132,7 +132,13 @@ function slug(text: string): string {
 }
 
 function text(value: unknown): string | undefined {
-  return typeof value === "string" && value.trim().length > 0 ? value : undefined;
+  return typeof value === "string" && value.trim().length > 0 ? undashed(value) : undefined;
+}
+
+// The site shows no em dash, so a unit's words are set without one and keep their meaning: an aside between two dashes
+// on one line stands in parentheses, and a dash left alone introduces what follows it with a colon.
+function undashed(words: string): string {
+  return words.replace(/[ \t]*—[ \t]*([^—\n]+?)[ \t]*—/g, " ($1)").replace(/[ \t]*—[ \t]*/g, ": ");
 }
 
 function shown(value: unknown): string {

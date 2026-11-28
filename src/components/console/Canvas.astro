@@ -1,0 +1,17 @@
+---
+// One screen of the console drawn in the page: a canvas of the console's own size, scaled to the room the page gives
+// it (`console.css`). The root is one picture to a screen reader, read by its `label`; the drawing inside is hidden
+// from it. A root that lives carries its timeline in `attrs`, which the page's script plays while it is in view.
+
+interface Props {
+  label: string;
+  class?: string;
+  attrs?: Record<string, string>;
+}
+
+const { label, class: className, attrs = {} } = Astro.props;
+---
+
+<div class:list={["console", "ui-console", className]} role="img" aria-label={label} {...attrs}>
+  <div class="cv" aria-hidden="true"><slot /></div>
+</div>

@@ -13,8 +13,10 @@ import type { Browser, Page } from "playwright-core";
 // download section its two desktop apps, no captured picture stands on the page and every screen it shows is drawn in
 // it, read as a picture by its words, its own words in the page's language and its colours the scheme's the page
 // stands in, the comparison stands whole, the language menu reaches every version, and nothing is wider than the
-// window. Run `bun run build` first; the test reads dist/ as a static host serves it, and is
-// skipped where the browser build Playwright pins is not on the machine.
+// window. The drawn screens live while they are idle in view and stand still out of it and under reduced motion, the
+// story's stage follows the step crossing the window's middle, and the comparison's head stays under the header. Run
+// `bun run build` first; the test reads dist/ as a static host serves it, and is skipped where the browser build
+// Playwright pins is not on the machine.
 
 const ready = (() => {
   try {
@@ -44,15 +46,15 @@ const PAGES = [
 
 const SCHEMES = ["dark", "light"] as const;
 
-const SECTIONS = ["#hero-title", "#difference-title", "#new-title", "#how-title", "#features-title", "#screens-title", "#compare-title", "#start-title", "#download-title", "#repositories-title", "#closing-title"];
+const SECTIONS = ["#hero-title", "#difference-title", "#new-title", "#how-title", "#features-title", "#screens-title", "#compare-title", "#start-title", "#download-title", "#repositories-title", "#faq-title", "#closing-title"];
 
 // The comparison's capabilities and the products BMO is set beside, as src/lib/comparison.ts holds them.
 const CAPABILITIES = 6;
 const PRODUCTS = 4;
 
-// The console's screens the home page draws: the room in the hero, the settings beside what's new, and four more in
-// the screens section.
-const DRAWN = 6;
+// The console's screens the home page draws: the room in the hero, a scene for each of the story's four steps, the
+// organisation beside what's new, and four more in the screens section.
+const DRAWN = 10;
 
 /** The relative luminance of a computed colour, `rgb(r, g, b)`. */
 function luminance(colour: string): number {
@@ -117,11 +119,13 @@ describe.skipIf(!ready)("the built pages", () => {
         }
 
         expect(await page.locator("#features .feature").count()).toBe(9);
-        // The story follows one request through its six steps, each with its words and a drawing of the console; the
-        // difference strikes three things through; the call to action stands over its reassurance.
-        expect(await page.locator("#how .story-step").count()).toBe(6);
-        expect(await page.locator("#how .story-step .mock").count()).toBe(6);
-        expect(await page.locator("#difference .struck li").count()).toBe(3);
+        // The story tells four things only a running system gives, each with its words and a scene of the console; the
+        // difference strikes four things through; the call to action stands over its reassurance; the FAQ holds its
+        // questions, each a target a finger reaches.
+        expect(await page.locator("#how .st").count()).toBe(4);
+        expect(await page.locator("#how .console").count()).toBe(4);
+        expect(await page.locator("#difference .strikes li").count()).toBe(4);
+        expect(await page.locator("#faq details").count()).toBeGreaterThanOrEqual(5);
         expect(await page.locator(".hero .assurances li").count()).toBe(3);
         // What the release adds, every item with its words, and the two desktop apps, each with its words.
         expect(await page.locator("#new .feature").count()).toBe(10);
@@ -137,11 +141,18 @@ describe.skipIf(!ready)("the built pages", () => {
         // its own words written in the page's language, and drawn light or dark as the page stands.
         expect(await page.locator("main img").count()).toBe(0);
         const drawn = await page.locator(".console").evaluateAll((all) =>
-          all.map((screen) => ({ role: screen.getAttribute("role"), label: screen.getAttribute("aria-label") ?? "", text: screen.textContent ?? "", background: getComputedStyle(screen).backgroundColor }))
+          all.map((screen) => ({
+            role: screen.getAttribute("role"),
+            label: screen.getAttribute("aria-label") ?? "",
+            text: screen.textContent ?? "",
+            background: getComputedStyle(screen.querySelector(".pg") ?? screen).backgroundColor,
+            console: screen.classList.contains("ui-console"),
+          }))
         );
 
         expect(drawn.length).toBe(DRAWN);
         for (const screen of drawn) {
+          expect(screen.console).toBe(true);
           expect(screen.role).toBe("img");
           expect(screen.label.length).toBeGreaterThan(10);
           expect(screen.text).toMatch(entry.script);
@@ -198,7 +209,8 @@ describe.skipIf(!ready)("the built pages", () => {
               const box = element.getBoundingClientRect();
               return box.width > 0 && box.right > window.innerWidth + 1 && getComputedStyle(element).position !== "fixed";
             })
-            .filter((element) => !element.closest(".hero-glow"))
+            // A drawn screen clips what its own panes hold, as the console does.
+            .filter((element) => !element.closest(".cv"))
             .map((element) => element.tagName + "." + (element as HTMLElement).className)
         );
 
@@ -229,62 +241,56 @@ describe.skipIf(!ready)("the built pages", () => {
     }
   }
 
-  // On a phone the story's drawing follows its words and stays in the flow, and the call to action takes the whole
-  // width; on a desktop and a tablet the six drawings share one panel beside the words that holds still through the
-  // whole story and shows only the drawing of the last step whose words have reached the window's middle.
+  // On a phone each step's scene follows its words, the phone's own console with no sidebar, and the call to action
+  // takes the whole width. On a desktop and a tablet the four scenes share one stage that holds still beside the steps
+  // and shows the scene of the step crossing the window's middle, whole inside the window, its progress counted under
+  // it, scrolling down or back up.
   for (const width of WIDTHS) {
     test(`the story and the call to action at the ${width.name}'s width`, async () => {
       const page = await opened(width, "/ko/");
-      const layout = () =>
-        page.locator("#how .story-step").evaluateAll((all) =>
-          all.map((step) => {
-            const text = step.querySelector(".story-text")!.getBoundingClientRect();
-            const mock = step.querySelector(".mock")!;
-            const box = mock.getBoundingClientRect();
-            return { position: getComputedStyle(mock).position, shown: getComputedStyle(mock).visibility === "visible", textBottom: text.bottom, textRight: text.right, mockTop: box.top, mockBottom: box.bottom, mockLeft: box.left };
-          })
+      const shown = () =>
+        page.evaluate(() =>
+          Array.from(document.querySelectorAll("#how .console"))
+            .map((scene, at) => ({ at, on: scene.classList.contains("is-on"), visible: getComputedStyle(scene).visibility === "visible", box: scene.getBoundingClientRect().toJSON() }))
+            .filter((scene) => scene.on && scene.visible),
         );
-      const steps = await layout();
 
-      for (const step of steps) {
-        if (width.mobile) {
-          expect(step.position).toBe("static");
-          expect(step.shown).toBe(true);
-          expect(step.mockTop).toBeGreaterThanOrEqual(step.textBottom);
-        } else {
-          expect(step.position).toBe("sticky");
-          expect(step.mockLeft).toBe(steps[0]!.mockLeft);
-          expect(step.mockLeft).toBeGreaterThanOrEqual(Math.max(...steps.map((one) => one.textRight)));
+      if (width.mobile) {
+        const steps = await page.locator("#how .st").evaluateAll((all) =>
+          all.map((step) => {
+            const scene = step.querySelector(".console")!;
+            const sidebar = scene.querySelector(".sb")!;
+            return { textBottom: step.querySelector(".st-text")!.getBoundingClientRect().bottom, sceneTop: scene.getBoundingClientRect().top, sidebar: getComputedStyle(sidebar).display };
+          }),
+        );
+
+        expect(steps.length).toBe(4);
+        for (const step of steps) {
+          expect(step.sceneTop).toBeGreaterThanOrEqual(step.textBottom);
+          expect(step.sidebar).toBe("none");
         }
-      }
+        expect(await page.locator(".story-stage").evaluate((stage) => getComputedStyle(stage).display)).toBe("none");
+      } else {
+        expect(await page.locator(".story-stage").evaluate((stage) => getComputedStyle(stage).position)).toBe("sticky");
+        for (const order of [
+          [0, 1, 2, 3],
+          [2, 1, 0],
+        ]) {
+          for (const index of order) {
+            await page.locator("#how .st").nth(index).evaluate((step) => {
+              const box = step.getBoundingClientRect();
+              window.scrollTo({ top: window.scrollY + box.top + box.height / 2 - window.innerHeight / 2, behavior: "instant" });
+            });
+            await page.waitForTimeout(300);
+            const scenes = await shown();
 
-      if (!width.mobile) {
-        // Each step's words brought to the window's middle: its drawing alone shows, whole inside the window.
-        for (let index = 0; index < steps.length; index++) {
-          await page.locator("#how .story-text").nth(index).evaluate((text) => text.scrollIntoView({ block: "center" }));
-          await page.waitForTimeout(250);
-          const now = await layout();
-
-          expect(now.flatMap((step, at) => (step.shown ? [at] : []))).toEqual([index]);
-          expect(now[index]!.mockTop).toBeGreaterThanOrEqual(0);
-          expect(now[index]!.mockBottom).toBeLessThanOrEqual(width.viewport.height);
+            expect(scenes.map((scene) => scene.at)).toEqual([index]);
+            expect(scenes[0]!.box.top).toBeGreaterThanOrEqual(0);
+            expect(scenes[0]!.box.bottom).toBeLessThanOrEqual(width.viewport.height);
+            expect(scenes[0]!.box.right).toBeLessThanOrEqual(width.viewport.width - 8);
+            expect(await page.locator(".stage-now").textContent()).toBe(`0${index + 1}`);
+          }
         }
-
-        // The third step's words scrolled up to just within a tenth of the window's height under its middle make the
-        // third step current; scrolled back until they stand a little lower, the second is current again, so a drawing
-        // never runs ahead of its words.
-        const third = await page.locator("#how .story-text").nth(2).evaluate((text) => {
-          const box = text.getBoundingClientRect();
-          return (box.top + box.bottom) / 2 + window.scrollY;
-        });
-        const line = width.viewport.height * 0.6;
-
-        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), third - line + 20);
-        await page.waitForTimeout(250);
-        expect((await layout()).flatMap((step, at) => (step.shown ? [at] : []))).toEqual([2]);
-        await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), third - line - 60);
-        await page.waitForTimeout(250);
-        expect((await layout()).flatMap((step, at) => (step.shown ? [at] : []))).toEqual([1]);
       }
 
       const button = await page.locator("#primary-download").boundingBox();
@@ -296,26 +302,27 @@ describe.skipIf(!ready)("the built pages", () => {
     });
   }
 
-  // Without the script a desktop shows every step's drawing beside its own words, none of them held still.
+  // Without the script a desktop shows every step's scene beside its own words, whole, none of them held still.
   test("the story without the script at the desktop's width", async () => {
     const context = await browser.newContext({ viewport: WIDTHS[0]!.viewport, javaScriptEnabled: false });
     const page = await context.newPage();
 
     await page.goto(`${site.origin}/`, { waitUntil: "load" });
-    const steps = await page.locator("#how .story-step").evaluateAll((all) =>
+    const steps = await page.locator("#how .st").evaluateAll((all) =>
       all.map((step) => {
-        const text = step.querySelector(".story-text")!.getBoundingClientRect();
-        const mock = step.querySelector(".mock")!;
-        const box = mock.getBoundingClientRect();
-        return { position: getComputedStyle(mock).position, shown: getComputedStyle(mock).visibility === "visible", textRight: text.right, textTop: text.top, mockLeft: box.left, mockTop: box.top, mockBottom: box.bottom };
-      })
+        const text = step.querySelector(".st-text")!.getBoundingClientRect();
+        const scene = step.querySelector(".console")!;
+        const box = scene.getBoundingClientRect();
+        return { position: getComputedStyle(scene).position, shown: getComputedStyle(scene).visibility === "visible", textRight: text.right, sceneLeft: box.left, sceneTop: box.top, sceneBottom: box.bottom };
+      }),
     );
 
+    expect(steps.length).toBe(4);
     for (const [at, step] of steps.entries()) {
-      expect(step.position).toBe("static");
+      expect(step.position).toBe("relative");
       expect(step.shown).toBe(true);
-      expect(step.mockLeft).toBeGreaterThanOrEqual(step.textRight);
-      if (at > 0) expect(step.mockTop).toBeGreaterThanOrEqual(steps[at - 1]!.mockBottom);
+      expect(step.sceneLeft).toBeGreaterThanOrEqual(step.textRight);
+      if (at > 0) expect(step.sceneTop).toBeGreaterThanOrEqual(steps[at - 1]!.sceneBottom);
     }
     await context.close();
   });
@@ -335,13 +342,125 @@ describe.skipIf(!ready)("the built pages", () => {
           .filter((element) => Number(getComputedStyle(element).opacity) < 1 && !element.closest("[aria-hidden=true]"))
           .map((element) => element.tagName + "." + (element as HTMLElement).className)
       );
-      const strikes = await page.locator(".struck-word").evaluateAll((words) => words.map((word) => getComputedStyle(word, "::after").transform));
+      const strikes = await page.locator(".strike").evaluateAll((words) => words.map((word) => getComputedStyle(word).backgroundSize));
 
       expect(faint).toEqual([]);
-      for (const transform of strikes) expect(["none", "matrix(1, 0, 0, 1, 0, 0)"]).toContain(transform);
+      expect(strikes.length).toBe(4);
+      for (const size of strikes) expect(size.startsWith("0")).toBe(false);
       await context.close();
     });
   }
+
+  // The drawn screens live while they are idle in view: the hero's console changes within every few seconds and a new
+  // TODO row arrives; scrolled out of view it stands still, and it comes back to life once it is in view again.
+  async function moving(width: (typeof WIDTHS)[number]) {
+    const context = await browser.newContext({ viewport: width.viewport, isMobile: width.mobile, hasTouch: width.mobile, reducedMotion: "no-preference" });
+    const page = await context.newPage();
+
+    await page.goto(`${site.origin}/`, { waitUntil: "load" });
+    await page.evaluate(() => {
+      const counts = new Map<Element, number>();
+      (window as unknown as { changes: (selector: string) => number }).changes = (selector: string) => {
+        const root = document.querySelector(selector)!;
+        if (!counts.has(root)) {
+          counts.set(root, 0);
+          new MutationObserver((records) => counts.set(root, counts.get(root)! + records.length)).observe(root, { subtree: true, childList: true, attributes: true, characterData: true });
+        }
+        return counts.get(root)!;
+      };
+    });
+    const changes = (selector: string) => page.evaluate((one) => (window as unknown as { changes: (selector: string) => number }).changes(one), selector);
+
+    return { context, page, changes };
+  }
+
+  test("the hero's console lives in view and stands still out of it", async () => {
+    const { context, page, changes } = await moving(WIDTHS[0]!);
+    const rows = () => page.locator(".hv .todo-row:not(.off)").count();
+    const before = await rows();
+
+    await page.evaluate(() => window.scrollTo(0, 420));
+    let last = await changes(".hv");
+    for (let window = 0; window < 4; window++) {
+      await page.waitForTimeout(4500);
+      const now = await changes(".hv");
+
+      expect(now).toBeGreaterThan(last);
+      last = now;
+    }
+    // By the fifth event this turn's item has unfolded in the queue.
+    await page.waitForTimeout(2000);
+    expect(await rows()).toBeGreaterThan(before - 1);
+
+    await page.locator("#download").evaluate((section) => section.scrollIntoView());
+    await page.waitForTimeout(600);
+    const away = await changes(".hv");
+    await page.waitForTimeout(6000);
+    expect(await changes(".hv")).toBe(away);
+
+    await page.evaluate(() => window.scrollTo(0, 420));
+    await page.waitForTimeout(4600);
+    expect(await changes(".hv")).toBeGreaterThan(away);
+    await context.close();
+  }, 60_000);
+
+  // The scene of the current step plays in the stage and keeps living while the step stays current.
+  test("the story's current scene lives in the stage", async () => {
+    const { context, page, changes } = await moving(WIDTHS[0]!);
+
+    await page.locator("#how-memory").evaluate((step) => {
+      const box = step.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + box.top + box.height / 2 - window.innerHeight / 2, behavior: "instant" });
+    });
+    await page.waitForTimeout(300);
+    expect(await page.locator(".stage-card .console.is-on").getAttribute("aria-label")).toBe(await page.locator("#how-memory").evaluate(() => document.querySelectorAll("#how .console")[1]!.getAttribute("aria-label")));
+    let last = await changes(".stage-card .console.is-on");
+    for (let window = 0; window < 3; window++) {
+      await page.waitForTimeout(4500);
+      const now = await changes(".stage-card .console.is-on");
+
+      expect(now).toBeGreaterThan(last);
+      last = now;
+    }
+    await context.close();
+  }, 60_000);
+
+  // Under reduced motion no screen moves: each stands at the moment it is built at.
+  test("nothing plays under reduced motion", async () => {
+    const page = await opened(WIDTHS[0]!, "/");
+
+    await page.evaluate(() => {
+      (window as unknown as { moved: number }).moved = 0;
+      // The story's choice of its current scene is no motion; what a live screen plays inside itself is.
+      new MutationObserver((records) => {
+        (window as unknown as { moved: number }).moved += records.filter((record) => {
+          const target = record.target instanceof Element ? record.target : record.target.parentElement;
+          return target !== null && target.closest("[data-live]") !== null && !target.matches("[data-live]");
+        }).length;
+      }).observe(document.querySelector("main")!, { subtree: true, childList: true, attributes: true, characterData: true });
+    });
+    for (const at of [0, 420, 4000]) {
+      await page.evaluate((y) => window.scrollTo(0, y), at);
+      await page.waitForTimeout(3000);
+    }
+    expect(await page.evaluate(() => (window as unknown as { moved: number }).moved)).toBe(0);
+    await page.context().close();
+  }, 30_000);
+
+  // The comparison's head stays under the header while the table scrolls past, and the closing's horizon is the page's
+  // own ground rising.
+  test("the comparison's head sticks and the closing's horizon is the page", async () => {
+    const page = await opened(WIDTHS[0]!, "/");
+
+    await page.locator("table.compare tbody tr").nth(3).evaluate((row) => row.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(200);
+    expect(Math.round(await page.locator("table.compare thead th").first().evaluate((cell) => cell.getBoundingClientRect().top))).toBe(64);
+    expect(await page.locator("#compare .section-head p:not(.eyebrow)").count()).toBe(0);
+    const ground = await page.evaluate(() => [getComputedStyle(document.querySelector(".closing")!, "::after").backgroundColor, getComputedStyle(document.body).backgroundColor]);
+
+    expect(ground[0]).toBe(ground[1]);
+    await page.context().close();
+  });
 
   test("an unknown address answers with the not-found page", async () => {
     const answer = await fetch(`${site.origin}/no-such-page`);

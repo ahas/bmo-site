@@ -1,0 +1,23 @@
+---
+import { icons } from "@iconify-json/material-symbols";
+
+// One Material Symbols icon, drawn inline from the same set the console names its icons from
+// (`i-material-symbols-<name>`), so a drawn screen carries the console's own icons and no icon font. The set is read
+// at build time; only the icons a page draws reach it.
+
+interface Props {
+  name: string;
+  /** The icon's size in the canvas's pixels: 20 for the console's `size-5`, 16 for its small icons. */
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+const icon = icons.icons[name] ?? icons.icons[icons.aliases?.[name]?.parent ?? ""];
+
+if (!icon) throw new Error(`Material Symbols holds no icon named ${name}`);
+
+const box = `0 0 ${icon.width ?? icons.width ?? 24} ${icon.height ?? icons.height ?? 24}`;
+---
+
+<svg class:list={["sym", className]} width={size} height={size} viewBox={box} aria-hidden="true" set:html={icon.body} />

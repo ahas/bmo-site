@@ -1,0 +1,58 @@
+---
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+
+import type { Locale } from "../../i18n";
+
+// The archive's document screen: its bar, the document's own bar with its number and its actions, the document in its
+// column (its kind, its title, the lead, then its sections and its table) and the contents beside it.
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui.artifact;
+const doc = words.artifact;
+---
+
+<header class="tb"><Sym name="note-add-outline" /><span class="tb-name">{ui.title}</span></header>
+<div class="tb doc-bar">
+  <Sym name="arrow-back" />
+  <span class="dim">#31</span>
+  <span class="tb-end"><Sym name="note-add-outline" /><Sym name="share-outline" /><Sym name="info-outline" /></span>
+</div>
+<div class="doc">
+  <article class="doc-col">
+    <p class="doc-kind">{doc.kind}</p>
+    <h3 class="doc-title">{doc.title}</h3>
+    <p class="doc-lead">{doc.lead}</p>
+    <h4 class="doc-h">{doc.contents[0]}</h4>
+    <table class="tbl doc-table">
+      <thead>
+        <tr>{doc.head.map((cell) => <th>{cell}</th>)}</tr>
+      </thead>
+      <tbody>
+        {
+          doc.rows.map((row, at) => (
+            <tr>
+              {row.map((cell, index) => (
+                <td class:list={[at === 0 && index === 2 && "strong"]}>{cell}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="doc-p">{doc.body}</p>
+    <h4 class="doc-h">{doc.contents[1]}</h4>
+  </article>
+  <aside class="doc-toc">
+    <p class="dim">{ui.contents}</p>
+    <p>{doc.title}</p>
+    {doc.contents.map((item) => <p class="in1">{item}</p>)}
+    <p class="dim strong">{ui.refs}</p>
+    <p class="dim">{ui.noRefs}</p>
+  </aside>
+</div>

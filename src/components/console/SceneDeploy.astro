@@ -1,0 +1,133 @@
+---
+import Canvas from "./Canvas.astro";
+import DeployPopover from "./DeployPopover.astro";
+import RoomPage from "./RoomPage.astro";
+import Shell from "./Shell.astro";
+import Sym from "./Sym.astro";
+import TodoPanel from "./TodoPanel.astro";
+import { CONSOLE } from "../../i18n/console";
+import { fill, ticksAttr, timeline } from "../../lib/live";
+import { todoParts } from "../../lib/todo";
+
+import type { Locale } from "../../i18n";
+import type { StageKey } from "./DeployPopover.astro";
+import type { RoomLine } from "./RoomPage.astro";
+import type { AgentEntry, RoomEntry } from "./Shell.astro";
+import type { Track } from "../../lib/live";
+
+// The story's last scene: the owner's room at the hourly flush of the deploy queue, the title bar's deploy mark pressed
+// open. bmo-note waits its turn in the line, then its run passes its stages one by one, checks and tests first; the
+// service does not answer its health check, so the previous release is put back. The supervisor says so in one line and
+// sends #1290 back to its coder with what failed; the coder's fix closes again, and the next hour's run passes every
+// stage. The supervisor says what went live and what still waits, and the item is done. No agent deploys: the item
+// closes by merging, and the flush puts main live.
+
+interface Props {
+  locale: Locale;
+  label: string;
+}
+
+const { locale, label } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const TIMES = [0, 1500, 2500, 2900, 3300, 3600, 4300, 5300, 6000, 6700, 8600, 9000, 10000, 11000, 13000, 13600, 14200, 14800, 15600, 16000, 16500, 18000];
+// Built at the rollback: the health check failed, the previous release is back and #1290 has gone back to its coder.
+const line = timeline(TIMES.length - 1, 13);
+const d = (m: number, s: number) => (m > 0 ? fill(ui.duration.ms, { m, s: String(s).padStart(2, "0") }) : fill(ui.duration.s, { s }));
+const STAGE_TICKS: Record<StageKey, { state: Track<string>; time: Track<string> }> = {
+  check: { state: { 0: "todo", 1: "run", 2: "ok", 14: "todo", 15: "run", 16: "ok" }, time: { 0: "", 1: d(0, 8), 2: d(3, 2), 14: "", 15: d(0, 4), 16: d(2, 51) } },
+  backup: { state: { 0: "todo", 2: "run", 5: "ok", 14: "todo", 16: "ok" }, time: { 0: "", 2: d(0, 3), 5: d(0, 41), 14: "", 16: d(0, 39) } },
+  tree: { state: { 0: "todo", 5: "run", 6: "ok", 14: "todo", 16: "ok" }, time: { 0: "", 5: d(0, 2), 6: d(0, 6), 14: "", 16: d(0, 6) } },
+  build: { state: { 0: "todo", 6: "run", 7: "ok", 14: "todo", 16: "run", 17: "ok" }, time: { 0: "", 6: d(0, 40), 7: d(1, 48), 14: "", 16: d(0, 31), 17: d(1, 44) } },
+  before: { state: { 0: "todo", 7: "run", 8: "ok", 14: "todo", 17: "ok" }, time: { 0: "", 8: d(0, 2), 14: "", 17: d(0, 2) } },
+  restart: { state: { 0: "todo", 8: "run", 9: "ok", 14: "todo", 17: "ok" }, time: { 0: "", 9: d(0, 4), 14: "", 17: d(0, 4) } },
+  stayUp: { state: { 0: "todo", 9: "run", 10: "fail", 14: "todo", 17: "run", 18: "ok" }, time: { 0: "", 9: d(0, 9), 10: d(0, 30), 14: "", 17: d(0, 3), 18: d(0, 12) } },
+  after: { state: { 0: "todo", 10: "todo", 14: "todo", 18: "run", 19: "ok" }, time: { 0: "", 19: d(0, 1) } },
+  rollback: { state: { 0: "run", 11: "run", 12: "ok", 14: "run" }, time: { 0: "", 12: d(0, 7), 14: "" } },
+};
+const stages = Object.fromEntries(
+  (Object.keys(STAGE_TICKS) as StageKey[]).map((key) => {
+    const ticks = STAGE_TICKS[key];
+    const shown = key === "rollback" ? { s: { 0: 0, 11: 1, 14: 0 } as Track<0 | 1> } : key === "after" ? { s: { 0: 1, 11: 0, 14: 1 } as Track<0 | 1> } : {};
+
+    return [key, { state: line.part({ a: ticks.state, ...shown }), time: line.part({ t: ticks.time }) }];
+  }),
+) as Record<StageKey, { state: ReturnType<typeof line.part>; time: ReturnType<typeof line.part> }>;
+const part = (state: Track<string>, time: Track<string>) => ({ state: line.part({ a: state }), time: line.part({ t: time }) });
+const parts = {
+  snapshot: part({ 0: "todo", 2: "run", 3: "ok", 14: "todo", 16: "ok" }, { 0: "", 3: d(0, 12), 14: "", 16: d(0, 11) }),
+  pack: part({ 0: "todo", 3: "run", 4: "ok", 14: "todo", 16: "ok" }, { 0: "", 4: d(0, 26), 14: "", 16: d(0, 25) }),
+  check: part({ 0: "todo", 4: "run", 5: "ok", 14: "todo", 16: "ok" }, { 0: "", 5: d(0, 3), 14: "", 16: d(0, 3) }),
+};
+const stageName = (tick: number) => {
+  const running = (Object.keys(STAGE_TICKS) as StageKey[]).find((key) => {
+    const track = STAGE_TICKS[key].state;
+    const at = Object.keys(track)
+      .map(Number)
+      .filter((one) => one <= tick)
+      .pop();
+    return at !== undefined && track[at] === "run" && !(key === "rollback" && (tick < 11 || tick >= 14));
+  });
+  return running ? ui.deploy.stages[running] : ui.deploy.stages.after;
+};
+const markStage = line.part({ t: Object.fromEntries(TIMES.map((_, tick) => [tick, stageName(tick)])) });
+const markTime = line.part({ t: { 0: d(0, 0), 1: d(0, 8), 2: d(3, 10), 5: d(3, 51), 7: d(5, 45), 9: d(5, 51), 10: d(6, 21), 12: d(6, 28), 15: d(0, 4), 16: d(3, 40), 17: d(5, 30), 18: d(5, 42), 19: d(5, 43) } });
+const mark = line.part({ a: { 0: "line", 1: "run", 13: "none", 14: "line", 15: "run", 21: "none" } }, "dmark");
+const pop = line.part({ s: { 0: 1, 21: 0 } });
+const lineEntry = line.part({ s: { 0: 1, 1: 0, 14: 1, 15: 0 } }, "pop-line");
+const stagesShown = line.part({ s: { 0: 0, 1: 1, 13: 0, 15: 1 } }).attrs;
+const commit = line.part({ t: { 0: "a41c9e2 Keep line breaks on paste (#1290)", 14: "c07d311 Read the paste setting before the migration (#1290)" } });
+const journal = [
+  line.part({ t: { 0: "Starting bmo-note.service...", 9: "bmo-note.service: Main process exited, code=exited, status=1/FAILURE", 12: "Stopped bmo-note.service.", 15: "Starting bmo-note.service...", 18: "Started bmo-note.service." } }),
+  line.part({ t: { 0: "", 10: "bmo-note.service: Failed with result 'exit-code'.", 12: "Started bmo-note.service.", 15: "" } }),
+];
+const lines: RoomLine[] = [
+  { kind: "date", text: new Intl.DateTimeFormat(locale === "zh" ? "zh-Hans" : locale, { year: "numeric", month: "long", day: "numeric", weekday: "short", timeZone: "UTC" }).format(new Date("2026-11-27")) },
+  { kind: "msg", mine: true, text: words.deploy.request, meta: "02:31" },
+  { kind: "msg", text: words.deploy.filed, meta: `${fill(ui.took, { time: d(0, 4) })} · 02:31` },
+  { kind: "msg", text: words.deploy.closed, meta: "02:52" },
+  { kind: "msg", text: words.deploy.failed, meta: "03:09", attrs: line.part({ s: { 0: 0, 13: 1 } }, "rise").attrs },
+  { kind: "msg", text: words.deploy.live, meta: "04:07", attrs: line.part({ s: { 0: 0, 20: 1 } }, "rise").attrs },
+];
+const todo = todoParts(line, [
+  { n: 1290, title: words.night.titles[1301]!, area: "note", state: { 0: "deploy", 1: "deploying", 12: "running", 14: "deploy", 15: "deploying", 20: "done" } },
+  { n: 1288, title: words.night.titles[1306]!, area: "calendar", state: { 0: "running" } },
+  { n: 1287, title: words.night.titles[1307]!, area: "drive", state: { 0: "waiting" } },
+  { n: 1286, title: words.night.titles[1310]!, area: "voice", state: { 0: "waiting" } },
+  { n: 1284, title: words.night.titles[1304]!, area: "web", state: { 0: "done" } },
+  { n: 1281, title: words.night.titles[1303]!, area: "note", state: { 0: "done" } },
+]);
+const rooms: RoomEntry[] = [
+  { key: "personal", name: "BMO", letter: "B", fill: "orange" },
+  { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1 },
+  { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
+  { key: "study", name: words.rooms.study, letter: [...words.rooms.study][0]!, fill: "violet" },
+];
+const agents: AgentEntry[] = [
+  { name: "bmo", letter: "B", fill: "orange" },
+  { name: "coder-01", letter: "C", fill: "violet", busy: { "data-st": "on" } },
+  { name: "coder-02", letter: "C", fill: "violet", busy: line.part({ a: { 0: "off", 12: "on", 14: "off" } }).attrs },
+  { name: "coder-03", letter: "C", fill: "violet" },
+];
+---
+
+<Canvas label={label} class="scene" attrs={{ "data-live": "step", "data-ticks": ticksAttr(TIMES), "data-hold": "4000" }}>
+  <Shell locale={locale} on="personal" rooms={rooms} agents={agents}>
+    <Fragment slot="page">
+      <RoomPage locale={locale} room={{ name: "BMO", letter: "B", fill: "orange" }} lines={lines} usage={{ account: { text: "account 1" }, session: { text: "88%" }, weekly: { text: "52%" } }}>
+        <span slot="mark" {...mark.attrs}>
+          <span class="m-line"><Sym name="hourglass-top" size={16} /><span class="wide-only">{ui.deploy.line} · bmo-note</span></span>
+          <span class="m-run"
+            ><Sym name="progress-activity" size={16} class="spin" /><span class="wide-only"
+              >{ui.deploy.running} · bmo-note · <span {...markStage.attrs}>{markStage.text}</span> · <span class="roll" {...markTime.attrs}>{markTime.text}</span></span
+            ></span
+          >
+        </span>
+        <DeployPopover locale={locale} attrs={pop.attrs} line={{ attrs: lineEntry.attrs, text: "1 · bmo-note · a41c9e2" }} stagesShown={stagesShown} stages={stages} parts={parts} commit={commit} journal={journal} />
+      </RoomPage>
+    </Fragment>
+    <Fragment slot="panel">
+      <TodoPanel locale={locale} parts={todo} />
+    </Fragment>
+  </Shell>
+</Canvas>

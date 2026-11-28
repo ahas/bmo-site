@@ -45,7 +45,7 @@ const next = list[index + 1];
 const href = (one: Chapter) => `${t.path}guide/${one.slug}/`;
 ---
 
-<Layout locale={locale} path={`guide/${chapter.slug}/`} title={`${chapter.data.title} — ${words.title} — BMO`} description={chapter.data.description}>
+<Layout locale={locale} path={`guide/${chapter.slug}/`} title={`${chapter.data.title} · ${words.title} · BMO`} description={chapter.data.description}>
   <section class="section docs">
     <div class="container docs-layout">
       <nav class="docs-side" aria-labelledby="guide-contents">

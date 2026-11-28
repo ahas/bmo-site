@@ -1,0 +1,117 @@
+---
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+import { fill, rest } from "../../lib/live";
+
+import type { Locale } from "../../i18n";
+import type { timeline } from "../../lib/live";
+
+// The brain's screen: its toolbar (the brain, the view, the search words, the filter and the create button), the
+// index with its three tabs, the memories' table and the open memory with its fields. The memory open is a tip the
+// owner gave in October, stored in English as the brain stores every memory and read in the console's language. Where
+// the screen plays in the story (`line`), its rows arrive, the tip is selected and opened, and its use counts up once
+// a coder has read it; at a canvas narrower than the brain's three panes the index steps aside and the memory stands
+// over the table.
+
+interface Props {
+  locale: Locale;
+  line?: ReturnType<typeof timeline>;
+}
+
+const { locale, line } = Astro.props;
+const words = CONSOLE[locale];
+const b = words.ui.brain;
+const lesson = words.lesson;
+const date = (iso: string) => iso.replaceAll("-", ". ") + ".";
+const rows = [
+  { type: "tip" as const, text: lesson.reading, layer: "work", importance: 8, from: "2026-10-14", on: true },
+  ...lesson.others.map((other) => ({ ...other, on: false })),
+];
+const live = (keys: Parameters<ReturnType<typeof timeline>["part"]>[0], base = "") => (line ? line.part(keys, base) : { attrs: base ? { class: base } : {}, text: "" });
+const rowAttrs = (on: boolean) => (on ? live({ s: { 0: 0, 1: 1 }, a: { 0: "off", 1: "on" } }, "rise").attrs : live({ s: { 0: 0, 1: 1 } }, "rise").attrs);
+const pane = live({ s: { 0: 0, 2: 1 } }, "brain-pane").attrs;
+const uses = line ? line.part({ t: { 0: "12", 7: "13" } }) : { attrs: {}, text: "13" };
+---
+
+<header class="tb"><Sym name="psychology-outline" /><span class="tb-name">{b.title}</span></header>
+<div class="brain-tools">
+  <span class="cell"><span class="dim">{b.brain}</span> BMO <Sym name="expand-more" size={16} /></span>
+  <span class="cell"><span class="dim">{b.view}</span><Sym name="view-list-outline" size={16} />{b.memories}<Sym name="expand-more" size={16} /></span>
+  <span class="cell grow"><Sym name="search" size={16} /><span class="dim">{b.search}</span></span>
+  <span class="cell"><Sym name="filter-list" size={20} /></span>
+  <span class="cell end"><Sym name="add" size={20} /></span>
+</div>
+<div class="brain">
+  <aside class="brain-index">
+    <p class="brain-tabs">
+      <span>{b.index.layers}</span>
+      <span>{b.index.subjects}</span>
+      <span class="on">{b.index.types}</span>
+    </p>
+    <ul>
+      {
+        (["tip", "fact", "situation", "check", "promise"] as const).map((type) => (
+          <li class:list={[type === "tip" && "on"]}>
+            <span>{b.types[type]}</span>
+            <span class="cnt neutral">{rows.filter((row) => row.type === type).length}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </aside>
+  <div class="brain-table">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>{b.fields.type}</th>
+          <th>{b.fields.text}</th>
+          <th>{b.fields.layer}</th>
+          <th>{b.fields.status}</th>
+          <th>{b.fields.importance}</th>
+          <th>{b.fields.validFrom}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row, index) => (
+            <tr class:list={[rowAttrs(row.on).class]} {...rest(rowAttrs(row.on))} {...(line ? {} : { "data-st": row.on ? "on" : "off" })} style={`--i: ${index}`}>
+              <td>{b.types[row.type]}</td>
+              <td class="brain-text">{row.text}</td>
+              <td>{row.layer}</td>
+              <td>
+                <span class="ok-soft">{b.active}</span>
+              </td>
+              <td>{row.importance}</td>
+              <td>{date(row.from)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <section class:list={[pane.class]} {...rest(pane)}>
+    <p class="brain-pane-head">
+      <Sym name="close" size={16} />
+      <span>{fill(b.memoryHead, { id: 52, type: b.types.tip })}</span>
+      <Sym name="edit-outline" size={16} />
+    </p>
+    <p class="brain-pane-text">{lesson.reading}</p>
+    <dl>
+      <dt>{b.fields.status}</dt>
+      <dd><span class="ok-soft">{b.active}</span> {date("2026-10-14")}</dd>
+      <dt>{b.fields.layer}</dt>
+      <dd><span class="pr-ink">work</span></dd>
+      <dt>{b.fields.subjects}</dt>
+      <dd><span class="chip neutral">bmo-note</span></dd>
+      <dt>{b.fields.lineage}</dt>
+      <dd>{fill(b.versionOf, { n: 1, of: 1 })}</dd>
+      <dt>{b.fields.use}</dt>
+      <dd>
+        {fill(b.useLine, { uses: "@", importance: 8 }).split("@")[0]}<span class:list={["roll", uses.attrs.class]} {...rest(uses.attrs)}>{uses.text}</span>{fill(b.useLine, { uses: "@", importance: 8 }).split("@")[1]}
+      </dd>
+      <dt>{b.fields.writer}</dt>
+      <dd>bmo · {date("2026-10-14")}</dd>
+    </dl>
+    {lesson.stored !== lesson.reading && <p class="brain-stored">{lesson.stored}</p>}
+  </section>
+</div>

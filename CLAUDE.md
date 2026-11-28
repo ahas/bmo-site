@@ -1,14 +1,18 @@
 # Conventions of bmo-site
 
-- **A static site.** Astro builds every page into `dist/`; no server code, no client framework. Script in the page
-  stays inline, small and optional: the page reads fully without it.
+- **A static site.** Astro builds every page into `dist/`; no server code, no client framework. Script stays optional
+  and inline, one small module per live area (the hero's console, the story's stage, each live fragment, the header):
+  the page reads fully without it, and each module only adds motion, plays the drawn screens' live parts while they
+  are in view, and lifts the story's scenes into its sticky stage.
 - **Four languages, one shape.** Every word a page shows lives in `src/i18n/` (`en.ts`, `ko.ts`, `ja.ts`, `zh.ts`),
   which keep the same keys; a section takes its words from there, never inline. English is at `/`, Korean at
   `/ko/`, Japanese at `/ja/`, Simplified Chinese at `/zh/`. Product names stay as they are in every language.
 - **The home page draws its screens; the guidebook captures its own.** The home page shows no screenshot: every
-  screen it shows is drawn in the page by a component under `src/components/console/`, from the stylesheet's tokens
-  and the words in `src/i18n/`, so it stands in the page's own language and colour scheme at every width, and it is
-  one picture to a screen reader, read by its words. A guidebook chapter names its screenshots in its front matter,
+  screen it shows is drawn in the page by a component under `src/components/console/`, reproducing the console's own
+  composition and tokens (the `.ui-console` scope: the console's teal and zinc theme, Pretendard, Material Symbols,
+  its radii, bar heights and motion) with the console's own labels from `src/i18n/`, so it stands in the page's own
+  language and colour scheme at every width, and it is one picture to a screen reader, read by its words. One
+  component draws each console screen, whichever section shows it. A guidebook chapter names its screenshots in its front matter,
   the same screens in every language, and each page shows them captured in its own language: a screen not yet
   captured in a language is captured, never swapped for another. Every capture is taken dark and light, a source's
   name ends in `-<en|ko|ja|zh>-<dark|light>`, the page shows the capture of the scheme it stands in, and the tests
@@ -30,9 +34,12 @@
   entry; the page's words state the versioning scheme and the desktop update channels.
 - **Public repositories only.** `src/lib/repositories.ts` lists what the site links to; a repository that is not
   public is never named or linked anywhere on the site.
-- **Demo data only in pictures.** A drawn screen shows demo data only. Screenshots come from the units' browser-test
-  harnesses with demo answers (`scripts/shots/`), are checked by eye for people, rooms, messages, company names and
-  personal data, and are committed as WebP under `src/assets/shots/`; the build makes the AVIF and WebP sizes.
+- **Invented, harmless data in pictures, never called a demo.** A drawn screen holds invented, harmless data (no real
+  person, room, message or company), every state and event it shows is one BMO's documents describe, and no shown
+  word, caption or alternative text calls it a demo, a sample or an illustration. Screenshots come from the units'
+  browser-test harnesses with demo answers (`scripts/shots/`), are checked by eye for people, rooms, messages, company
+  names and personal data, and are committed as WebP under `src/assets/shots/`; the build makes the AVIF and WebP
+  sizes.
 - **Describe only what the public repositories contain.** No claim the code does not back. The comparison
   (`src/lib/comparison.ts`) sets BMO beside products that, like it, carry work from a chat or an issue toward a
   result, never beside the models or coding agents BMO runs on. A claim about one of them rests on its official
@@ -42,8 +49,11 @@
   scheme; text keeps at least 4.5:1 contrast in both, every picture has alternative text, every control is reachable
   by keyboard and at least 44px high on a phone.
 - **Checks:** `bun run check`, then `bun run build && bun run test`, which opens the four built pages at 1440, 1024
-  and 390 pixels in both colour schemes and fails on a missing section, a captured picture on the home page, a drawn
-  screen without words or in another language or scheme, a comparison row or footnote missing, a control lower than 44px on a phone, or a horizontal overflow; and
+  and 390 pixels in both colour schemes and fails on a missing section (the FAQ among them), a story without its four
+  steps or a difference without its four strikes, a captured picture on the home page, a drawn screen without words or
+  in another language or scheme, a drawn screen that stands still while idle in view or moves off-screen or under
+  reduced motion, a comparison row or footnote missing, a control lower than 44px on a phone, an em dash or a demo word,
+  or a horizontal overflow; and
   holds the reading sections to every language, every public unit with a snapshot, the same chapters and release shape
   in every language, no repository that is not public and no host of the domain but the site's own. `bun run check`
   leaves out the capture scripts under `scripts/shots/`, which read the units checked out beside this repository, and

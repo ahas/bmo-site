@@ -196,6 +196,44 @@ test("no built page names a repository that is not public, nor a host of the dom
   }
 });
 
+// The owner reads an em dash as machine-made writing, so no page shows one: not its title, its words, its pictures'
+// words nor what its meta tags hand on, and the API search shows none in its summaries. A unit's description that holds
+// one is set with a colon or parentheses where the site reads it.
+test("no built page shows an em dash", async () => {
+  const EM_DASH = /—|&mdash;|&#8212;|&#x2014;/i;
+  const shown: string[] = [];
+
+  for (const file of htmlFiles(DIST)) {
+    const html = await new HTMLRewriter()
+      .on("script, style", {
+        element(element) {
+          element.remove();
+        },
+      })
+      .transform(new Response(readFileSync(file, "utf8")))
+      .text();
+
+    if (EM_DASH.test(html)) shown.push(`${file.slice(DIST.length)}: …${html.slice(Math.max(0, html.search(EM_DASH) - 60), html.search(EM_DASH) + 20)}…`);
+  }
+  for (const endpoint of JSON.parse(built("/api/search.json")) as { summary: string }[]) {
+    if (EM_DASH.test(endpoint.summary)) shown.push(`api/search.json: ${endpoint.summary}`);
+  }
+
+  expect(shown).toEqual([]);
+});
+
+// A drawn screen is never called a demo, a sample or an illustration, in any language, its pictures' words included.
+test("no home page calls its screens a demo", () => {
+  const DEMO = /demo|sample data|데모|예시 데이터|デモ|サンプル|演示|示例数据/i;
+
+  for (const path of ["index.html", "ko/index.html", "ja/index.html", "zh/index.html"]) {
+    const html = readFileSync(join(DIST, path), "utf8");
+
+    expect([path, DEMO.exec(html)?.[0] ?? null]).toEqual([path, null]);
+    expect(html.includes("런북")).toBe(false);
+  }
+});
+
 const ready = (() => {
   try {
     return existsSync(chromium.executablePath());

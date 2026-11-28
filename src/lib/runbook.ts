@@ -14,8 +14,8 @@ const READ_TIMEOUT_MS = 15_000;
 /** What /install.md serves where the runbook could not be read at build time. */
 export const RUNBOOK_POINTER = `# Install BMO
 
-This address serves BMO's install runbook, written for a coding agent to carry out. The copy behind it could not be
-read when this site was built. Read the runbook where it stands:
+This address serves BMO's install guide, written for a coding agent to carry out. The copy behind it could not be
+read when this site was built. Read the install guide where it stands:
 
 ${RUNBOOK_PAGE_URL}
 

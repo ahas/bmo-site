@@ -1,0 +1,96 @@
+---
+import Agents from "./Agents.astro";
+import Artifact from "./Artifact.astro";
+import Brain from "./Brain.astro";
+import Canvas from "./Canvas.astro";
+import RunLog from "./RunLog.astro";
+import Shell from "./Shell.astro";
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+
+import type { Locale } from "../../i18n";
+import type { LogLine } from "./RunLog.astro";
+import type { RoomEntry } from "./Shell.astro";
+
+// One of the console's screens in the screens section, drawn by the same component the story's scenes are: the
+// agency on its roles tab, a coder's run log for a job, the brain, and a research document in the archive. The brain
+// and the archive stand in their own window, as they open from the console; the others stand in the shell.
+
+interface Props {
+  locale: Locale;
+  kind: "agents" | "job" | "memory" | "report";
+  label: string;
+}
+
+const { locale, kind, label } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const rooms: RoomEntry[] = [
+  { key: "personal", name: "BMO", letter: "B", fill: "orange" },
+  { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1 },
+  { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
+  { key: "study", name: words.rooms.study, letter: [...words.rooms.study][0]!, fill: "violet" },
+];
+const agents = [
+  { name: "bmo", letter: "B", fill: "orange" as const },
+  { name: "coder-01", letter: "C", fill: "violet" as const, busy: { "data-st": "on" } },
+  { name: "coder-02", letter: "C", fill: "violet" as const, busy: { "data-st": "on" } },
+];
+const done = (seconds: number) => `${ui.log.done} · ${ui.duration.s.replace("{s}", String(seconds))}`;
+const CHECKOUT = "coder-02@bmo-note ~/bmo-note";
+const ok = { "data-st": "ok" };
+const lines: LogLine[] = [
+  { kind: "start", time: "14:02", body: words.lesson.start },
+  { kind: "tool", time: "14:11", call: { describe: words.job.describe[0]!, tool: "Edit", output: ["client/app/editor/paste.ts"], result: { attrs: ok, done: done(1) } } },
+  { kind: "tool", time: "14:19", call: { describe: words.job.describe[1]!, tool: "Bash", checkout: CHECKOUT, command: "bun test paste-keeps-lines.test.ts", output: [words.lesson.passed], result: { attrs: ok, done: done(6) } } },
+  { kind: "tool", time: "14:23", call: { describe: words.job.describe[2]!, tool: "Bash", checkout: CHECKOUT, command: "bmo check", output: ["quick ok · typecheck ok · touched tests ok"], result: { attrs: ok, done: done(54) } } },
+  { kind: "text", time: "14:24", body: words.job.text },
+  { kind: "end", time: "14:25" },
+];
+---
+
+<Canvas label={label} class="figure">
+  {
+    kind === "agents" && (
+      <Shell locale={locale} on="agency" rooms={rooms} agents={agents} noPanel>
+        <Fragment slot="page">
+          <header class="tb">
+            <span class="ph-only">
+              <Sym name="menu" />
+            </span>
+            <Sym name="list-alt-outline" />
+            <span class="tb-name">{ui.screens.agency}</span>
+          </header>
+          <Agents locale={locale} state="roles" />
+        </Fragment>
+      </Shell>
+    )
+  }
+  {
+    kind === "job" && (
+      <Shell locale={locale} on="agency" rooms={rooms} agents={agents} noPanel>
+        <Fragment slot="page">
+          <RunLog locale={locale} agent="coder-02" uptime={ui.log.uptime.replace("{time}", "23:02")} lines={lines} />
+        </Fragment>
+      </Shell>
+    )
+  }
+  {
+    kind === "memory" && (
+      <div class="sh">
+        <div class="pg">
+          <Brain locale={locale} />
+        </div>
+      </div>
+    )
+  }
+  {
+    kind === "report" && (
+      <div class="sh">
+        <div class="pg">
+          <Artifact locale={locale} />
+        </div>
+      </div>
+    )
+  }
+</Canvas>

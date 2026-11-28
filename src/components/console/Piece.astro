@@ -1,0 +1,189 @@
+---
+import DeployPopover from "./DeployPopover.astro";
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+import { fill, rest, ticksAttr, timeline } from "../../lib/live";
+
+import type { Locale } from "../../i18n";
+import type { StageKey } from "./DeployPopover.astro";
+import type { Track } from "../../lib/live";
+
+// A piece of a console screen inside a feature card, at the console's own size: the sidebar's rooms (`rooms`), a run
+// log's tool call (`code`), the deploy popover's stages (`check`), two versions of a memory (`brain`) and the monitor's
+// GPU memory (`gpu`). Each plays while its card is in view; its words repeat the card's, so a screen reader skips it.
+// The rooms' list keeps its height while its rooms move, so the card never changes size.
+
+interface Props {
+  locale: Locale;
+  kind: "rooms" | "code" | "check" | "brain" | "gpu";
+}
+
+const { locale, kind } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const ROOMS = [
+  { name: "BMO", letter: "B", fill: "orange", unread: 0 },
+  { name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
+  { name: words.rooms.study, letter: [...words.rooms.study][0]!, fill: "violet", unread: 1 },
+  { name: words.rooms.weekly, letter: [...words.rooms.weekly][0]!, fill: "sky", unread: 0 },
+  { name: "bmo-web", letter: "W", fill: "teal", unread: 4 },
+];
+
+// The tool call turning its page over three calls, each settling in turn.
+const code = timeline(5);
+const CALLS = [
+  { command: "bmo check", output: ["quick ok", "typecheck ok", "touched tests ok"] },
+  { command: "cargo clippy --all-targets", output: ["Checking bmo-note v0.0.0", "Finished `dev` profile"] },
+  { command: "bun test paste-keeps-lines.test.ts", output: ["paste-keeps-lines.test.ts:", "(pass) keeps line breaks", "1 pass · 0 fail"] },
+];
+const done = fill(ui.duration.ms, { m: 29, s: "07" });
+
+// The deploy's stages ticking through to its wrap-up.
+const ORDER: StageKey[] = ["check", "backup", "tree", "build", "before", "restart", "stayUp", "after"];
+const check = timeline(ORDER.length);
+const d = (s: number) => (s >= 60 ? fill(ui.duration.ms, { m: Math.floor(s / 60), s: String(s % 60).padStart(2, "0") }) : fill(ui.duration.s, { s }));
+const SPENT = [182, 41, 6, 108, 2, 4, 12, 1];
+const stages = Object.fromEntries(
+  ORDER.map((key, at) => [
+    key,
+    {
+      state: check.part({ a: { 0: at === 0 ? "run" : "todo", [at]: "run", [at + 1]: "ok" } as Track<string> }),
+      time: check.part({ t: { 0: "", [at + 1]: d(SPENT[at]!) } }),
+    },
+  ]),
+);
+
+// The GPU cards' memory, an engine to a card.
+const gpu = timeline(3);
+const CARDS = [
+  { key: "llm" as const, total: 24576, used: [20480, 19456, 21504, 20480] },
+  { key: "brain" as const, total: 24576, used: [6144, 9216, 6144, 7168] },
+  { key: "voice" as const, total: 12288, used: [5120, 5120, 7168, 5120] },
+  { key: "eye" as const, total: 12288, used: [8192, 6144, 8192, 9216] },
+];
+const mib = new Intl.NumberFormat("en-US");
+---
+
+{
+  kind === "rooms" && (
+    <div class="ui-console frag frag-rooms" aria-hidden="true" data-live="rooms">
+      <p class="sb-sec">
+        {ui.sections.room} <Sym name="add-comment-outline" />
+      </p>
+      <div class="sb-list">
+        {ROOMS.map((room, at) => (
+          <div class:list={["sb-row", "mv", at === 0 && "on"]} style={`order: ${at}`}>
+            <span class="av" style={`--av: var(--ui-avatar-${room.fill})`}>
+              {room.letter}
+            </span>
+            <span>{room.name}</span>
+            <Sym name="more-horiz" class="typing-mark off" />
+            <span class:list={["cnt", "roll", room.unread === 0 && "off"]}>{room.unread}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+{
+  kind === "code" && (
+    <div class="ui-console frag frag-code" aria-hidden="true" data-live="view" data-ticks={ticksAttr([0, 1500, 3000, 4500, 6000, 7500])} data-hold="1500" data-loop="0">
+      <p class="tc-top">
+        <Sym name="progress-activity" size={16} class="spin" />
+        <span>{words.fragments.code}</span>
+      </p>
+      <p class="dim" data-clock={JSON.stringify({ from: 1560, fmt: ui.log.running, unit: "m" })}>
+        {fill(ui.log.running, { time: "26:00" })}
+      </p>
+      <div class="frag-calls">
+        {CALLS.map((call, at) => {
+          const page = code.part({ s: { 0: at === 0 ? 1 : 0, [at * 2]: 1, [at * 2 + 2]: 0 } as Track<0 | 1> }, "turn");
+          const result = code.part({ a: { 0: "run", [at * 2]: "run", [at * 2 + 1]: "ok" } });
+
+          return (
+            <div class:list={["tc", page.attrs.class]} {...rest(page.attrs)}>
+              <span class="term">
+                <span class="tl">
+                  <span class="g">coder-02@bmo-note</span> <span class="b">~/bmo-note</span> <span class="y">02:16</span>
+                </span>
+                <span class="tl">
+                  <span class="b">❯</span> <span class="cmd">{call.command}</span>
+                </span>
+                {call.output.map((out) => (
+                  <span class="tl out g">{out}</span>
+                ))}
+              </span>
+              <span class:list={["tc-res", result.attrs.class]} {...rest(result.attrs)}>
+                <span class="r-run">
+                  <Sym name="progress-activity" size={16} class="spin" />
+                  {fill(ui.log.running, { time: "" })}
+                </span>
+                <span class="r-ok">
+                  <Sym name="check-circle-outline" size={16} />
+                  {ui.log.done} · {done}
+                </span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  )
+}
+{
+  kind === "check" && (
+    <div class="ui-console frag frag-check" aria-hidden="true" data-live="view" data-ticks={ticksAttr(ORDER.map((_, at) => at * 1000).concat(ORDER.length * 1000))} data-hold="1000">
+      <DeployPopover locale={locale} stages={stages} />
+    </div>
+  )
+}
+{
+  kind === "brain" && (
+    <div class="ui-console frag frag-brain" aria-hidden="true">
+      <table class="tbl">
+        <tbody>
+          <tr class="rise-in" style="--i: 0">
+            <td>v2</td>
+            <td class="brain-text">{words.lesson.others[1]!.text}</td>
+            <td>
+              <span class="ok-soft">{ui.brain.active}</span>
+            </td>
+          </tr>
+          <tr class="rise-in" style="--i: 1">
+            <td class="dim">v1</td>
+            <td class="brain-text dim">{words.fragments.older}</td>
+            <td class="dim">{ui.brain.superseded}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  )
+}
+{
+  kind === "gpu" && (
+    <div class="ui-console frag frag-gpu" aria-hidden="true" data-live="view" data-ticks={ticksAttr([0, 3000, 6000, 9000])} data-hold="3000" data-loop="0">
+      {CARDS.map((card, at) => {
+        const fillPart = gpu.part({ v: Object.fromEntries(card.used.map((used, tick) => [tick, Number((used / card.total).toFixed(3))])) });
+        const figure = gpu.part({ t: Object.fromEntries(card.used.map((used, tick) => [tick, mib.format(used)])) }, "roll");
+
+        return (
+          <div class="gpu">
+            <p>
+              <span class="mono">GPU {at}</span>
+              <span>{words.fragments.gpu[card.key]}</span>
+              <span class="dim">
+                <span class:list={[figure.attrs.class]} {...rest(figure.attrs)}>
+                  {figure.text}
+                </span>{" "}
+                / {mib.format(card.total)} MiB
+              </span>
+            </p>
+            <span class="gpu-track">
+              <span class:list={["gpu-fill", fillPart.attrs.class]} {...rest(fillPart.attrs)} style={`${fillPart.attrs.style}; --c: var(--ui-gpu-${card.key})`} />
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  )
+}

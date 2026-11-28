@@ -1,0 +1,37 @@
+---
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+import { rest } from "../../lib/live";
+
+import type { Locale } from "../../i18n";
+
+// A TODO row's state badge. It holds the console's six states, each with its own icon, and shows the one its
+// `data-st` names, so a timeline flips a row's state by that attribute alone.
+
+interface Props {
+  locale: Locale;
+  attrs: Record<string, string>;
+}
+
+const { locale, attrs } = Astro.props;
+const states = CONSOLE[locale].ui.todo.states;
+const ICONS = {
+  waiting: "schedule-outline",
+  running: "progress-activity",
+  pending: "approval-outline",
+  deploy: "rocket-outline",
+  deploying: "rocket-launch-outline",
+  done: "check-circle-outline",
+} as const;
+---
+
+<span class:list={["bdg", attrs.class]} {...rest(attrs)}>
+  {
+    (Object.keys(ICONS) as (keyof typeof ICONS)[]).map((state) => (
+      <span class={`s-${state}`}>
+        <Sym name={ICONS[state]} size={16} class={state === "running" ? "spin" : undefined} />
+        {states[state]}
+      </span>
+    ))
+  }
+</span>

@@ -1,0 +1,132 @@
+---
+import Logo from "../Logo.astro";
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+
+import type { Locale } from "../../i18n";
+
+// A room's page: its bar (the room's avatar, its name and menu; at the bar's end the deploy mark while a deployment
+// stands, then the usage figures of the slot the chat runs on, folded to the meter's icon on a phone beside the TODO
+// panel's button), the conversation in its 768px column with the newest at the foot, and the composer. Theirs stand on
+// the left with BMO's face and name, the owner's on the right; a turn under way shows its run row before its answer.
+
+export interface RoomLine {
+  kind: "date" | "msg" | "run";
+  mine?: boolean;
+  text: string;
+  meta?: string;
+  attrs?: Record<string, string>;
+  /** Words the hero's script rewrites each turn of its loop. */
+  cy?: { text?: string; meta?: string };
+  /** A run row's tool line: the tool's name and what it was handed. */
+  tool?: { name: string; args: string; attrs?: Record<string, string>; cy?: string };
+  /** A run row's token chip. */
+  tokens?: { attrs: Record<string, string>; text: string };
+}
+
+export interface Usage {
+  account: { attrs?: Record<string, string>; text: string };
+  session: { attrs?: Record<string, string>; text: string };
+  weekly: { attrs?: Record<string, string>; text: string };
+}
+
+interface Props {
+  locale: Locale;
+  room: { name: string; letter: string; fill: string };
+  lines: RoomLine[];
+  usage: Usage;
+  typing?: Record<string, string>;
+  /** The phone's TODO button badge. */
+  todoCount?: { attrs?: Record<string, string>; text: string };
+}
+
+const { locale, room, lines, usage, typing, todoCount } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const cy = (value: string | undefined) => (value ? { "data-cy": value } : {});
+// A live part's attributes without its classes, which the element merges with its own.
+const rest = (attrs: Record<string, string> = {}) => Object.fromEntries(Object.entries(attrs).filter(([name]) => name !== "class"));
+---
+
+<header class="tb">
+  <span class="ph-only"><Sym name="menu" /></span>
+  <span class="av" style={`--av: var(--ui-avatar-${room.fill})`}>{room.letter}</span>
+  <span class="tb-name">{room.name}</span>
+  <Sym name="more-vert" />
+  <span class="tb-end">
+    <slot name="mark" />
+    <span class="use wide-only">
+      Claude Code · <span {...usage.account.attrs}>{usage.account.text}</span> · <span class="lbl">{ui.usage.session}</span>
+      <span {...usage.session.attrs}>{usage.session.text}</span> · <span class="lbl">{ui.usage.weekly}</span>
+      <span {...usage.weekly.attrs}>{usage.weekly.text}</span>
+    </span>
+    <span class="ph-only"><Sym name="speed" /></span>
+    <span class="ph-only todo-btn">
+      <Sym name="checklist" />
+      {todoCount && <span class:list={["cnt", todoCount.attrs?.class]} {...rest(todoCount.attrs)}>{todoCount.text}</span>}
+    </span>
+  </span>
+</header>
+<div class="room-msgs">
+  <div class="room-col">
+    {
+      lines.map((line) =>
+        line.kind === "date" ? (
+          <p class:list={["date", line.attrs?.class]} {...rest(line.attrs)}>
+            {line.text}
+          </p>
+        ) : line.kind === "run" ? (
+          <div class:list={["run", line.attrs?.class]} {...rest(line.attrs)}>
+            <span class="shimmer">{ui.thinking}</span>
+            {line.tool && (
+              <span class:list={["tc-top", line.tool.attrs?.class]} {...rest(line.tool.attrs)}>
+                <span class="kind k-tool">{line.tool.name}</span>
+                <span class="mono" {...cy(line.tool.cy)}>
+                  {line.tool.args}
+                </span>
+              </span>
+            )}
+            {line.tokens && <span class:list={["chip neutral roll", line.tokens.attrs.class]} {...rest(line.tokens.attrs)}>{line.tokens.text}</span>}
+          </div>
+        ) : (
+          <div class:list={["msg", line.mine && "mine", line.attrs?.class]} {...rest(line.attrs)}>
+            {line.mine ? (
+              <span class="av av-32" style="--av: var(--ui-avatar-red)">
+                {words.owner.slice(0, 1)}
+              </span>
+            ) : (
+              <span class="bmo-face">
+                <Logo size={22} />
+              </span>
+            )}
+            <p class="bub">
+              {!line.mine && <span class="who">BMO</span>}
+              <span {...cy(line.cy?.text)}>{line.text}</span>
+              <span class="meta" {...cy(line.cy?.meta)}>
+                {line.meta}
+              </span>
+            </p>
+          </div>
+        ),
+      )
+    }
+  </div>
+  {
+    typing && (
+      <span class:list={["typing-pill", typing.class]} {...rest(typing)}>
+        <span class="av" style="--av: var(--ui-avatar-red)">
+          {words.owner.slice(0, 1)}
+        </span>
+        {ui.typing}
+      </span>
+    )
+  }
+</div>
+<div class="composer">
+  <div class="composer-box">
+    <span class="icon-btn"><Sym name="attach-file" /></span>
+    <span>{ui.message}</span>
+    <span class="icon-btn send"><Sym name="arrow-upward" /></span>
+  </div>
+</div>
+<slot />

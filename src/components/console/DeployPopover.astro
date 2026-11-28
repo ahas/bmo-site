@@ -1,0 +1,97 @@
+---
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+import { rest } from "../../lib/live";
+
+import type { Locale } from "../../i18n";
+
+// The title bar's deploy mark pressed open: the deployments waiting in the line by their place, then the standing
+// run's stages in the order of its plan (one passed with a check and its time, the one under way spinning, those to
+// come an empty circle), the backup's heavy steps under it, what the run carries under 항목, and the last lines of its
+// journal. Each part takes its state and words from a timeline where the screen lives.
+
+type Part = { attrs: Record<string, string>; text?: string };
+export type StageKey = "check" | "backup" | "tree" | "build" | "before" | "restart" | "stayUp" | "after" | "rollback";
+
+interface Props {
+  locale: Locale;
+  attrs?: Record<string, string>;
+  line?: { attrs: Record<string, string>; text: string };
+  stagesShown?: Record<string, string>;
+  stages: Partial<Record<StageKey, { state: Part; time: Part }>>;
+  parts?: Record<"snapshot" | "pack" | "check", { state: Part; time: Part }>;
+  commit?: Part;
+  journal?: Part[];
+}
+
+const { locale, attrs = {}, line, stagesShown = {}, stages, parts, commit, journal = [] } = Astro.props;
+const ui = CONSOLE[locale].ui.deploy;
+const ORDER: StageKey[] = ["check", "backup", "tree", "build", "before", "restart", "stayUp", "after", "rollback"];
+---
+
+<div class:list={["pop", attrs.class]} {...rest(attrs)}>
+  {
+    line && (
+      <div class:list={["pop-line", line.attrs.class]} {...rest(line.attrs)}>
+        <p class="pop-h">{ui.lineTitle}</p>
+        <p class="stage" data-st="todo">
+          <Sym name="hourglass-top" size={16} class="warn-ink" />
+          <b>{line.text}</b>
+        </p>
+      </div>
+    )
+  }
+  <div class:list={["stages", stagesShown.class]} {...rest(stagesShown)}>
+    {
+      ORDER.filter((key) => stages[key]).map((key) => {
+        const stage = stages[key]!;
+
+        return (
+          <>
+            <p class:list={["stage", stage.state.attrs.class]} {...rest(stage.state.attrs)}>
+              <Sym name="circle-outline" size={16} class="st-i i-todo" />
+              <Sym name="progress-activity" size={16} class="st-i i-run spin" />
+              <Sym name="check-circle-outline" size={16} class="st-i i-ok" />
+              <Sym name="error-outline" size={16} class="st-i i-fail" />
+              <b>{ui.stages[key]}</b>
+              <i class:list={["roll", stage.time.attrs.class]} {...rest(stage.time.attrs)}>
+                {stage.time.text}
+              </i>
+            </p>
+            {key === "backup" &&
+              parts &&
+              (["snapshot", "pack", "check"] as const).map((part) => (
+                <p class:list={["stage", "part", parts[part].state.attrs.class]} {...rest(parts[part].state.attrs)}>
+                  <Sym name="circle-outline" size={16} class="st-i i-todo" />
+                  <Sym name="progress-activity" size={16} class="st-i i-run spin" />
+                  <Sym name="check-circle-outline" size={16} class="st-i i-ok" />
+                  <Sym name="error-outline" size={16} class="st-i i-fail" />
+                  <b>{ui.parts[part]}</b>
+                  <i {...parts[part].time.attrs}>{parts[part].time.text}</i>
+                </p>
+              ))}
+          </>
+        );
+      })
+    }
+    {
+      commit && (
+        <div class="commits">
+          <p class="pop-h">{ui.items}</p>
+          <p class="mono" {...commit.attrs}>
+            {commit.text}
+          </p>
+        </div>
+      )
+    }
+    {
+      journal.length > 0 && (
+        <div class="journal">
+          {journal.map((entry) => (
+            <p {...entry.attrs}>{entry.text}</p>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</div>

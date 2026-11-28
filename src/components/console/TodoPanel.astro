@@ -1,0 +1,70 @@
+---
+import Badge from "./Badge.astro";
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+
+import type { Locale } from "../../i18n";
+import type { todoParts } from "../../lib/todo";
+
+// The TODO panel: its head with pause, refresh and close, its search, the filter tabs with their counts, and the list
+// in its three sections. Each row is a card: the drag handle where it waits in the queue, its number and title, then
+// its state badge and its area. Where the parts come from a timeline, rows move between sections and counts roll.
+
+interface Props {
+  locale: Locale;
+  parts: ReturnType<typeof todoParts>;
+}
+
+const { locale, parts } = Astro.props;
+const ui = CONSOLE[locale].ui;
+const t = ui.todo;
+const cy = (value: string | undefined) => (value ? { "data-cy": value } : {});
+---
+
+<div class="todo-head">
+  <span>{t.title}</span>
+  <Sym name="pause" />
+  <Sym name="refresh" />
+  <Sym name="right-panel-close" />
+</div>
+<div class="field"><Sym name="search" size={16} />{t.search}</div>
+<div class="tabs">
+  <span class="tab on">{t.all}</span>
+  <span class="tab">{t.states.waiting} <span {...parts.counts.waiting.attrs}>{parts.counts.waiting.text}</span></span>
+  <span class="tab">{t.states.running} <span {...parts.counts.running.attrs}>{parts.counts.running.text}</span></span>
+  <span class="tab">{t.states.deploy} <span {...parts.counts.deploy.attrs}>{parts.counts.deploy.text}</span></span>
+</div>
+<div class="todo-list">
+  <p class="todo-sec" style="order: 100">{t.sections.pending}</p>
+  <p {...parts.noPending.attrs} style="order: 101">{t.noPending}</p>
+  <p class="todo-sec" style="order: 200">{t.sections.queue}</p>
+  <p class="todo-sec" style="order: 300">{t.sections.done}</p>
+  {
+    parts.rows.map(({ item, row, badge }) => (
+      <div {...row}>
+        <div>
+          <div class="todo-card">
+            <Sym name="drag-indicator" size={16} />
+            <div>
+              <p class="todo-line">
+                <span class="num" {...cy(item.cy?.num)}>
+                  #{item.n}
+                </span>
+                <span class="ttl" {...cy(item.cy?.title)}>
+                  {item.title}
+                </span>
+                <Sym name="chevron-right" size={16} />
+              </p>
+              <p class="todo-chips">
+                <Badge locale={locale} attrs={badge} />
+                <span class="chip" {...cy(item.cy?.area)}>
+                  {item.area}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>

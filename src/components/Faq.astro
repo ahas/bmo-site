@@ -1,0 +1,44 @@
+---
+import { FAQ } from "../i18n/faq";
+import { messagesFor } from "../i18n";
+
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+// The questions people ask before they install, each a disclosure that opens in place: the heading beside them on a
+// wide screen, above them on a narrow one, and under them the way to the guidebook.
+const { locale } = Astro.props;
+const t = messagesFor(locale);
+const faq = FAQ[locale];
+---
+
+<section id="faq" class="section faq" aria-labelledby="faq-title">
+  <div class="container faq-inner">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{t.eyebrows.faq}</p>
+      <h2 id="faq-title" class="display">{faq.title}</h2>
+      <p>{faq.sub}</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      {
+        faq.items.map((item) => (
+          <details class="faq-item">
+            <summary>
+              <span>{item.q}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+      <p class="faq-more">
+        {faq.more} <a href={`${t.path}guide/`}>{faq.guide} →</a>
+      </p>
+    </div>
+  </div>
+</section>

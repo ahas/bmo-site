@@ -1,0 +1,169 @@
+---
+import Canvas from "./Canvas.astro";
+import RoomPage from "./RoomPage.astro";
+import Shell from "./Shell.astro";
+import Sym from "./Sym.astro";
+import TodoPanel from "./TodoPanel.astro";
+import { CONSOLE } from "../../i18n/console";
+import { fill, ticksAttr, timeline } from "../../lib/live";
+import { todoParts } from "../../lib/todo";
+
+import type { Locale } from "../../i18n";
+import type { RoomLine } from "./RoomPage.astro";
+import type { AgentEntry, RoomEntry } from "./Shell.astro";
+import type { TodoItem } from "../../lib/todo";
+
+// The hero's console: the owner's personal room with the TODO panel, living one turn of the work every four seconds.
+// Alex asks in the room; BMO thinks, files the item with the job service's todo_add and says who takes it; the item
+// unfolds in the queue and starts; another room gets a message; the item before it closes and waits for the deploy;
+// the one before that deploys and is done, and BMO says what went live. Each turn hands its items on to the next, so
+// the panel, the rooms and the agents stand at the end of a turn as they stood at its start, and the script rewrites
+// the words that move on (`data-cy`): numbers count up, the coders take turns and the counts keep growing.
+
+interface Props {
+  locale: Locale;
+  label: string;
+}
+
+const { locale, label } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const hero = words.hero;
+const line = timeline(9);
+const FIRST = 1290;
+const CODERS = ["coder-01", "coder-02", "coder-03"];
+const START = 14 * 60 + 32;
+const TURN = 25;
+const mod = (n: number, m: number) => ((n % m) + m) % m;
+const variant = (k: number) => hero.variants[mod(k, hero.variants.length)]!;
+const coder = (k: number) => CODERS[mod(k + 1, CODERS.length)]!;
+const clock = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+const took = `${fill(ui.took, { time: fill(ui.duration.s, { s: 4 }) })} · `;
+
+// The words of turn `k` as the script writes them, so the page is built with the same words it plays.
+type Cy = { f: "num" | "title" | "area" | "unit" | "tool" | "req" | "filed" | "shipped" | "meta"; d?: number; m?: number; p?: string };
+const text = (spec: Cy, c = 0): string => {
+  const k = c + (spec.d ?? 0);
+  const v = variant(k);
+
+  switch (spec.f) {
+    case "num":
+      return `#${FIRST + k}`;
+    case "title":
+      return v.title;
+    case "area":
+      return v.area;
+    case "unit":
+      return `bmo-${v.area}`;
+    case "tool":
+      return `bmo-${v.area} · ${v.title}`;
+    case "req":
+      return v.request;
+    case "filed":
+      return fill(hero.filed, { n: FIRST + k, agent: coder(k) });
+    case "shipped":
+      return fill(hero.shipped, { n: FIRST + k, effect: v.effect });
+    case "meta":
+      return `${spec.p ?? ""}${clock(START + TURN * c + (spec.m ?? 0))}`;
+  }
+};
+const cy = (spec: Cy) => JSON.stringify(spec);
+
+// The conversation: the last turn's three messages, then this turn's.
+const turn = (d: number, shown: Record<number, 0 | 1> | null, at: Record<"req" | "filed" | "shipped", number>): RoomLine[] => {
+  const req: Cy = { f: "req", d };
+  const reqMeta: Cy = { f: "meta", m: 1 + d * TURN };
+  const filed: Cy = { f: "filed", d };
+  const filedMeta: Cy = { f: "meta", m: 2 + d * TURN, p: took };
+  const shipped: Cy = { f: "shipped", d: d - 2 };
+  const shippedMeta: Cy = { f: "meta", m: 9 + d * TURN, p: took };
+  const part = (tick: number, base: string) => (shown ? line.part({ s: { 0: 0, [tick]: 1 } }, base).attrs : undefined);
+
+  return [
+    { kind: "msg", mine: true, text: text(req), meta: text(reqMeta), cy: { text: cy(req), meta: cy(reqMeta) }, attrs: part(at.req, "rise") },
+    { kind: "msg", text: text(filed), meta: text(filedMeta), cy: { text: cy(filed), meta: cy(filedMeta) }, attrs: part(at.filed, "rise ring") },
+    { kind: "msg", text: text(shipped), meta: text(shippedMeta), cy: { text: cy(shipped), meta: cy(shippedMeta) }, attrs: part(at.shipped, "rise") },
+  ];
+};
+const lines: RoomLine[] = [
+  ...turn(-1, null, { req: 0, filed: 0, shipped: 0 }),
+  {
+    kind: "run",
+    text: "",
+    attrs: line.part({ s: { 0: 0, 2: 1, 4: 0 } }, "rise").attrs,
+    tool: { name: "bmo/todo_add", args: `bmo-${variant(0).area} · ${variant(0).title}`, attrs: line.part({ s: { 0: 0, 3: 1 } }, "turn").attrs, cy: cy({ f: "tool" }) },
+    tokens: line.part({ t: { 0: "~1.2K", 3: "~3.4K" } }),
+  },
+  ...turn(0, {}, { req: 1, filed: 4, shipped: 9 }),
+];
+
+// The panel: this turn's item arrives and starts, the last turn's closes, the one before deploys and is done, the
+// oldest done folds away; two items wait their turn throughout.
+const slot = (d: number): TodoItem["cy"] => ({ num: cy({ f: "num", d }), title: cy({ f: "title", d }), area: cy({ f: "area", d }) });
+const item = (d: number, state: TodoItem["state"], shown?: TodoItem["shown"]): TodoItem => ({
+  n: FIRST + d,
+  title: variant(d).title,
+  area: variant(d).area,
+  state,
+  ...(shown ? { shown } : {}),
+  cy: slot(d),
+});
+const items: TodoItem[] = [
+  item(0, { 0: "waiting", 5: "running" }, { 0: 0, 4: 1 }),
+  item(-1, { 0: "running", 7: "deploy" }),
+  item(-2, { 0: "deploy", 7: "deploying", 8: "done" }),
+  item(-3, { 0: "done" }),
+  item(-4, { 0: "done" }),
+  item(-5, { 0: "done" }, { 0: 1, 8: 0 }),
+  { n: 1282, title: words.night.titles[1310]!, area: "voice", state: { 0: "waiting" } },
+  { n: 1283, title: words.night.titles[1308]!, area: "mail", state: { 0: "waiting" } },
+];
+const todo = todoParts(line, items);
+
+const rooms: RoomEntry[] = [
+  { key: "personal", name: "BMO", letter: "B", fill: "orange", live: { row: line.part({ o: { 0: 1, 1: 0, 6: 1 } }).attrs } },
+  {
+    key: "agency",
+    name: hero.other,
+    letter: "A",
+    fill: "teal",
+    live: { row: line.part({ o: { 0: 0, 1: 1, 6: 0 } }).attrs, count: { text: "3", attrs: { ...line.part({ t: { 0: "2", 6: "3" } }).attrs, "data-unread": "2" } } },
+  },
+  { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1, live: { row: { style: "order: 2" } } },
+  { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 3, live: { row: { style: "order: 3" } } },
+];
+const busy = (track: Record<number, string>, name: string) => ({ ...line.part({ a: track }).attrs, "data-coder": name });
+const agents: AgentEntry[] = [
+  { name: "bmo", letter: "B", fill: "orange", busy: line.part({ a: { 0: "off", 2: "on", 4: "off" } }).attrs },
+  { name: "coder-01", letter: "C", fill: "violet", busy: busy({ 0: "on", 7: "off" }, "coder-01") },
+  { name: "coder-02", letter: "C", fill: "violet", busy: busy({ 0: "off", 5: "on" }, "coder-02") },
+  { name: "coder-03", letter: "C", fill: "violet", busy: busy({ 0: "off" }, "coder-03") },
+];
+const mark = line.part({ a: { 0: "none", 7: "run", 9: "none" } }, "dmark");
+const unit: Cy = { f: "unit", d: -2 };
+const todoCount = line.part({ t: { 0: "4", 4: "5", 8: "4" } });
+// What the script needs to write each turn's words.
+const data = JSON.stringify({ first: FIRST, coders: CODERS, start: START, turn: TURN, variants: hero.variants, filed: hero.filed, shipped: hero.shipped });
+---
+
+<Canvas label={label} class="hv-3d" attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 4000, 8000, 12000, 16000, 20000, 24000, 28000, 32000, 36000]), "data-hold": "4000", "data-hero": data }}>
+  <Shell locale={locale} on="personal" rooms={rooms} agents={agents} end drawer={false}>
+    <Fragment slot="page">
+      <RoomPage
+        locale={locale}
+        room={{ name: "BMO", letter: "B", fill: "orange" }}
+        lines={lines}
+        usage={{ account: { text: "account 1" }, session: { text: "62%" }, weekly: { text: "41%" } }}
+        typing={line.part({ s: { 0: 1, 1: 0 } }, "fade").attrs}
+        todoCount={todoCount}
+      >
+        <span slot="mark" {...mark.attrs}>
+          <span class="m-run"><Sym name="progress-activity" size={16} class="spin" />{ui.deploy.running} · <span data-cy={cy(unit)}>{text(unit)}</span> · {ui.deploy.stages.build}</span>
+        </span>
+      </RoomPage>
+    </Fragment>
+    <Fragment slot="panel">
+      <TodoPanel locale={locale} parts={todo} />
+    </Fragment>
+  </Shell>
+</Canvas>

@@ -1,0 +1,485 @@
+---
+// The home page's one script, inline and optional: every part of the page stands whole without it. It does only what
+// motion adds and what the story's stage needs, each live area a small module of its own:
+// - the header turns solid once the page has scrolled;
+// - a part marked `data-reveal` plays its entrance once it nears the window, and the difference's strikes draw;
+// - the hero's console straightens as the page scrolls;
+// - every drawn screen that lives (`data-live`) plays its timeline's tracks (`src/lib/live.ts`) while it is in view
+//   and the tab is shown, a tick at a time, rolling its digits and sliding what moves in its lists, then holds and
+//   either goes back to a tick of its loop or starts again; the hero's console moves its words on each turn;
+// - the story keeps one current step, the one crossing the window's middle, and on a wide screen lifts the scenes
+//   into one stage beside the steps, showing and playing the current one;
+// - the rooms in the feature card take messages, and the command in the repositories section types unit by unit.
+// Under reduced motion nothing plays and every screen stands in its final state; only the story's current step moves.
+---
+
+<script is:inline>
+  (function () {
+    var doc = document.documentElement;
+    var motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var watching = "IntersectionObserver" in window;
+    doc.classList.add("js");
+
+    // The header
+    var nav = document.querySelector(".nav");
+    function solid() {
+      if (nav) nav.classList.toggle("is-solid", window.scrollY > 8);
+    }
+    solid();
+    window.addEventListener("scroll", solid, { passive: true });
+
+    // Reveals
+    if (motion && watching) {
+      doc.classList.add("reveal-ready");
+      var revealing = new IntersectionObserver(
+        function (entries) {
+          entries
+            .filter(function (entry) {
+              return entry.isIntersecting;
+            })
+            .sort(function (a, b) {
+              return a.boundingClientRect.top - b.boundingClientRect.top;
+            })
+            .forEach(function (entry, index) {
+              entry.target.style.setProperty("--reveal-delay", 70 * Math.min(index, 4) + "ms");
+              entry.target.setAttribute("data-revealed", "");
+              revealing.unobserve(entry.target);
+            });
+        },
+        { rootMargin: "0px 0px 10% 0px" }
+      );
+      document.querySelectorAll("[data-reveal]").forEach(function (part) {
+        revealing.observe(part);
+      });
+    }
+
+    // The hero's console straightens as the page scrolls.
+    var hero = document.querySelector(".hv");
+    if (hero && motion) {
+      var pending = false;
+      var lean = function () {
+        pending = false;
+        hero.style.setProperty("--p", Math.min(1, window.scrollY / (0.75 * window.innerHeight)).toFixed(4));
+      };
+      lean();
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (pending) return;
+          pending = true;
+          window.requestAnimationFrame(lean);
+        },
+        { passive: true }
+      );
+    }
+
+    // Timelines
+    function at(track, tick) {
+      var value = track[0][1];
+      for (var i = 0; i < track.length; i++) if (track[i][0] <= tick) value = track[i][1];
+      return value;
+    }
+
+    function roll(part, text, animate) {
+      if (part._v === undefined) part._v = part.textContent.trim();
+      if (part._v === text) return;
+      var old = part._v;
+      part._v = text;
+      if (!animate || !part.classList.contains("roll")) {
+        part.textContent = text;
+        return;
+      }
+      var up = Number(text.replace(/\D/g, "")) >= Number(old.replace(/\D/g, ""));
+      var shift = old.length - text.length;
+      part.textContent = "";
+      for (var i = 0; i < text.length; i++) {
+        var was = old[i + shift];
+        if (was === text[i] || !/\d/.test(text[i])) {
+          part.appendChild(document.createTextNode(text[i]));
+          continue;
+        }
+        var window_ = document.createElement("span");
+        window_.className = "rw " + (up ? "up" : "down");
+        var leaving = document.createElement("span");
+        leaving.textContent = was === undefined ? "" : was;
+        var coming = document.createElement("span");
+        coming.textContent = text[i];
+        window_.appendChild(leaving);
+        window_.appendChild(coming);
+        part.appendChild(window_);
+      }
+      clearTimeout(part._roll);
+      part._roll = setTimeout(function () {
+        if (part._v === text) part.textContent = text;
+      }, 400);
+    }
+
+    function arrive(part) {
+      var kind = part.classList.contains("rise") ? "rise-in" : part.classList.contains("turn") ? "turn-in" : part.classList.contains("fade") ? "fade-in" : "";
+      if (kind) {
+        part.classList.remove(kind);
+        void part.offsetWidth;
+        part.classList.add(kind);
+      }
+      if (part.classList.contains("ring")) {
+        var bubble = part.querySelector(".bub");
+        if (bubble) {
+          bubble.classList.remove("breathe");
+          void bubble.offsetWidth;
+          bubble.classList.add("breathe");
+        }
+      }
+    }
+
+    // Slides what moved in a list from where it stood, in the canvas's own pixels.
+    function slide(root, movers, before) {
+      var canvas = root.querySelector(".cv");
+      var scale = canvas ? canvas.getBoundingClientRect().width / canvas.offsetWidth || 1 : 1;
+      movers.forEach(function (mover, i) {
+        var from = before[i];
+        var to = mover.getBoundingClientRect();
+        var dx = (from.left - to.left) / scale;
+        var dy = (from.top - to.top) / scale;
+        if ((dx || dy) && from.height && to.height && mover.animate) {
+          mover.animate([{ transform: "translate(" + dx + "px, " + dy + "px)" }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(0.4, 0, 0.2, 1)" });
+        }
+      });
+    }
+
+    function apply(root, tick, animate) {
+      var movers = animate ? Array.prototype.slice.call(root.querySelectorAll(".mv")) : [];
+      var before = movers.map(function (mover) {
+        return mover.getBoundingClientRect();
+      });
+      root.querySelectorAll("[data-k]").forEach(function (part) {
+        var keys = part._k || (part._k = JSON.parse(part.getAttribute("data-k")));
+        if (keys.s) {
+          var on = at(keys.s, tick) === 1;
+          var was = !part.classList.contains("off");
+          part.classList.toggle("off", !on);
+          if (on && !was && animate) arrive(part);
+        }
+        if (keys.a) part.setAttribute("data-st", at(keys.a, tick));
+        if (keys.t) roll(part, String(at(keys.t, tick)), animate);
+        if (keys.o) part.style.order = at(keys.o, tick);
+        if (keys.v) part.style.setProperty("--v", at(keys.v, tick));
+      });
+      if (animate) slide(root, movers, before);
+    }
+
+    function clockText(seconds, fmt) {
+      var h = Math.floor(seconds / 3600);
+      var m = Math.floor((seconds % 3600) / 60);
+      var s = String(seconds % 60).padStart(2, "0");
+      return fmt.replace("{time}", h ? h + ":" + String(m).padStart(2, "0") + ":" + s : m + ":" + s);
+    }
+
+    // The hero moves its words on each turn of its loop: its items' numbers count up, the coders take turns, and the
+    // room that keeps getting messages keeps counting them.
+    function heroTurn(root, turn) {
+      var data = JSON.parse(root.getAttribute("data-hero"));
+      var mod = function (n, m) {
+        return ((n % m) + m) % m;
+      };
+      var variant = function (k) {
+        return data.variants[mod(k, data.variants.length)];
+      };
+      var coder = function (k) {
+        return data.coders[mod(k + 1, data.coders.length)];
+      };
+      var fill = function (words, values) {
+        return words.replace(/\{(\w+)\}/g, function (whole, name) {
+          return name in values ? values[name] : whole;
+        });
+      };
+      var clock = function (minutes) {
+        return String(Math.floor(minutes / 60) % 24).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+      };
+      root.querySelectorAll("[data-cy]").forEach(function (part) {
+        var spec = JSON.parse(part.getAttribute("data-cy"));
+        var k = turn + (spec.d || 0);
+        var words = {
+          num: "#" + (data.first + k),
+          title: variant(k).title,
+          area: variant(k).area,
+          unit: "bmo-" + variant(k).area,
+          tool: "bmo-" + variant(k).area + " · " + variant(k).title,
+          req: variant(k).request,
+          filed: fill(data.filed, { n: data.first + k, agent: coder(k) }),
+          shipped: fill(data.shipped, { n: data.first + k, effect: variant(k).effect }),
+          meta: (spec.p || "") + clock(data.start + data.turn * turn + (spec.m || 0)),
+        };
+        part.textContent = words[spec.f];
+      });
+      root.querySelectorAll("[data-unread]").forEach(function (part) {
+        var base = Number(part.getAttribute("data-unread")) + turn;
+        part._k = part._k || JSON.parse(part.getAttribute("data-k"));
+        part._k.t = [
+          [0, String(base)],
+          [6, String(base + 1)],
+        ];
+      });
+      root.querySelectorAll("[data-coder]").forEach(function (part) {
+        var name = part.getAttribute("data-coder");
+        part._k = part._k || JSON.parse(part.getAttribute("data-k"));
+        part._k.a =
+          name === coder(turn - 1)
+            ? [
+                [0, "on"],
+                [7, "off"],
+              ]
+            : name === coder(turn)
+              ? [
+                  [0, "off"],
+                  [5, "on"],
+                ]
+              : [[0, "off"]];
+      });
+    }
+
+    var lives = [];
+
+    function Live(root) {
+      this.root = root;
+      this.ticks = root.getAttribute("data-ticks").split(",").map(Number);
+      this.hold = Number(root.getAttribute("data-hold") || 0);
+      this.loop = root.hasAttribute("data-loop") ? Number(root.getAttribute("data-loop")) : -1;
+      this.step = root.getAttribute("data-live") === "step";
+      this.active = !this.step;
+      this.seen = false;
+      this.tick = this.ticks.length - 1;
+      this.started = false;
+      this.running = false;
+      this.turn = 0;
+      this.clocks = Array.prototype.slice.call(root.querySelectorAll("[data-clock]")).map(function (part) {
+        var spec = JSON.parse(part.getAttribute("data-clock"));
+        return { part: part, from: spec.from, fmt: spec.fmt, now: spec.from };
+      });
+    }
+
+    Live.prototype.start = function () {
+      var root = this.root;
+      root.classList.add("instant");
+      apply(root, 0, false);
+      void root.offsetWidth;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          root.classList.remove("instant");
+        });
+      });
+      this.clocks.forEach(function (clock) {
+        clock.now = clock.from;
+        clock.part.textContent = clockText(clock.now, clock.fmt);
+      });
+      this.tick = 0;
+      this.started = true;
+      if (this.running) this.next();
+    };
+
+    Live.prototype.next = function () {
+      var self = this;
+      clearTimeout(this.timer);
+      var following = this.tick + 1;
+      if (following < this.ticks.length) {
+        this.timer = setTimeout(function () {
+          self.tick = following;
+          apply(self.root, following, true);
+          self.next();
+        }, this.ticks[following] - this.ticks[this.tick]);
+      } else if (this.loop >= 0) {
+        this.timer = setTimeout(function () {
+          self.tick = self.loop;
+          apply(self.root, self.loop, true);
+          self.next();
+        }, this.hold);
+      } else if (this.hold) {
+        this.timer = setTimeout(function () {
+          self.turn += 1;
+          if (self.root.hasAttribute("data-hero")) heroTurn(self.root, self.turn);
+          self.start();
+        }, this.hold);
+      }
+    };
+
+    Live.prototype.update = function () {
+      var want = motion && this.seen && this.active && document.visibilityState !== "hidden";
+      var self = this;
+      if (want === this.running) return;
+      this.running = want;
+      if (want) {
+        if (!this.started) this.start();
+        else this.next();
+        this.clockTimer = setInterval(function () {
+          self.clocks.forEach(function (clock) {
+            clock.now += 1;
+            clock.part.textContent = clockText(clock.now, clock.fmt);
+          });
+        }, 1000);
+      } else {
+        clearTimeout(this.timer);
+        clearInterval(this.clockTimer);
+      }
+    };
+
+    Live.prototype.replay = function () {
+      this.started = false;
+      clearTimeout(this.timer);
+      if (this.running) this.start();
+    };
+
+    document.querySelectorAll("[data-ticks]").forEach(function (root) {
+      lives.push(new Live(root));
+    });
+
+    function find(root) {
+      for (var i = 0; i < lives.length; i++) if (lives[i].root === root) return lives[i];
+      return null;
+    }
+
+    if (watching) {
+      var sight = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var live = find(entry.target);
+          if (!live) return;
+          live.seen = entry.isIntersecting;
+          live.update();
+        });
+      });
+      lives.forEach(function (live) {
+        sight.observe(live.root);
+      });
+    }
+    document.addEventListener("visibilitychange", function () {
+      lives.forEach(function (live) {
+        live.update();
+      });
+    });
+
+    // The story
+    var story = document.getElementById("how");
+    if (story) {
+      var steps = Array.prototype.slice.call(story.querySelectorAll(".st"));
+      var scenes = steps.map(function (step) {
+        return step.querySelector(".console");
+      });
+      var stage = story.querySelector(".stage-card");
+      var bars = Array.prototype.slice.call(story.querySelectorAll(".stage-progress i"));
+      var count = story.querySelector(".stage-now");
+      var wide = window.matchMedia("(min-width: 1024px)");
+      var current = -1;
+      var place = function () {
+        scenes.forEach(function (scene, index) {
+          if (wide.matches) stage.appendChild(scene);
+          else steps[index].querySelector(".st-slot").appendChild(scene);
+        });
+        doc.classList.toggle("story-live", wide.matches);
+      };
+      var choose = function (index) {
+        if (index === current) return;
+        current = index;
+        steps.forEach(function (step, at) {
+          step.classList.toggle("is-current", at === index);
+        });
+        scenes.forEach(function (scene, at) {
+          scene.classList.toggle("is-on", at === index);
+          var live = find(scene);
+          if (!live) return;
+          live.active = at === index;
+          if (at === index) live.replay();
+          live.update();
+        });
+        bars.forEach(function (bar, at) {
+          bar.className = at < index ? "done" : at === index ? "on" : "";
+        });
+        if (count) count.textContent = String(index + 1).padStart(2, "0");
+      };
+      place();
+      if (wide.addEventListener) wide.addEventListener("change", place);
+      choose(0);
+      if (watching) {
+        var middle = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) choose(steps.indexOf(entry.target));
+            });
+          },
+          { rootMargin: "-50% 0px -50% 0px" }
+        );
+        steps.forEach(function (step) {
+          middle.observe(step);
+        });
+      }
+    }
+
+    if (!motion || !watching) return;
+
+    // The rooms in the feature card take a message each in turn, and the one that took it moves to the top.
+    document.querySelectorAll('[data-live="rooms"]').forEach(function (root) {
+      var rows = Array.prototype.slice.call(root.querySelectorAll(".sb-row"));
+      var order = rows.map(function (_, index) {
+        return index;
+      });
+      var beat = 0;
+      var timer = 0;
+      var seen = false;
+      var turn = function () {
+        beat += 1;
+        var pick = order[1 + (beat % (order.length - 1))];
+        var row = rows[pick];
+        var count = row.querySelector(".cnt");
+        var mark = row.querySelector(".typing-mark");
+        var before = rows.map(function (one) {
+          return one.getBoundingClientRect();
+        });
+        if (beat % 3 === 0 && mark) {
+          mark.classList.remove("off");
+          setTimeout(function () {
+            mark.classList.add("off");
+          }, 2000);
+        }
+        count.classList.remove("off");
+        roll(count, String(Number(count.textContent.trim() || 0) + 1), true);
+        order.splice(order.indexOf(pick), 1);
+        order.unshift(pick);
+        order.forEach(function (index, place) {
+          rows[index].style.order = place;
+        });
+        slide(root, rows, before);
+      };
+      new IntersectionObserver(function (entries) {
+        seen = entries[0].isIntersecting;
+        clearInterval(timer);
+        if (seen && document.visibilityState !== "hidden") timer = setInterval(turn, 2900);
+      }).observe(root);
+    });
+
+    // The command that adds a unit types itself, one unit after another, lighting the unit it names.
+    document.querySelectorAll('[data-live="type"]').forEach(function (root) {
+      var units = JSON.parse(root.getAttribute("data-units"));
+      var slot = root.querySelector(".type-unit");
+      var tiles = Array.prototype.slice.call(document.querySelectorAll("[data-unit]"));
+      var index = 0;
+      var timer = 0;
+      var typing = function (unit, from) {
+        slot.textContent = unit.slice(0, from);
+        if (from < unit.length) {
+          timer = setTimeout(function () {
+            typing(unit, from + 1);
+          }, 33);
+        } else {
+          timer = setTimeout(function () {
+            index = (index + 1) % units.length;
+            tiles.forEach(function (tile) {
+              tile.classList.toggle("on", tile.getAttribute("data-unit") === units[index]);
+            });
+            typing(units[index], 0);
+          }, 7000 - unit.length * 33);
+        }
+      };
+      new IntersectionObserver(function (entries) {
+        clearTimeout(timer);
+        if (entries[0].isIntersecting) typing(units[index], slot.textContent.length);
+      }).observe(root);
+    });
+  })();
+</script>

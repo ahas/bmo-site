@@ -1,0 +1,147 @@
+---
+import Logo from "../Logo.astro";
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+import { rest } from "../../lib/live";
+
+import type { Locale } from "../../i18n";
+
+// The console's shell, as its default layout composes it: the sidebar (the BMO mark, search, the screens under
+// 시스템 서비스 and 애플리케이션, the rooms, the agents, and the person at its foot), the page with its bar, and the
+// TODO panel. The screens in each section stand in the console's own order for the language, its collation's. Which
+// screen or room is lit, which room has unread messages and which agent is busy is the screen's to say; a part that
+// changes over a timeline takes its tracks from `live` (`src/lib/live.ts`).
+
+export type ScreenKey = "db" | "research" | "monitor" | "documents" | "catalogue" | "siren" | "brain" | "agency" | "org" | "platform";
+
+export interface RoomEntry {
+  key: string;
+  name: string;
+  letter: string;
+  /** The avatar's fill, one of the console's eight. */
+  fill: "orange" | "emerald" | "teal" | "sky" | "violet" | "pink" | "amber" | "red";
+  unread?: number;
+  /** The attributes of a room whose place or count changes over a timeline, and its count at the last tick. */
+  live?: { row: Record<string, string>; count?: { attrs: Record<string, string>; text: string } };
+}
+
+export interface AgentEntry {
+  name: string;
+  letter: string;
+  fill: RoomEntry["fill"];
+  /** The attributes of the busy ring's state, `data-st` on or off. */
+  busy?: Record<string, string>;
+}
+
+interface Props {
+  locale: Locale;
+  /** The lit screen, or the lit room's key where the page is a room. */
+  on: string;
+  rooms: RoomEntry[];
+  agents: AgentEntry[];
+  /** Whether the sidebar is read from its end, scrolled down to its rooms and agents. */
+  end?: boolean;
+  /** Whether the TODO panel stands open as a drawer where the canvas is too narrow for it to stand as a pane. */
+  drawer?: boolean;
+  /** Whether the screen stands with no TODO panel at all. */
+  noPanel?: boolean;
+  /** The attributes the room list takes when its rooms move. */
+  roomList?: Record<string, string>;
+}
+
+const { locale, on, rooms, agents, end = false, drawer = false, noPanel = false, roomList = {} } = Astro.props;
+const ui = CONSOLE[locale].ui;
+const collate = new Intl.Collator(locale === "zh" ? "zh-Hans" : locale);
+const ICONS: Record<ScreenKey, string> = {
+  db: "database-outline",
+  research: "travel-explore",
+  monitor: "monitor-heart-outline",
+  documents: "library-books-outline",
+  catalogue: "storefront-outline",
+  siren: "e911-emergency-outline",
+  brain: "psychology-outline",
+  agency: "list-alt-outline",
+  org: "corporate-fare",
+  platform: "shield-person-outline",
+};
+const ADMIN: ScreenKey[] = ["db", "research", "monitor", "documents", "agency", "org", "brain", "siren", "platform"];
+const admin = ADMIN.map((key) => ({ key, label: ui.screens[key] })).sort((a, b) => collate.compare(a.label, b.label));
+const apps = [ui.appScreens.notes, ui.appScreens.calendar, ui.appScreens.documents].sort((a, b) => collate.compare(a, b));
+const fills = (fill: RoomEntry["fill"]) => `--av: var(--ui-avatar-${fill})`;
+---
+
+<div class:list={["sh", drawer && "drawer"]}>
+  <aside class="sb">
+    <div class="sb-head"><Logo size={20} /> BMO <Sym name="left-panel-close" /></div>
+    <div class:list={["sb-body", end && "at-end"]}>
+      <div class="sb-in">
+        <div class="sb-search"><Sym name="search" size={20} /><span>{ui.search}</span><span class="kbd">CTRL</span><span class="kbd">K</span></div>
+        <div class="sb-group">
+          <p class="sb-sec">{ui.sections.admin}</p>
+          {
+            admin.map((item) => (
+              <div class:list={["sb-row", "screen", item.key === on && "on"]}>
+                <Sym name={ICONS[item.key]} />
+                <span>{item.label}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="sb-group">
+          <p class="sb-sec">{ui.sections.apps}</p>
+          {
+            apps.map((label) => (
+              <div class="sb-row screen">
+                <Sym name="widgets-outline" />
+                <span>{label}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="sb-group">
+          <p class="sb-sec">{ui.sections.room} <Sym name="add-comment-outline" /></p>
+          <div class="sb-list" {...roomList}>
+            {
+              rooms.map((room) => (
+                <div class:list={["sb-row", "mv", room.key === on && "on", room.live?.row.class]} {...rest(room.live?.row)}>
+                  <span class="av" style={fills(room.fill)}>{room.letter}</span>
+                  <span>{room.name}</span>
+                  {room.live?.count ? (
+                    <span class:list={["cnt", "roll", room.live.count.attrs.class]} {...rest(room.live.count.attrs)}>{room.live.count.text}</span>
+                  ) : (
+                    room.unread !== undefined && <span class="cnt">{room.unread}</span>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="sb-group">
+          <p class="sb-sec">{ui.sections.agents}</p>
+          {
+            agents.map((agent) => (
+              <div class="sb-row">
+                <span class="busy" {...(agent.busy ?? { "data-st": "off" })}>
+                  <span class="av" style={fills(agent.fill)}>{agent.letter}</span>
+                  <Sym name="progress-activity" size={32} class="ring spin" />
+                </span>
+                <span>{agent.name}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <div class="sb-foot"><Sym name="person-outline" /><span>{CONSOLE[locale].owner}</span><Sym name="unfold-more" /></div>
+  </aside>
+  <div class="pg">
+    <slot name="page" />
+  </div>
+  {
+    !noPanel && (
+      <aside class="pn">
+        <slot name="panel" />
+      </aside>
+    )
+  }
+</div>

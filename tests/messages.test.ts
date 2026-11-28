@@ -1,31 +1,31 @@
 import { describe, expect, test } from "bun:test";
 
 import { LOCALES, messagesFor } from "../src/i18n";
+import { CONSOLE } from "../src/i18n/console";
+import { FAQ } from "../src/i18n/faq";
 
 // Every language holds the same keys by its type; this holds the lists to the same length too, so a story step, a
-// struck phrase or a line of a drawn screen is never missing from one language, and the hero's marked word stands in its
-// own language's title.
+// struck phrase, a question or a line of a drawn screen is never missing from one language, the hero's marked word
+// stands in its own language's title, and no word the page shows holds an em dash.
 
 const english = messagesFor("en");
 const LISTS = {
+  "hero.titleLines": (m: typeof english) => m.hero.titleLines,
   "hero.checks": (m: typeof english) => m.hero.checks,
   "difference.struck": (m: typeof english) => m.difference.struck,
   "difference.lines": (m: typeof english) => m.difference.lines,
   "how.steps": (m: typeof english) => m.how.steps,
-  "how.mock.log": (m: typeof english) => m.how.mock.log,
-  "how.mock.checks": (m: typeof english) => m.how.mock.checks,
-  "features.demo.rooms": (m: typeof english) => m.features.demo.rooms,
-  "features.demo.gpus": (m: typeof english) => m.features.demo.gpus,
   "features.items": (m: typeof english) => m.features.items,
   "screens.items": (m: typeof english) => m.screens.items,
-  "console.rooms": (m: typeof english) => m.console.rooms,
-  "console.tasks": (m: typeof english) => m.console.tasks,
-  "console.agents.rows": (m: typeof english) => m.console.agents.rows,
-  "console.job.steps": (m: typeof english) => m.console.job.steps,
-  "console.memory.rows": (m: typeof english) => m.console.memory.rows,
-  "console.report.rows": (m: typeof english) => m.console.report.rows,
-  "console.settings.rows": (m: typeof english) => m.console.settings.rows,
-  "console.settings.appNames": (m: typeof english) => m.console.settings.appNames,
+  "whatsNew.items": (m: typeof english) => m.whatsNew.items,
+};
+const CONSOLE_LISTS = {
+  "hero.variants": (c: (typeof CONSOLE)["en"]) => c.hero.variants,
+  "night.titles": (c: (typeof CONSOLE)["en"]) => Object.keys(c.night.titles),
+  "lesson.others": (c: (typeof CONSOLE)["en"]) => c.lesson.others,
+  "job.describe": (c: (typeof CONSOLE)["en"]) => c.job.describe,
+  "org.apps": (c: (typeof CONSOLE)["en"]) => c.org.apps,
+  "artifact.rows": (c: (typeof CONSOLE)["en"]) => c.artifact.rows,
 };
 
 describe("the messages", () => {
@@ -34,11 +34,20 @@ describe("the messages", () => {
 
     test(`${code} holds every list at the English length`, () => {
       for (const [name, list] of Object.entries(LISTS)) expect([name, list(messages).length]).toEqual([name, list(english).length]);
-      for (const step of messages.how.steps) expect(step.note.trim().length).toBeGreaterThan(0);
+      for (const [name, list] of Object.entries(CONSOLE_LISTS)) expect([name, list(CONSOLE[code]).length]).toEqual([name, list(CONSOLE.en).length]);
+      expect(FAQ[code].items.length).toBe(FAQ.en.items.length);
+      for (const [index, step] of messages.how.steps.entries()) {
+        expect(step.note.trim().length).toBeGreaterThan(0);
+        expect(step.id).toBe(english.how.steps[index]!.id);
+      }
     });
 
     test(`${code} marks a word its own title holds`, () => {
       expect(messages.hero.titleLines.some((line) => line.includes(messages.hero.titleMark))).toBe(true);
+    });
+
+    test(`${code} shows no em dash`, () => {
+      expect(JSON.stringify([messages, CONSOLE[code], FAQ[code]])).not.toContain("—");
     });
   }
 });

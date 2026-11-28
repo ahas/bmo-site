@@ -1,14 +1,14 @@
 ---
 import Difference from "./Difference.astro";
+import Faq from "./Faq.astro";
 import GetStarted from "./GetStarted.astro";
 import Icon from "./Icon.astro";
+import LiveScript from "./LiveScript.astro";
 import Story from "./Story.astro";
-import Agents from "./console/Agents.astro";
-import Job from "./console/Job.astro";
-import Memory from "./console/Memory.astro";
-import Report from "./console/Report.astro";
-import Room from "./console/Room.astro";
-import Settings from "./console/Settings.astro";
+import Screen from "./console/Screen.astro";
+import Piece from "./console/Piece.astro";
+import HeroConsole from "./console/HeroConsole.astro";
+import Org from "./console/Org.astro";
 import { messagesFor } from "../i18n";
 import { PRERELEASE_CHANNELS, currentRelease, megabytes } from "../lib/release";
 import { REPOSITORY_GROUPS } from "../lib/repositories";
@@ -43,55 +43,74 @@ const apps = [
   { key: "all-in-one", words: t.download.apps.allInOne, files: buttons(release?.allInOne), builds: prereleases.map(({ channel, build, line }) => ({ channel, line, files: buttons(build.allInOne) })) },
 ];
 const versionLine = release ? t.download.version.replace("{version}", release.version).replace("{date}", released) : "";
-// The console's screens the screens section draws, each by the key its words stand under in src/i18n/.
-const SCREENS = { agents: Agents, job: Job, memory: Memory, report: Report };
 // The comparison's footnotes, numbered in the order their marks stand in the table.
 const notes = ROWS.flatMap((row) => PRODUCTS.filter((product) => row.others[product] === "partial").map((product) => ({ key: `${row.capability}.${product}` as keyof typeof t.compare.notes })));
 const noteNumber = (key: string): number => notes.findIndex((note) => note.key === key) + 1;
-// The feature cards that take two columns of the grid, each holding a small drawing of the console beside its words.
-const WIDE = new Set(["rooms", "code", "check"]);
-// The marks as they are drawn: a partial mark is a shape of the stylesheet's, with no sign of its own.
-const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
+// The feature cards in the bento's order, each by its icon's name: a wide card's span of the twelve columns, and the
+// cards that hold a live piece of the console beneath their words.
+const BENTO = ["rooms", "code", "brain", "gate", "archive", "check", "desk", "voice", "gpu"];
+const SPAN: Record<string, number> = { rooms: 7, code: 5, check: 12 };
+const FRAGMENTS = new Set(["rooms", "code", "check", "brain", "gpu"]);
+const features = [...t.features.items].sort((a, b) => BENTO.indexOf(a.icon) - BENTO.indexOf(b.icon));
+// The hero's title, a word at a time where the language spaces its words and a line at a time where it does not, so
+// each part can rise in turn; the marked word keeps the line drawn under it.
+const SPACED = locale === "en" || locale === "ko";
+const titleParts = t.hero.titleLines.map((line, lineIndex) => {
+  const at = line.indexOf(t.hero.titleMark);
+  const segments = at < 0 ? [{ text: line, mark: false }] : [{ text: line.slice(0, at), mark: false }, { text: t.hero.titleMark, mark: true }, { text: line.slice(at + t.hero.titleMark.length), mark: false }];
+
+  return segments.flatMap((segment) => (segment.mark ? [segment] : SPACED ? segment.text.split(/(?<= )/).filter(Boolean).map((text) => ({ text, mark: false })) : segment.text ? [segment] : [])).map((part) => ({ ...part, line: lineIndex }));
+});
+let wordIndex = 0;
+// The unit the command that adds a unit to an install names first, as the index's install guide gives the command:
+// `bmo install --add <unit> --index ~/bmo`.
+const ADD_UNIT = "bmo-research";
+// The marks as they are drawn: a check for yes, a shape of the stylesheet's for in part, a minus for none.
+const MARK_SIGN = { yes: "✓", partial: "", none: "" } as const;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <p class="eyebrow">{t.hero.eyebrow}</p>
-    <h1 id="hero-title" class="hero-title display">
-      {
-        t.hero.titleLines.map((line) => {
-          const at = line.indexOf(t.hero.titleMark);
-
-          return at < 0 ? (
-            <span class="hero-line">{line}</span>
-          ) : (
+  <div class="container hero-copy">
+    <div class="hero-lead">
+      <p class="eyebrow hero-rise" style="--d: 0s">{t.hero.eyebrow}</p>
+      <h1 id="hero-title" class="hero-title display">
+        {
+          titleParts.map((parts) => (
             <span class="hero-line">
-              {line.slice(0, at)}<span class="hero-mark">{t.hero.titleMark}<svg class="hero-mark-line" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11.5C58 5.5 128 3.2 206 4.6c33 .6 63 2.2 91 4.6" pathLength="1" /></svg></span>{line.slice(at + t.hero.titleMark.length)}
+              {parts.map((part) =>
+                part.mark ? (
+                  <span class="w hero-mark" style={`--wi: ${wordIndex++}`}>{part.text}<svg class="hero-mark-line" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11.5C58 5.5 128 3.2 206 4.6c33 .6 63 2.2 91 4.6" pathLength="1" /></svg></span>
+                ) : (
+                  <span class="w" style={`--wi: ${SPACED ? wordIndex++ : (wordIndex++, part.line * 2)}`}>{part.text}</span>
+                ),
+              )}
             </span>
-          );
-        })
-      }
-    </h1>
-    <p class="hero-sub">{t.hero.sub}</p>
-    <div class="hero-actions">
-      <a id="primary-download" class="button button-primary" href="#download">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
-        <span>{t.hero.download}</span>
-      </a>
-      <a class="button button-ghost" href={UMBRELLA_URL}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2c-3.2.69-3.88-1.37-3.88-1.37-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.27-5.24-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.18a10.96 10.96 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.57.23 2.73.11 3.02.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
-        <span>{t.hero.source}</span>
-      </a>
+          ))
+        }
+      </h1>
     </div>
-    <ul class="assurances">
-      {t.hero.checks.map((check) => <li>{check}</li>)}
-    </ul>
-    {release && <p class="hero-meta">v{release.version} · Windows · Linux</p>}
-    <figure class="hero-shot">
-      <Room locale={locale} label={t.hero.shotAlt} />
-      <figcaption>{t.hero.shotNote}</figcaption>
-    </figure>
+    <div class="hero-side">
+      <p class="hero-sub hero-rise" style="--d: 0.5s">{t.hero.sub}</p>
+      <div class="hero-actions hero-rise" style="--d: 0.62s">
+        <a id="primary-download" class="button button-primary" href="#download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+          <span>{t.hero.download}</span>
+        </a>
+        <a class="button button-ghost" href={UMBRELLA_URL}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2c-3.2.69-3.88-1.37-3.88-1.37-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.27-5.24-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.18a10.96 10.96 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.57.23 2.73.11 3.02.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
+          <span>{t.hero.source}</span>
+        </a>
+      </div>
+      <ul class="assurances hero-rise" style="--d: 0.74s">
+        {t.hero.checks.map((check) => <li>{check}</li>)}
+      </ul>
+      {release && <p class="hero-meta hero-rise" style="--d: 0.8s">v{release.version} · Windows · Linux</p>}
+    </div>
+  </div>
+  <div class="hv cq">
+    <div class="hv-in">
+      <HeroConsole locale={locale} label={t.hero.shotAlt} />
+    </div>
   </div>
 </section>
 
@@ -101,71 +120,25 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
 
 <section id="features" class="section" aria-labelledby="features-title">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <p class="eyebrow">{t.eyebrows.features}</p>
       <h2 id="features-title" class="display">{t.features.title}</h2>
       <p>{t.features.sub}</p>
     </div>
     <ul class="bento">
       {
-        t.features.items.map((feature) => (
-          <li class:list={["feature", WIDE.has(feature.icon) && "feature-wide"]} data-reveal>
-            <span class="feature-icon"><Icon name={feature.icon} /></span>
-            <h3>{feature.title}</h3>
-            <p>{feature.body}</p>
-            {feature.icon === "rooms" && (
-              <div class="fragment fragment-rooms" aria-hidden="true">
-                {t.features.demo.rooms.map((room, index) => (
-                  <span class:list={["chip", index === 0 && "chip-on"]}>{room}</span>
-                ))}
-              </div>
+        features.map((feature) => (
+          <li class:list={["feature", FRAGMENTS.has(feature.icon) && "feature-live"]} style={`--span: ${SPAN[feature.icon] ?? 4}`} data-reveal>
+            {!FRAGMENTS.has(feature.icon) && (
+              <span class="feature-icon">
+                <Icon name={feature.icon} />
+              </span>
             )}
-            {feature.icon === "brain" && (
-              <div class="fragment fragment-memory" aria-hidden="true">
-                <div class="memory-row">
-                  <span>{t.features.demo.memory.now}</span>
-                  <span class="pill pill-ok">v2 · {t.features.demo.memory.current}</span>
-                </div>
-                <div class="memory-row memory-old">
-                  <span>{t.features.demo.memory.before}</span>
-                  <span class="pill">v1 · {t.features.demo.memory.superseded}</span>
-                </div>
-              </div>
-            )}
-            {feature.icon === "code" && (
-              <div class="fragment fragment-log" aria-hidden="true">
-                <span class="fragment-head">
-                  <span class="pulse" />
-                  {t.how.mock.session} · bmo-note
-                </span>
-                {t.how.mock.log.map((line, index) => (
-                  <span class:list={["log-line", index === t.how.mock.log.length - 1 && "log-line-now"]}>{line}</span>
-                ))}
-              </div>
-            )}
-            {feature.icon === "check" && (
-              <div class="fragment fragment-checks" aria-hidden="true">
-                {t.how.mock.checks.map((check) => (
-                  <span class="check-row">
-                    <span>{check}</span>
-                    <span class="pill pill-ok">✓ {t.how.mock.passed}</span>
-                  </span>
-                ))}
-              </div>
-            )}
-            {feature.icon === "gpu" && (
-              <div class="fragment fragment-gpus" aria-hidden="true">
-                {t.features.demo.gpus.map((engine, index) => (
-                  <span class="gpu-row">
-                    <span class="mono">GPU {index}</span>
-                    <span class="gpu-bar" style={`--load: ${[0.82, 0.46, 0.64][index]}`}>
-                      <span />
-                    </span>
-                    <span>{engine}</span>
-                  </span>
-                ))}
-              </div>
-            )}
+            <div class="feature-words">
+              <h3>{feature.title}</h3>
+              <p>{feature.body}</p>
+            </div>
+            {FRAGMENTS.has(feature.icon) && <Piece locale={locale} kind={feature.icon as "rooms" | "code" | "check" | "brain" | "gpu"} />}
           </li>
         ))
       }
@@ -175,7 +148,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
 
 <section id="new" class="section" aria-labelledby="new-title">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <p class="eyebrow">{t.eyebrows.new}</p>
       <h2 id="new-title" class="display">{t.whatsNew.title}</h2>
       <p>{t.whatsNew.sub}</p>
@@ -184,15 +157,17 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
       {
         t.whatsNew.items.map((item) => (
           <li class="feature news-item">
-            <span class="feature-icon"><Icon name={item.icon} /></span>
+            <span class="feature-icon">
+              <Icon name={item.icon} />
+            </span>
             <h3>{item.title}</h3>
             <p>{item.body}</p>
           </li>
         ))
       }
     </ul>
-    <figure class="drawn drawn-new">
-      <Settings locale={locale} label={t.whatsNew.screen.alt} />
+    <figure class="drawn drawn-new cq" data-reveal>
+      <Org locale={locale} label={t.whatsNew.screen.alt} />
       <figcaption>
         <strong>{t.whatsNew.screen.title}</strong> {t.whatsNew.screen.caption}
       </figcaption>
@@ -202,25 +177,21 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
 
 <section id="screens" class="section" aria-labelledby="screens-title">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <p class="eyebrow">{t.eyebrows.screens}</p>
       <h2 id="screens-title" class="display">{t.screens.title}</h2>
       <p>{t.screens.sub}</p>
     </div>
     <div class="drawn-grid">
       {
-        t.screens.items.map((item) => {
-          const Screen = SCREENS[item.key as keyof typeof SCREENS];
-
-          return (
-            <figure class="drawn">
-              <Screen locale={locale} label={item.alt} />
-              <figcaption>
-                <strong>{item.title}</strong> {item.caption}
-              </figcaption>
-            </figure>
-          );
-        })
+        t.screens.items.map((item) => (
+          <figure class="drawn cq" data-reveal>
+            <Screen locale={locale} kind={item.key as "agents" | "job" | "memory" | "report"} label={item.alt} />
+            <figcaption>
+              <strong>{item.title}</strong> {item.caption}
+            </figcaption>
+          </figure>
+        ))
       }
     </div>
   </div>
@@ -231,13 +202,14 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
     <div class="section-head">
       <p class="eyebrow">{t.eyebrows.compare}</p>
       <h2 id="compare-title" class="display">{t.compare.title}</h2>
-      <p>{t.compare.lead}</p>
     </div>
     <ul class="compare-legend">
       {
         (["yes", "partial", "none"] as const).map((mark) => (
           <li>
-            <span class:list={["mark", `mark-${mark}`]} aria-hidden="true">{MARK_SIGN[mark]}</span>
+            <span class:list={["mark", `mark-${mark}`]} aria-hidden="true">
+              {MARK_SIGN[mark]}
+            </span>
             {t.compare.marks[mark]}
           </li>
         ))
@@ -293,6 +265,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
     <p class="compare-method">{t.compare.method}</p>
   </div>
 </section>
+
 
 <GetStarted locale={locale} />
 
@@ -363,6 +336,28 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
       <h2 id="repositories-title" class="display">{t.repositories.title}</h2>
       <p>{t.repositories.sub}</p>
     </div>
+    <div class="extend" data-reveal>
+      <figure class="extend-command ui-console" data-live="type" data-units={JSON.stringify(Object.keys(t.repositories.units).slice(0, 4))}>
+        <figcaption>{t.repositories.addLabel}</figcaption>
+        <pre><code><span class="g">~</span> <span class="b">❯</span> bmo install --add <span class="type-unit">{ADD_UNIT}</span> --index ~/bmo<span class="caret" aria-hidden="true"></span></code></pre>
+      </figure>
+      <ul class="extend-units">
+        {
+          Object.entries(t.repositories.units).map(([name, word]) => (
+            <li class:list={[name === ADD_UNIT && "on"]} data-unit={name}>
+              <span>{word}</span>
+              <span class="mono">{name}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="extend-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
+        {t.repositories.addNote}
+      </p>
+    </div>
+    <h3 class="repo-list-title">{t.repositories.listTitle}</h3>
+    <p class="repo-list-sub">{t.repositories.listSub}</p>
     <div class="repo-groups">
       {
         REPOSITORY_GROUPS.map((group) => (
@@ -388,71 +383,21 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "–" } as const;
   </div>
 </section>
 
+
+<Faq locale={locale} />
+
 <section class="closing" aria-labelledby="closing-title">
-  <div class="closing-glow" aria-hidden="true"></div>
-  <div class="container closing-inner">
-    <h2 id="closing-title" class="display">{t.closing.title}</h2>
+  <div class="container closing-inner" data-reveal>
+    <h2 id="closing-title" class="display">{t.closing.lines.map((clause) => <span class="sent">{clause} </span>)}</h2>
     <p>{t.closing.sub}</p>
-    <a class="button button-primary" href={UMBRELLA_URL}>{t.closing.cta}</a>
+    <a class="button button-primary" href={UMBRELLA_URL}>
+      <span>{t.closing.cta}</span>
+      <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+    </a>
     <ul class="assurances">
       {t.hero.checks.map((check) => <li>{check}</li>)}
     </ul>
   </div>
 </section>
 
-<script is:inline>
-  // Motion only adds: every part of the page stands drawn without this script. Where the reader allows motion, a part
-  // plays its entrance once as it comes into the window.
-  (function () {
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    document.documentElement.classList.add("motion");
-    var entering = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          entering.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.15 }
-    );
-    document.querySelectorAll("[data-reveal]").forEach(function (part) {
-      entering.observe(part);
-    });
-  })();
-  // The story keeps exactly one current step: the last whose words have risen to within a tenth of the window's height
-  // under its middle, the first until one has, so a drawing changes only as its words reach the middle. On a wide
-  // screen the shared panel shows that step's drawing. Swapping the drawing is no motion, so it runs either way.
-  (function () {
-    var steps = Array.prototype.slice.call(document.querySelectorAll(".story-step"));
-    if (!steps.length) return;
-    var words = steps.map(function (step) {
-      return step.querySelector(".story-text");
-    });
-    var current = null;
-    var pending = false;
-    function mark() {
-      pending = false;
-      var line = window.innerHeight * 0.6;
-      var at = 0;
-      words.forEach(function (text, index) {
-        var box = text.getBoundingClientRect();
-        if ((box.top + box.bottom) / 2 <= line) at = index;
-      });
-      if (steps[at] === current) return;
-      current = steps[at];
-      steps.forEach(function (step) {
-        step.classList.toggle("is-current", step === current);
-      });
-    }
-    function soon() {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(mark);
-    }
-    document.documentElement.classList.add("story-live");
-    mark();
-    window.addEventListener("scroll", soon, { passive: true });
-    window.addEventListener("resize", soon);
-  })();
-</script>
+<LiveScript />

@@ -1,0 +1,114 @@
+---
+import Canvas from "./Canvas.astro";
+import RoomPage from "./RoomPage.astro";
+import Shell from "./Shell.astro";
+import TodoPanel from "./TodoPanel.astro";
+import { CONSOLE } from "../../i18n/console";
+import { fill, ticksAttr, timeline } from "../../lib/live";
+import { todoParts } from "../../lib/todo";
+
+import type { Locale } from "../../i18n";
+import type { RoomLine } from "./RoomPage.astro";
+import type { AgentEntry, RoomEntry } from "./Shell.astro";
+import type { TodoItem } from "../../lib/todo";
+
+// The story's first scene: one night in the owner's room. The supervisor hands twelve items to three coders on two
+// machines, one line a launch; two items need the owner's authority and wait for his approval, said in one line; a
+// coder whose job closed takes the next item while its last waits for the deploy; at each hour the deploy queue's flush
+// puts what waits live, and the supervisor says once what went live and what still waits. By morning only the two
+// items awaiting approval are left for him.
+
+interface Props {
+  locale: Locale;
+  label: string;
+}
+
+const { locale, label } = Astro.props;
+const words = CONSOLE[locale];
+const night = words.night;
+// The entry, then the night step by step, each 3.2 seconds apart.
+const ENTRY = [300, 600, 1200, 1800, 2400, 3000, 4500];
+const TIMES = [...ENTRY, ...Array.from({ length: 14 }, (_, at) => 4500 + 3200 * (at + 1))];
+const line = timeline(TIMES.length - 1);
+const NODES: Record<string, string> = { "coder-01": "home", "coder-02": "gpu-box", "coder-03": "gpu-box" };
+const day = (date: string) =>
+  new Intl.DateTimeFormat(locale === "zh" ? "zh-Hans" : locale, { year: "numeric", month: "long", day: "numeric", weekday: "short", timeZone: "UTC" }).format(new Date(date));
+const AREA: Record<number, string> = { 1301: "note", 1302: "note", 1303: "note", 1304: "web", 1305: "web", 1306: "calendar", 1307: "drive", 1308: "mail", 1309: "mail", 1310: "voice", 1311: "research", 1312: "web" };
+const joined = (list: string[]) => list.join(night.and);
+const launch = (n: number, agent: string) => fill(night.launch, { n, agent, node: NODES[agent]! });
+const live = (units: string[], items: number[], rest: string) => fill(night.live, { units: joined(units), items: items.map((n) => `#${n}`).join(", "), rest });
+const said = (tick: number, text: string, time: string): RoomLine => ({ kind: "msg", text, meta: time, attrs: line.part({ s: { 0: 0, [tick]: 1 } }, "rise").attrs });
+
+const lines: RoomLine[] = [
+  { kind: "date", text: day("2026-11-26") },
+  said(1, launch(1301, "coder-01"), "23:41"),
+  said(2, launch(1302, "coder-02"), "23:43"),
+  said(3, launch(1303, "coder-03"), "23:44"),
+  said(6, night.waits, "23:46"),
+  { kind: "date", text: day("2026-11-27"), attrs: line.part({ s: { 0: 0, 7: 1 } }, "rise").attrs },
+  said(7, launch(1304, "coder-01"), "00:20"),
+  said(8, launch(1305, "coder-03"), "00:50"),
+  said(10, launch(1306, "coder-02"), "01:02"),
+  said(11, live(["bmo-note"], [1301, 1303], night.restOne), "01:05"),
+  said(13, live(["bmo-note"], [1302], night.restNone), "02:05"),
+  said(14, launch(1307, "coder-01"), "03:30"),
+  said(15, launch(1308, "coder-03"), "04:10"),
+  said(17, live(["bmo-web"], [1304, 1305], night.restNone), "05:06"),
+  said(18, launch(1310, "coder-02"), "06:40"),
+  said(18, launch(1311, "coder-01"), "06:40"),
+  said(20, fill(night.final, { units: joined(["bmo-calendar", "bmo-drive"]), items: "#1306, #1307" }), "07:06"),
+];
+
+const states: Record<number, TodoItem["state"]> = {
+  1301: { 0: "waiting", 5: "running", 7: "deploy", 9: "deploying", 11: "done" },
+  1302: { 0: "waiting", 5: "running", 10: "deploy", 12: "deploying", 13: "done" },
+  1303: { 0: "waiting", 5: "running", 8: "deploy", 9: "deploying", 11: "done" },
+  1304: { 0: "waiting", 7: "running", 14: "deploy", 16: "deploying", 17: "done" },
+  1305: { 0: "waiting", 8: "running", 15: "deploy", 16: "deploying", 17: "done" },
+  1306: { 0: "waiting", 10: "running", 18: "deploy", 19: "deploying", 20: "done" },
+  1307: { 0: "waiting", 14: "running", 18: "deploy", 19: "deploying", 20: "done" },
+  1308: { 0: "waiting", 15: "running" },
+  1309: { 0: "pending" },
+  1310: { 0: "waiting", 18: "running" },
+  1311: { 0: "waiting", 18: "running" },
+  1312: { 0: "pending" },
+};
+const items: TodoItem[] = Object.entries(states).map(([n, state]) => ({
+  n: Number(n),
+  title: night.titles[Number(n)]!,
+  area: AREA[Number(n)]!,
+  state,
+  shown: { 0: 0, [state[0] === "pending" ? 6 : 4]: 1 },
+}));
+const todo = todoParts(line, items);
+const rooms: RoomEntry[] = [
+  { key: "personal", name: "BMO", letter: "B", fill: "orange" },
+  { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1 },
+  { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
+  { key: "study", name: words.rooms.study, letter: [...words.rooms.study][0]!, fill: "violet" },
+];
+const ring = line.part({ a: { 0: "off", 5: "on" } }).attrs;
+const agents: AgentEntry[] = [
+  { name: "bmo", letter: "B", fill: "orange" },
+  { name: "coder-01", letter: "C", fill: "violet", busy: ring },
+  { name: "coder-02", letter: "C", fill: "violet", busy: ring },
+  { name: "coder-03", letter: "C", fill: "violet", busy: ring },
+];
+---
+
+<Canvas label={label} class="scene" attrs={{ "data-live": "step", "data-ticks": ticksAttr(TIMES), "data-hold": "6000" }}>
+  <Shell locale={locale} on="personal" rooms={rooms} agents={agents} end drawer>
+    <Fragment slot="page">
+      <RoomPage
+        locale={locale}
+        room={{ name: "BMO", letter: "B", fill: "orange" }}
+        lines={lines}
+        usage={{ account: { text: "account 1" }, session: { text: "74%" }, weekly: { text: "58%" } }}
+        todoCount={line.part({ t: { 0: "0", 4: "10", 6: "12", 11: "10", 13: "9", 17: "7", 20: "5" } })}
+      />
+    </Fragment>
+    <Fragment slot="panel">
+      <TodoPanel locale={locale} parts={todo} />
+    </Fragment>
+  </Shell>
+</Canvas>

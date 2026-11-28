@@ -1,6 +1,6 @@
 ---
 title: "笔记与制品"
-description: "介绍如何编写、查找和分享自己写、自己改的笔记，以及由 BMO 和调研留下的文档——制品。"
+description: "介绍如何编写、查找和分享自己写、自己改的笔记，以及 BMO 和调研留下的文档（制品）。"
 order: 6
 shots:
   - name: note

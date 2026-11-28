@@ -9,9 +9,9 @@
             {
               "title": "설치와 구성",
               "items": [
-                "BMO를 돌릴 컴퓨터에서 Claude Code나 Codex에 설치 런북 주소 한 줄을 건네면, 에이전트가 설치 종류와 당신만 아는 값만 묻고 설치를 마친 뒤 콘솔 주소를 알려 줍니다.",
+                "BMO를 돌릴 컴퓨터에서 Claude Code나 Codex에 설치 매뉴얼 주소 한 줄을 건네면, 에이전트가 설치 종류와 당신만 아는 값만 묻고 설치를 마친 뒤 콘솔 주소를 알려 줍니다.",
                 "설치 종류는 세 가지입니다. personal은 한 사람의 BMO(콘솔, 기억, 코딩 에이전트, 채팅 서비스 하나, 문서, 노트, 캘린더, 파일, 메일, 원격 데스크톱), team은 여기에 회사와 조직 단위, 구성원, 코드 리뷰와 리서치를 더하고, operator는 GPU 카드 공유, 음성과 시각, 얼굴, 노드 모니터, 고객의 소리, 영상 보관함까지 갖춥니다.",
-                "64비트 Linux(x86-64 또는 ARM)에 일반 사용자 계정으로 설치하며, 모든 서비스를 소스에서 빌드합니다. 런북은 Debian과 Ubuntu 계열을 기준으로 씁니다.",
+                "64비트 Linux(x86-64 또는 ARM)에 일반 사용자 계정으로 설치하며, 모든 서비스를 소스에서 빌드합니다. 설치 매뉴얼은 Debian과 Ubuntu 계열을 기준으로 씁니다.",
                 "시스템은 유닛 하나가 저장소 하나인 묶음이며, 공개 유닛은 각각 GitHub 저장소로 MIT 라이선스 아래 공개됩니다.",
                 "콘솔은 그 자체로 메신저입니다. 채팅 서비스를 하나도 연결하지 않아도 방을 열어 사람끼리, 또 자기 에이전트와 대화할 수 있고, Telegram과 Discord의 방도 콘솔 안의 방으로 함께 섭니다."
               ]
@@ -104,7 +104,7 @@
                 "systemd 사용자 매니저가 없는 컨테이너나 systemd 없이 시작한 WSL, 개인 PC에서도 테스트베드의 감독자(bmo-testbed supervise)가 BMO 서비스 전체를 돌립니다.",
                 "서버와 같은 유닛 파일을 읽고 systemctl, systemd-run, journalctl의 대역을 PATH 앞에 두므로, 설치와 배포, 각 서비스가 코드 한 줄 바꾸지 않고 그대로 동작합니다.",
                 "재시작 규칙, 시작 순서, 타이머, 유닛별 로그, 상태 점검을 systemd처럼 처리하고, status 명령으로 유닛마다 상태와 재시작 횟수를 보여 줍니다.",
-                "설치 런북이 systemd가 있는지 확인해 없으면 감독자 경로로 설치를 이어 가며, systemd가 있는 기기에서는 그대로 systemd가 기본입니다.",
+                "설치 매뉴얼이 systemd가 있는지 확인해 없으면 감독자 경로로 설치를 이어 가며, systemd가 있는 기기에서는 그대로 systemd가 기본입니다.",
                 "메모리 상한처럼 control group이 있어야 하는 제한은 감독자에서 적용되지 않으며, 유닛 상태에 적용되지 않은 항목으로 표시됩니다."
               ]
             },
@@ -152,9 +152,9 @@
             {
               "title": "Installation and the set",
               "items": [
-                "Give Claude Code or Codex on the machine that will run BMO one line with the install runbook's address; the agent asks which kind of install you want and only what you alone know, then tells you the console's address once it is done.",
+                "Give Claude Code or Codex on the machine that will run BMO one line with the install guide's address; the agent asks which kind of install you want and only what you alone know, then tells you the console's address once it is done.",
                 "There are three kinds of install. personal is one person's BMO (the console, memory, coding agents, one chat service, documents, notes, calendar, files, mail and remote desktop); team adds companies, organisation units, members, code review and research; operator adds GPU card sharing, voice, vision, a face, the node monitor, the customers' voice and the video store.",
-                "BMO installs on 64-bit Linux (x86-64 or ARM) under an ordinary user account and builds every service from source. The runbook is written for the Debian and Ubuntu family.",
+                "BMO installs on 64-bit Linux (x86-64 or ARM) under an ordinary user account and builds every service from source. The install guide is written for the Debian and Ubuntu family.",
                 "The system is a set in which each unit is one repository, and every public unit is published as its own GitHub repository under the MIT licence.",
                 "The console is a messenger in its own right. With no chat service linked at all, people open rooms and talk to each other and to their own agent, and Telegram and Discord rooms stand in the console as rooms alongside them."
               ]
@@ -247,7 +247,7 @@
                 "In a container without a systemd user manager, a WSL distribution started without systemd, or on a personal PC, the testbed's supervisor (bmo-testbed supervise) runs the whole BMO set.",
                 "It reads the same unit files as a server and puts stand-ins for systemctl, systemd-run and journalctl first on the PATH, so installs, deployments and every service work unchanged, without a line of their code altered.",
                 "It handles restart rules, start order, timers, per-unit logs and health checks the way systemd does, and its status command shows each unit's state and restart count.",
-                "The install runbook checks for systemd and continues down the supervisor's road where there is none; on a machine with systemd, systemd stays the default.",
+                "The install guide checks for systemd and continues down the supervisor's road where there is none; on a machine with systemd, systemd stays the default.",
                 "Limits that need control groups, such as memory caps, are not applied under the supervisor, and each unit's state lists them as not applied."
               ]
             },

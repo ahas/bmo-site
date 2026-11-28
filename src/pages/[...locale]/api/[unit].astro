@@ -36,7 +36,7 @@ const groupName = (name: string) => name || words.other;
 <Layout
   locale={locale}
   path={`api/${unit.slug}/`}
-  title={`${unit.repository.name} — ${words.title} — BMO`}
+  title={`${unit.repository.name} · ${words.title} · BMO`}
   description={fill(words.unitMeta, { unit: unit.repository.name, count: unit.operationCount })}
 >
   <section class="section docs">
@@ -85,7 +85,7 @@ const groupName = (name: string) => name || words.other;
                       {unit.servers.map((server) => (
                         <span class="api-fact">
                           <code>{server.url}</code>
-                          {server.description && <span lang="en"> — {server.description}</span>}
+                          {server.description && <span lang="en">: {server.description}</span>}
                         </span>
                       ))}
                     </dd>
