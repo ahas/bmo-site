@@ -1851,16 +1851,61 @@
   font-family: var(--ui-mono);
 }
 
+/* The agents' table keeps to its own column, as the console's table scrolls sideways inside its pane: a table wider
+   than the column is cut at the column's edge, never drawn over the panel beside it. */
 .agency-agents {
   position: relative;
   flex: 1;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
 }
 
+/* A job's mark and its words on one line, the words ending in an ellipsis where the column runs out of room. */
 .agent-job {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-job > .sym {
+  display: inline-block;
+  margin-inline-end: 6px;
+  vertical-align: -3px;
+}
+
+.agent-job > span {
+  display: inline;
+}
+
+/* The agents' table fits its column, as the console's does at a narrow pane: fixed columns, the job and the road ending
+   in an ellipsis where they run out of room, the session count and the switch whole. */
+.agency-agents .agency-table {
+  table-layout: fixed;
+}
+
+.agency-agents .agency-table th,
+.agency-agents .agency-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agency-agents .agency-table th:nth-child(1) {
+  width: 19%;
+}
+
+.agency-agents .agency-table th:nth-child(3) {
+  width: 15%;
+}
+
+.agency-agents .agency-table th:nth-child(4) {
+  width: 24%;
+}
+
+.agency-agents .agency-table th:nth-child(5),
+.agency-agents .agency-table th:nth-child(6) {
+  width: 64px;
 }
 
 .dialog {

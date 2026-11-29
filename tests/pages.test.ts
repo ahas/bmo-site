@@ -302,6 +302,29 @@ describe.skipIf(!ready)("the built pages", () => {
     });
   }
 
+  // A table drawn in a console keeps to its own column, as the console's tables do: none reaches past the pane it
+  // stands in into the panel beside it, at any width.
+  for (const width of WIDTHS) {
+    test(`a console's table stays inside its pane at ${width.name}`, async () => {
+      const page = await opened(width, "/");
+      const spills = await page.locator(".ui-console table").evaluateAll((all) =>
+        all
+          .map((table) => {
+            const pane = table.parentElement?.getBoundingClientRect();
+            const box = table.getBoundingClientRect();
+
+            if (pane === undefined || pane.width === 0 || box.width === 0) return 0;
+
+            return Math.max(0, box.right - pane.right, pane.left - box.left);
+          })
+      );
+
+      expect(spills.length).toBeGreaterThan(0);
+      expect(Math.max(...spills)).toBeLessThan(0.5);
+      await page.context().close();
+    });
+  }
+
   // An agent at work turns its ring around its own picture, as the console's busy mark does: the ring's centre is the
   // picture's, at every width, in every drawn console of the page.
   for (const width of WIDTHS) {
