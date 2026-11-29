@@ -302,6 +302,32 @@ describe.skipIf(!ready)("the built pages", () => {
     });
   }
 
+  // An agent at work turns its ring around its own picture, as the console's busy mark does: the ring's centre is the
+  // picture's, at every width, in every drawn console of the page.
+  for (const width of WIDTHS) {
+    test(`a busy ring stands centred on its agent's picture at ${width.name}`, async () => {
+      const page = await opened(width, "/");
+      const offsets = await page.locator(".ui-console .busy").evaluateAll((all) =>
+        all
+          .map((busy) => {
+            const picture = busy.querySelector(".av")?.getBoundingClientRect();
+            const ring = busy.querySelector(".ring")?.getBoundingClientRect();
+
+            if (picture === undefined || ring === undefined || picture.width === 0) return 0;
+
+            return Math.max(
+              Math.abs(ring.left + ring.width / 2 - (picture.left + picture.width / 2)),
+              Math.abs(ring.top + ring.height / 2 - (picture.top + picture.height / 2))
+            );
+          })
+      );
+
+      expect(offsets.length).toBeGreaterThan(0);
+      expect(Math.max(...offsets)).toBeLessThan(0.5);
+      await page.context().close();
+    });
+  }
+
   // Without the script a desktop shows every step's scene beside its own words, whole, none of them held still.
   test("the story without the script at the desktop's width", async () => {
     const context = await browser.newContext({ viewport: WIDTHS[0]!.viewport, javaScriptEnabled: false });

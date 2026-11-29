@@ -419,9 +419,15 @@
   place-items: center;
 }
 
+/* The console's ring: one 32px progress mark reaching 6px past the 20px picture on every side. The page's reset caps
+   a picture at its container's width, which would narrow the ring to the 20px picture and pull it off its centre. */
 .busy .ring {
   position: absolute;
-  inset: -6px;
+  inset-block-start: -6px;
+  inset-inline-start: -6px;
+  width: 32px;
+  max-width: none;
+  height: 32px;
   color: var(--ui-primary);
   opacity: 0;
   transition: opacity 0.15s;
