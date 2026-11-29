@@ -377,7 +377,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { request: "노트를 목록 맨 위에 고정할 수 있게 해 줘.", title: "노트 맨 위 고정", area: "note", effect: "이제 고정한 노트가 목록 맨 위에 남아요." },
         { request: "드라이브 공유 링크에 만료일을 고를 수 있게 해 줘.", title: "드라이브 공유 링크 만료일 선택", area: "drive", effect: "이제 링크를 공유할 때 만료일을 고를 수 있어요." },
       ],
-      filed: "#{n}으로 올렸어요. {agent}가 맡아요.",
+      filed: "#{n}번으로 올렸어요. {agent} 담당이에요.",
       shipped: "#{n} 배포됐어요. {effect}",
       other: "bmo-agency",
     },
@@ -427,7 +427,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     },
     deploy: {
       request: "노트 붙여넣기 하면 줄바꿈이 사라져. 고쳐 줘.",
-      filed: "#1290으로 올렸어요. coder-02가 맡아요.",
+      filed: "#1290번으로 올렸어요. coder-02 담당이에요.",
       closed: "#1290이 머지돼서 다음 배포를 기다려요.",
       failed: "bmo-note 배포가 헬스 체크에서 실패해 이전 릴리스로 되돌렸어요. #1290을 coder-02에게 다시 맡겼어요.",
       live: "04:00 배포로 bmo-note가 라이브가 됐어요 (#1290). 남은 건 없어요.",
