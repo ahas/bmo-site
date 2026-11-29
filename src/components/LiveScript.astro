@@ -121,14 +121,6 @@
         void part.offsetWidth;
         part.classList.add(kind);
       }
-      if (part.classList.contains("ring")) {
-        var bubble = part.querySelector(".bub");
-        if (bubble) {
-          bubble.classList.remove("breathe");
-          void bubble.offsetWidth;
-          bubble.classList.add("breathe");
-        }
-      }
     }
 
     // Slides what moved in a list from where it stood, in the canvas's own pixels.
@@ -207,7 +199,7 @@
           req: variant(k).request,
           filed: fill(data.filed, { n: data.first + k, agent: coder(k) }),
           shipped: fill(data.shipped, { n: data.first + k, effect: variant(k).effect }),
-          meta: (spec.p || "") + clock(data.start + data.turn * turn + (spec.m || 0)),
+          meta: clock(data.start + data.turn * turn + (spec.m || 0)),
         };
         part.textContent = words[spec.f];
       });

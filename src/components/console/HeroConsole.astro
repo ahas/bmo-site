@@ -9,7 +9,7 @@ import { fill, ticksAttr, timeline } from "../../lib/live";
 import { todoParts } from "../../lib/todo";
 
 import type { Locale } from "../../i18n";
-import type { RoomLine } from "./RoomPage.astro";
+import type { RoomLine, RoundChips } from "./RoomPage.astro";
 import type { AgentEntry, RoomEntry } from "./Shell.astro";
 import type { TodoItem } from "../../lib/todo";
 
@@ -39,10 +39,10 @@ const mod = (n: number, m: number) => ((n % m) + m) % m;
 const variant = (k: number) => hero.variants[mod(k, hero.variants.length)]!;
 const coder = (k: number) => CODERS[mod(k + 1, CODERS.length)]!;
 const clock = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-const took = `${fill(ui.took, { time: fill(ui.duration.s, { s: 4 }) })} · `;
+const took = fill(ui.took, { time: fill(ui.duration.s, { s: 4 }) });
 
 // The words of turn `k` as the script writes them, so the page is built with the same words it plays.
-type Cy = { f: "num" | "title" | "area" | "unit" | "tool" | "req" | "filed" | "shipped" | "meta"; d?: number; m?: number; p?: string };
+type Cy = { f: "num" | "title" | "area" | "unit" | "tool" | "req" | "filed" | "shipped" | "meta"; d?: number; m?: number };
 const text = (spec: Cy, c = 0): string => {
   const k = c + (spec.d ?? 0);
   const v = variant(k);
@@ -65,29 +65,47 @@ const text = (spec: Cy, c = 0): string => {
     case "shipped":
       return fill(hero.shipped, { n: FIRST + k, effect: v.effect });
     case "meta":
-      return `${spec.p ?? ""}${clock(START + TURN * c + (spec.m ?? 0))}`;
+      return clock(START + TURN * c + (spec.m ?? 0));
   }
 };
 const cy = (spec: Cy) => JSON.stringify(spec);
+
+const FILED: RoundChips = { context: 18, brain: 3, tools: 2, judged: true, tokens: "3.6K", records: 1 };
+const SHIPPED: RoundChips = { context: 21, brain: 1, tools: 1, judged: true, tokens: "1.9K" };
 
 // The conversation: three turns before this one, enough to fill the room's column at every tick, then this turn's.
 const turn = (d: number, shown: Record<number, 0 | 1> | null, at: Record<"req" | "filed" | "shipped", number>): RoomLine[] => {
   const req: Cy = { f: "req", d };
   const reqMeta: Cy = { f: "meta", m: 1 + d * TURN };
   const filed: Cy = { f: "filed", d };
-  const filedMeta: Cy = { f: "meta", m: 2 + d * TURN, p: took };
+  const filedMeta: Cy = { f: "meta", m: 2 + d * TURN };
   const shipped: Cy = { f: "shipped", d: d - 2 };
-  const shippedMeta: Cy = { f: "meta", m: 9 + d * TURN, p: took };
+  const shippedMeta: Cy = { f: "meta", m: 9 + d * TURN };
   const part = (tick: number, base: string) => (shown ? line.part({ s: { 0: 0, [tick]: 1 } }, base).attrs : undefined);
 
   return [
-    { kind: "msg", mine: true, text: text(req), meta: text(reqMeta), cy: { text: cy(req), meta: cy(reqMeta) }, attrs: part(at.req, "rise") },
-    { kind: "msg", text: text(filed), meta: text(filedMeta), cy: { text: cy(filed), meta: cy(filedMeta) }, attrs: part(at.filed, "rise ring") },
-    { kind: "msg", text: text(shipped), meta: text(shippedMeta), cy: { text: cy(shipped), meta: cy(shippedMeta) }, attrs: part(at.shipped, "rise") },
+    // The owner's message breathes while it is judged, until the turn it opens starts.
+    {
+      kind: "msg",
+      mine: true,
+      text: text(req),
+      meta: text(reqMeta),
+      cy: { text: cy(req), meta: cy(reqMeta) },
+      attrs: part(at.req, "rise"),
+      ...(shown ? { beat: line.part({ a: { 0: "off", [at.req]: "on", [at.req + 1]: "off" } }).attrs } : {}),
+    },
+    // The answer that files the item ends the round the owner's message opened: its record holds what it read from the
+    // brain, its two calls and its verdicts, and it wrote down one TODO row.
+    { kind: "msg", text: text(filed), meta: text(filedMeta), took, chips: FILED, cy: { text: cy(filed), meta: cy(filedMeta) }, attrs: part(at.filed, "rise") },
+    // The line saying what went live ends a round BMO opened itself on the deploy, so no wait is measured for it.
+    { kind: "msg", text: text(shipped), meta: text(shippedMeta), chips: SHIPPED, cy: { text: cy(shipped), meta: cy(shippedMeta) }, attrs: part(at.shipped, "rise") },
   ];
 };
+// The turn under way stands where its answer will, under the owner's message that opened it.
+const [request, ...answers] = turn(0, {}, { req: 1, filed: 4, shipped: 9 });
 const lines: RoomLine[] = [
   ...[-3, -2, -1].flatMap((d) => turn(d, null, { req: 0, filed: 0, shipped: 0 })),
+  request!,
   {
     kind: "run",
     text: "",
@@ -95,7 +113,7 @@ const lines: RoomLine[] = [
     tool: { name: "bmo/todo_add", args: `bmo-${variant(0).area} · ${variant(0).title}`, attrs: line.part({ s: { 0: 0, 3: 1 } }, "turn").attrs, cy: cy({ f: "tool" }) },
     tokens: line.part({ t: { 0: "~1.2K", 3: "~3.4K" } }),
   },
-  ...turn(0, {}, { req: 1, filed: 4, shipped: 9 }),
+  ...answers,
 ];
 
 // The panel: this turn's item arrives and starts, the last turn's closes, the one before deploys and is done, the

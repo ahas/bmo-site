@@ -84,10 +84,12 @@ const journal = [
 const lines: RoomLine[] = [
   { kind: "date", text: new Intl.DateTimeFormat(locale === "zh" ? "zh-Hans" : locale, { year: "numeric", month: "long", day: "numeric", weekday: "short", timeZone: "UTC" }).format(new Date("2026-11-27")) },
   { kind: "msg", mine: true, text: words.deploy.request, meta: "02:31" },
-  { kind: "msg", text: words.deploy.filed, meta: `${fill(ui.took, { time: d(0, 4) })} · 02:31` },
-  { kind: "msg", text: words.deploy.closed, meta: "02:52" },
-  { kind: "msg", text: words.deploy.failed, meta: "03:09", attrs: line.part({ s: { 0: 0, 13: 1 } }, "rise").attrs },
-  { kind: "msg", text: words.deploy.live, meta: "04:07", attrs: line.part({ s: { 0: 0, 20: 1 } }, "rise").attrs },
+  // The answer to the owner ends his round and files the item; the lines after it end rounds BMO opened itself, on the
+  // job's close, the failed health check and the deploy, so no wait is measured for them.
+  { kind: "msg", text: words.deploy.filed, meta: "02:31", took: fill(ui.took, { time: d(0, 4) }), chips: { context: 24, brain: 2, tools: 1, judged: true, tokens: "2.8K", records: 1 } },
+  { kind: "msg", text: words.deploy.closed, meta: "02:52", chips: { context: 26, tools: 1, judged: true, tokens: "1.1K" } },
+  { kind: "msg", text: words.deploy.failed, meta: "03:09", chips: { context: 29, brain: 1, tools: 2, judged: true, tokens: "2.4K" }, attrs: line.part({ s: { 0: 0, 13: 1 } }, "rise").attrs },
+  { kind: "msg", text: words.deploy.live, meta: "04:07", chips: { context: 31, tools: 1, judged: true, tokens: "1.3K" }, attrs: line.part({ s: { 0: 0, 20: 1 } }, "rise").attrs },
 ];
 const todo = todoParts(line, [
   { n: 1290, title: words.night.titles[1301]!, area: "note", state: { 0: "deploy", 1: "deploying", 12: "running", 14: "deploy", 15: "deploying", 20: "done" } },

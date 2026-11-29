@@ -9,12 +9,41 @@ import type { Locale } from "../../i18n";
 // stands, then the usage figures of the slot the chat runs on, folded to the meter's icon on a phone beside the TODO
 // panel's button), the conversation in its 768px column with the newest at the foot, and the composer. Theirs stand on
 // the left with BMO's face and name, the owner's on the right; a turn under way shows its run row before its answer.
+//
+// The messages stand as the console's room draws them. One sender's messages, one after another within ten minutes on
+// one day, are one run: the name heads its first bubble, its face stands once beside its last, and the last hangs the
+// tail off its foot on the face's side; the corners where two bubbles of a run meet are the joined radius. A message's
+// time stands at the end of its words' last line where that line leaves it room, else on a line of its own, and the
+// owner's carries the sent mark after it. The answer that ends a round carries the round's chips at the leading end of
+// a line of its own under the words (how full the session stood, the turn's record of what it read, called and how it
+// was judged, what it spent and what it wrote down) and, where it answered a message, how long the room waited, before
+// the time. A person's message carries no chip: while it is being judged its bubble breathes.
+
+/** The chips of the answer that ends a round, each standing only where the round has anything under it. */
+export interface RoundChips {
+  /** How full the session stood once the round ended, a whole percentage. */
+  context: number;
+  /** The record: what the round read from the brain, the calls it made, and whether it was judged. */
+  brain?: number;
+  tools?: number;
+  judged?: boolean;
+  /** What the round wrote, as the token chip says it. */
+  tokens: string;
+  /** What the round wrote down: a note, a TODO row. */
+  records?: number;
+}
 
 export interface RoomLine {
   kind: "date" | "msg" | "run";
   mine?: boolean;
   text: string;
+  /** A message's time, `HH:MM`, which also tells whether it joins the run before it. */
   meta?: string;
+  /** How long the room waited for this answer, where it answered a message. */
+  took?: string;
+  chips?: RoundChips;
+  /** The breathing ring's track while the message is being judged. */
+  beat?: Record<string, string>;
   attrs?: Record<string, string>;
   /** Words the hero's script rewrites each turn of its loop. */
   cy?: { text?: string; meta?: string };
@@ -46,6 +75,20 @@ const ui = words.ui;
 const cy = (value: string | undefined) => (value ? { "data-cy": value } : {});
 // A live part's attributes without its classes, which the element merges with its own.
 const rest = (attrs: Record<string, string> = {}) => Object.fromEntries(Object.entries(attrs).filter(([name]) => name !== "class"));
+// Whether a message joins the run of the message before it: the same side, no date mark or running turn between, and
+// sent within ten minutes of it. Whether it is the run's last is the stylesheet's, read off the rows standing after it.
+const minutes = (meta: string | undefined) => {
+  const clock = /(\d{1,2}):(\d{2})$/.exec(meta ?? "");
+  return clock ? Number(clock[1]) * 60 + Number(clock[2]) : null;
+};
+const joins = (at: number) => {
+  const line = lines[at]!;
+  const before = lines[at - 1];
+  if (line.kind !== "msg" || before?.kind !== "msg" || !line.mine !== !before.mine) return false;
+  const now = minutes(line.meta);
+  const then = minutes(before.meta);
+  return now !== null && then !== null && now >= then && now - then <= 10;
+};
 ---
 
 <header class="tb">
@@ -70,7 +113,7 @@ const rest = (attrs: Record<string, string> = {}) => Object.fromEntries(Object.e
 <div class="room-msgs">
   <div class="room-col">
     {
-      lines.map((line) =>
+      lines.map((line, at) =>
         line.kind === "date" ? (
           <p class:list={["date", line.attrs?.class]} {...rest(line.attrs)}>
             {line.text}
@@ -89,23 +132,81 @@ const rest = (attrs: Record<string, string> = {}) => Object.fromEntries(Object.e
             {line.tokens && <span class:list={["chip neutral roll", line.tokens.attrs.class]} {...rest(line.tokens.attrs)}>{line.tokens.text}</span>}
           </div>
         ) : (
-          <div class:list={["msg", line.mine && "mine", line.attrs?.class]} {...rest(line.attrs)}>
+          <div class:list={["msg", line.mine && "mine", joins(at) && "join", line.attrs?.class]} {...rest(line.attrs)}>
             {line.mine ? (
-              <span class="av av-32" style="--av: var(--ui-avatar-red)">
+              <span class="av av-32 face" style="--av: var(--ui-avatar-red)">
                 {words.owner.slice(0, 1)}
               </span>
             ) : (
-              <span class="bmo-face">
+              <span class="bmo-face face">
                 <Logo size={22} />
               </span>
             )}
-            <p class="bub">
-              {!line.mine && <span class="who">BMO</span>}
-              <span {...cy(line.cy?.text)}>{line.text}</span>
-              <span class="meta" {...cy(line.cy?.meta)}>
-                {line.meta}
-              </span>
-            </p>
+            <div class:list={["bub", (line.chips || line.took) && "full"]}>
+              {line.beat && (
+                <span class="beat" {...line.beat}>
+                  <span class="tail grown" />
+                </span>
+              )}
+              {!line.mine && !joins(at) && <span class="who">BMO</span>}
+              <p class="words">
+                <span {...cy(line.cy?.text)}>{line.text}</span>
+                {!line.chips && !line.took && (
+                  <span class="meta">
+                    <span {...cy(line.cy?.meta)}>{line.meta}</span>
+                    {line.mine && <Sym name="check" size={16} />}
+                  </span>
+                )}
+              </p>
+              {(line.chips || line.took) && (
+                <span class="mline">
+                  {line.chips && (
+                    <span class="lead">
+                      <span class="lchip">
+                        <Sym name="data-usage" size={16} />
+                        {line.chips.context}%
+                      </span>
+                      {(line.chips.brain || line.chips.tools || line.chips.judged) && (
+                        <span class="lchip rec">
+                          {line.chips.brain && (
+                            <span>
+                              <Sym name="psychology-outline" size={16} />
+                              {line.chips.brain}
+                            </span>
+                          )}
+                          {line.chips.tools && (
+                            <span>
+                              <Sym name="build-outline" size={16} />
+                              {line.chips.tools}
+                            </span>
+                          )}
+                          {line.chips.judged && (
+                            <span>
+                              <Sym name="gavel" size={16} />
+                            </span>
+                          )}
+                        </span>
+                      )}
+                      <span class="lchip">
+                        <Sym name="token-outline" size={16} />
+                        {line.chips.tokens}
+                      </span>
+                      {line.chips.records && (
+                        <span class="lchip">
+                          <Sym name="inventory-2-outline" size={16} />
+                          {line.chips.records}
+                        </span>
+                      )}
+                    </span>
+                  )}
+                  <span class="trail">
+                    {line.took && <span>{line.took}</span>}
+                    <span {...cy(line.cy?.meta)}>{line.meta}</span>
+                  </span>
+                </span>
+              )}
+              <span class="tail" />
+            </div>
           </div>
         ),
       )

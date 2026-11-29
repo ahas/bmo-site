@@ -8,7 +8,7 @@ import { fill, ticksAttr, timeline } from "../../lib/live";
 import { todoParts } from "../../lib/todo";
 
 import type { Locale } from "../../i18n";
-import type { RoomLine } from "./RoomPage.astro";
+import type { RoomLine, RoundChips } from "./RoomPage.astro";
 import type { AgentEntry, RoomEntry } from "./Shell.astro";
 import type { TodoItem } from "../../lib/todo";
 
@@ -38,26 +38,35 @@ const AREA: Record<number, string> = { 1301: "note", 1302: "note", 1303: "note",
 const joined = (list: string[]) => list.join(night.and);
 const launch = (n: number, agent: string) => fill(night.launch, { n, agent, node: NODES[agent]! });
 const live = (units: string[], items: number[], rest: string) => fill(night.live, { units: joined(units), items: items.map((n) => `#${n}`).join(", "), rest });
-const said = (tick: number, text: string, time: string): RoomLine => ({ kind: "msg", text, meta: time, attrs: line.part({ s: { 0: 0, [tick]: 1 } }, "rise").attrs });
+// Each line is said by a round the supervisor opened itself, on a job's close or the deploy queue's flush, and the
+// line that ends a round carries its chips: how full the session stood, its calls and verdicts, what it wrote.
+const round = (context: number, tokens: string, tools = 1): RoundChips => ({ context, tools, judged: true, tokens });
+const said = (tick: number, text: string, time: string, chips?: RoundChips): RoomLine => ({
+  kind: "msg",
+  text,
+  meta: time,
+  ...(chips ? { chips } : {}),
+  attrs: line.part({ s: { 0: 0, [tick]: 1 } }, "rise").attrs,
+});
 
 const lines: RoomLine[] = [
   { kind: "date", text: day("2026-11-26") },
   said(1, launch(1301, "coder-01"), "23:41"),
   said(2, launch(1302, "coder-02"), "23:43"),
   said(3, launch(1303, "coder-03"), "23:44"),
-  said(6, night.waits, "23:46"),
+  said(6, night.waits, "23:46", round(22, "4.1K", 4)),
   { kind: "date", text: day("2026-11-27"), attrs: line.part({ s: { 0: 0, 7: 1 } }, "rise").attrs },
-  said(7, launch(1304, "coder-01"), "00:20"),
-  said(8, launch(1305, "coder-03"), "00:50"),
-  said(10, launch(1306, "coder-02"), "01:02"),
-  said(11, live(["bmo-note"], [1301, 1303], night.restOne), "01:05"),
-  said(13, live(["bmo-note"], [1302], night.restNone), "02:05"),
-  said(14, launch(1307, "coder-01"), "03:30"),
-  said(15, launch(1308, "coder-03"), "04:10"),
-  said(17, live(["bmo-web"], [1304, 1305], night.restNone), "05:06"),
+  said(7, launch(1304, "coder-01"), "00:20", round(25, "1.2K")),
+  said(8, launch(1305, "coder-03"), "00:50", round(27, "1.1K")),
+  said(10, launch(1306, "coder-02"), "01:02", round(29, "1.2K")),
+  said(11, live(["bmo-note"], [1301, 1303], night.restOne), "01:05", round(31, "1.6K")),
+  said(13, live(["bmo-note"], [1302], night.restNone), "02:05", round(33, "1.4K")),
+  said(14, launch(1307, "coder-01"), "03:30", round(35, "1.1K")),
+  said(15, launch(1308, "coder-03"), "04:10", round(37, "1.2K")),
+  said(17, live(["bmo-web"], [1304, 1305], night.restNone), "05:06", round(39, "1.5K")),
   said(18, launch(1310, "coder-02"), "06:40"),
-  said(18, launch(1311, "coder-01"), "06:40"),
-  said(20, fill(night.final, { units: joined(["bmo-calendar", "bmo-drive"]), items: "#1306, #1307" }), "07:06"),
+  said(18, launch(1311, "coder-01"), "06:40", round(42, "2.0K", 2)),
+  said(20, fill(night.final, { units: joined(["bmo-calendar", "bmo-drive"]), items: "#1306, #1307" }), "07:06", round(44, "1.8K")),
 ];
 
 const states: Record<number, TodoItem["state"]> = {

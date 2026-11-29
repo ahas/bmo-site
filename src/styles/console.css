@@ -1,7 +1,8 @@
 /* The console as the home page draws it: its shell, its parts and its motion, in its own tokens (`.ui-console`, set at
    the top of global.css). A drawn screen is laid out on a canvas of the console's own size (1440 by 900 in the hero,
-   1280 by 800 or 1024 by 720 in the story and the figures, 390 wide on a phone) and scaled to the room the page gives
-   it, so it keeps the console's measures: 48px bars, a 272px sidebar, a 320px TODO panel, 14px and 16px type. The
+   1280 by 800 or 1024 by 720 in the story and the figures, 768 by 720 for the story on a tablet, 390 wide on a phone)
+   and scaled to the room the page gives it, so it keeps the console's measures: 48px bars, a 272px sidebar, a 320px
+   TODO panel, 14px and 16px type. The
    canvas answers to its own width as the console answers to the window's: the TODO panel stands as a pane from 1280,
    as a drawer below; the sidebar stands from 1024; below 768 the phone's bar stands in its place. */
 
@@ -63,7 +64,9 @@
   box-sizing: border-box;
 }
 
-.ui-console :is(p, h3, h4, ul, ol, table) {
+/* The browser's own room round a paragraph, a heading, a list and a table is taken away, at no more weight than one
+   class, so a part's own class always sets its room. */
+.ui-console :where(p, h3, h4, ul, ol, table) {
   margin: 0;
   padding: 0;
 }
@@ -677,74 +680,328 @@
 .room-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   width: 100%;
   max-width: 768px;
   margin: 0 auto;
 }
 
-.date {
+/* The date mark stands a step clear of the runs round it. */
+.ui-console .date {
   align-self: center;
+  margin: 8px 0;
   padding: 4px 12px;
   border-radius: 999px;
   background: rgb(from var(--ui-bg-elevated) r g b / 0.9);
   color: var(--ui-text-muted);
 }
 
+/* The conversation's measures, the console's own: two runs stand a step apart and two rows of one run half a step,
+   the face is 32px with 8px to its bubble, and a bubble keeps 12px and 8px of inner room. A row is at most three
+   quarters of the column and keeps the other side's face column clear; on a phone it runs over that column and keeps
+   only the choosing column clear. */
+.room-col {
+  --chat-gap: 8px;
+  --chat-face: 32px;
+  --chat-face-gap: 8px;
+  --chat-pad-x: 12px;
+  --chat-pad-y: 8px;
+  --chat-radius: 8px;
+  --chat-radius-joined: 4px;
+}
+
 .msg {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: var(--chat-face-gap);
+  max-width: min(100% - var(--chat-face) - var(--chat-face-gap), 75%);
+  margin-top: var(--chat-gap);
+}
+
+@container cv (width < 640px) {
+  .msg {
+    max-width: calc(100% - 24px);
+  }
+}
+
+.msg.join {
+  margin-top: calc(var(--chat-gap) / 2);
 }
 
 .msg.mine {
   flex-direction: row-reverse;
+  margin-left: auto;
+}
+
+/* Every row keeps its face's room, so the bubbles of a run start on one line; the face stands beside the run's last. */
+.msg .face {
+  flex: none;
+}
+
+.msg:has(+ .msg.join:not(.off)) .face {
+  visibility: hidden;
 }
 
 .bub {
+  --bubble: var(--ui-chat-theirs);
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: fit-content;
-  max-width: min(100% - 40px, 75%);
-  padding: 8px 12px;
-  border-radius: 8px;
-  border-bottom-left-radius: 0;
-  background: var(--ui-chat-theirs);
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--chat-radius) var(--chat-radius) var(--chat-radius) 0;
+  background: var(--bubble);
   color: var(--ui-text-highlighted);
   font-size: 16px;
   line-height: 24px;
 }
 
 .mine .bub {
-  border-radius: 8px;
-  border-bottom-right-radius: 0;
-  background: var(--ui-chat-mine);
+  --bubble: var(--ui-chat-mine);
+  border-radius: var(--chat-radius) var(--chat-radius) 0 var(--chat-radius);
+}
+
+/* The corners where two bubbles of a run meet. */
+.msg.join .bub {
+  border-top-left-radius: var(--chat-radius-joined);
+}
+
+.mine.join .bub {
+  border-top-left-radius: var(--chat-radius);
+  border-top-right-radius: var(--chat-radius-joined);
+}
+
+.msg:has(+ .msg.join:not(.off)) .bub {
+  border-bottom-left-radius: var(--chat-radius-joined);
+}
+
+.mine:has(+ .msg.join:not(.off)) .bub {
+  border-bottom-left-radius: var(--chat-radius);
+  border-bottom-right-radius: var(--chat-radius-joined);
+}
+
+/* The ink inside a bubble is read off the bubble's own ground: the muted and dimmed steps stand that far from it
+   towards the far end of the scheme, in the hue of the page's text. */
+.bub {
+  --chat-far: 1;
+  --chat-muted: 0.8;
+  --chat-dimmed: 0.72;
+  --ui-text-muted: oklch(from var(--bubble) calc(l + (var(--chat-far) - l) * var(--chat-muted)) 0.006 286);
+  --ui-text-dimmed: oklch(from var(--bubble) calc(l + (var(--chat-far) - l) * var(--chat-dimmed)) 0.006 286);
+}
+
+@media (prefers-color-scheme: light) {
+  .bub {
+    --chat-far: 0;
+    --chat-muted: 0.52;
+    --chat-dimmed: 0.47;
+  }
 }
 
 .bub .who {
-  display: block;
+  padding: var(--chat-pad-y) var(--chat-pad-x) 0;
+  overflow: hidden;
   color: var(--ui-name);
   font-size: 14px;
+  font-weight: 500;
   line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* The words break between words, a Korean one kept whole, and anywhere only where a run of them is wider than the
+   bubble. Japanese and Chinese set no spaces between their words, so they break between their characters. */
+.ui-console .bub .words {
+  display: flow-root;
+  padding: var(--chat-pad-y) var(--chat-pad-x);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+:lang(ko) .ui-console .bub .words {
+  word-break: keep-all;
+}
+
+.ui-console .bub .who + .words {
+  padding-top: 4px;
+}
+
+.ui-console .bub.full .words {
+  padding-bottom: 0;
+}
+
+/* The time and its mark at the end of the words' last line, where that line leaves them room, else on a line of their
+   own at the bubble's trailing foot. */
 .bub .meta {
-  display: block;
-  margin-top: 2px;
+  display: inline-flex;
+  float: right;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 0 8px;
   color: var(--ui-text-muted);
   font-size: 14px;
   line-height: 20px;
-  text-align: right;
+  white-space: nowrap;
 }
 
-.mine .bub {
+/* The meta line of its own: the chips at its leading end, the wait and the time at its trailing end; it breaks between
+   its two ends before it breaks among the chips. */
+.bub .mline {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
-  gap: 12px;
+  gap: 4px;
+  padding: 4px var(--chat-pad-x) var(--chat-pad-y);
+  color: var(--ui-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
 }
 
-.mine .bub .meta {
+.bub .lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bub .trail {
+  display: flex;
   flex: none;
-  margin: 0;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.bub .lchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 4px;
+  color: var(--ui-text-dimmed);
+}
+
+.bub .lchip.rec {
+  gap: 8px;
+}
+
+.bub .lchip.rec > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* The tail the run's last bubble hangs off its foot on the face's side, in the bubble's own ground: it fills the step
+   between the bubble and the face up to the face's centre, its concave edge running at one distance round the face,
+   and reaches a pixel into the bubble so the two are one shape. The owner's is the same turned about. */
+.bub .tail {
+  --tail-face-radius: calc(var(--chat-face) / 2);
+  --tail-arc-radius: calc(var(--tail-face-radius) + var(--chat-face-gap));
+  --tail-arc: radial-gradient(circle var(--tail-arc-radius) at calc(var(--tail-face-radius) * -1) 0, transparent calc(100% - 0.5px), #000 calc(100% + 0.5px));
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--chat-face-gap) * -1);
+  width: calc(var(--chat-face-gap) + 1px);
+  height: var(--tail-face-radius);
+  background-color: var(--bubble);
+  pointer-events: none;
+  -webkit-mask-image: var(--tail-arc);
+  mask-image: var(--tail-arc);
+}
+
+.mine .bub .tail {
+  right: calc(var(--chat-face-gap) * -1);
+  left: auto;
+  scale: -1 1;
+}
+
+.msg:has(+ .msg.join:not(.off)) .bub > .tail {
+  display: none;
+}
+
+/* The breathing ring of a message being judged: a layer under everything the bubble holds, the bubble's box ringed
+   round and its tail grown by the ring's width, fading slowly in and out until the judging is over. The ring's colour
+   breathes rather than the layer's opacity, which Chrome would leave unpainted inside the hero's 3D, masked console. A
+   reader who asked for less movement sees the ring stand still, faint. */
+.bub .beat {
+  --tail-grow: 1px;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--bubble);
+  box-shadow: 0 0 0 1px currentColor;
+  color: rgb(from var(--ui-focus) r g b / 0.85);
+  pointer-events: none;
+  animation: bubble-breathe 2.4s ease-in-out infinite alternate;
+}
+
+.bub .beat:not([data-st="on"]) {
+  display: none;
+}
+
+.bub .beat ~ * {
+  position: relative;
+}
+
+.bub .beat ~ .tail {
+  position: absolute;
+}
+
+.bub .tail.grown {
+  --tail-foot-angle: asin(tan(atan2(var(--tail-face-radius), var(--tail-arc-radius))));
+  --tail-foot: calc(var(--tail-arc-radius) * cos(var(--tail-foot-angle)) - var(--tail-face-radius) + var(--tail-grow));
+  --tail-centre: calc(var(--tail-grow) - var(--tail-face-radius));
+  bottom: calc(var(--tail-grow) * -1);
+  left: calc((var(--chat-face-gap) + var(--tail-grow)) * -1);
+  width: calc(var(--chat-face-gap) + 1px + var(--tail-grow));
+  height: calc(var(--tail-face-radius) + var(--tail-grow));
+  background-color: currentColor;
+  -webkit-mask-image: none;
+  mask-image:
+    radial-gradient(circle var(--tail-grow) at var(--tail-foot) var(--tail-face-radius), #000 calc(100% - 0.5px), transparent calc(100% + 0.5px)),
+    linear-gradient(#000 0 0),
+    conic-gradient(from 90deg at var(--tail-centre) 0, #000 0deg, #000 var(--tail-foot-angle), transparent var(--tail-foot-angle)),
+    radial-gradient(circle calc(var(--tail-arc-radius) - var(--tail-grow)) at var(--tail-centre) 0, transparent calc(100% - 0.5px), #000 calc(100% + 0.5px));
+  mask-size:
+    100% 100%,
+    calc(100% - var(--tail-foot)) var(--tail-grow),
+    100% 100%,
+    100% 100%;
+  mask-position:
+    0 0,
+    var(--tail-foot) var(--tail-face-radius),
+    0 0,
+    0 0;
+  mask-repeat: no-repeat;
+  mask-composite: add, add, intersect, add;
+}
+
+.mine .bub .tail.grown {
+  right: calc((var(--chat-face-gap) + var(--tail-grow)) * -1);
+  left: auto;
+}
+
+.msg:has(+ .msg.join:not(.off)) .bub .tail.grown {
+  display: none;
+}
+
+@keyframes bubble-breathe {
+  from {
+    color: rgb(from var(--ui-focus) r g b / 0.1);
+  }
+  to {
+    color: rgb(from var(--ui-focus) r g b / 0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bub .beat {
+    color: rgb(from var(--ui-focus) r g b / 0.4);
+    animation: none;
+  }
 }
 
 .typing-pill {
@@ -1249,10 +1506,12 @@
 }
 
 /* The rolling digit: the changed figure turns over in a one-character window, the new one in from below on the way up. */
+/* The window is clipped rather than hidden, so it keeps its digits' own baseline beside the words of its line, in a
+   flex row as in a line of text. */
 .rw {
   display: inline-grid;
   height: 1lh;
-  overflow: hidden;
+  overflow: clip;
   vertical-align: bottom;
 }
 
@@ -1329,19 +1588,6 @@
 @keyframes ui-fade {
   from {
     opacity: 0;
-  }
-}
-
-.breathe {
-  animation: ui-breathe 1.2s ease-in-out 2 alternate;
-}
-
-@keyframes ui-breathe {
-  from {
-    box-shadow: 0 0 0 2px rgb(var(--ui-primary-rgb) / 0.1);
-  }
-  to {
-    box-shadow: 0 0 0 2px rgb(var(--ui-primary-rgb) / 0.85);
   }
 }
 
