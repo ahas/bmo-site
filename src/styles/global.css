@@ -858,9 +858,10 @@ main:focus {
   }
 }
 
+/* The console rises in without a fade: Chrome stops painting a layer whose opacity animation holds a 3D, masked
+   child, so the entry moves it alone. */
 @keyframes hv-in {
   from {
-    opacity: 0;
     translate: 0 64px;
   }
 }
