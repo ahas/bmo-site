@@ -179,7 +179,7 @@ describe("the release notes", () => {
   }
 });
 
-test("no built page names a repository that is not public, nor a host of the domain other than the site", async () => {
+test("no built page names a repository that is not public, nor a host of the domain other than the site and the package host", async () => {
   for (const file of htmlFiles(DIST)) {
     const html = readFileSync(file, "utf8");
     const { text, links } = await reading(html);
@@ -192,7 +192,7 @@ test("no built page names a repository that is not public, nor a host of the dom
     for (const name of text.match(/\bbmo-[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? []) {
       if (!PUBLIC.has(name)) throw new Error(`${file.slice(DIST.length)} names ${name}`);
     }
-    for (const host of html.match(/[a-z0-9.-]+\.ahas\.io/g) ?? []) expect(host).toBe("bmo.ahas.io");
+    for (const host of html.match(/[a-z0-9.-]+\.ahas\.io/g) ?? []) expect(["bmo.ahas.io", "pkg.ahas.io"]).toContain(host);
   }
 });
 

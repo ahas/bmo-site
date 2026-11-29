@@ -134,7 +134,10 @@ describe.skipIf(!ready)("the built pages", () => {
         // The release's version line where a release is published, the words saying none is yet where none is.
         expect(await page.locator("#download .release-line, #download .release-missing").count()).toBe(1);
         for (const text of await page.locator("#download .desktop-app p").allTextContents()) expect(text.trim().length).toBeGreaterThan(20);
-        expect(await page.locator("#start pre").textContent()).toContain("https://bmo.ahas.io/install.md");
+        // The package's commands to run, and the runbook's address for a coding agent beside them.
+        expect(await page.locator("#start pre").textContent()).toContain("https://pkg.ahas.io/apt");
+        expect(await page.locator("#start pre").textContent()).toContain("bmo install --nightly");
+        expect(await page.locator("#start").textContent()).toContain("https://bmo.ahas.io/install.md");
         expect(await page.locator("a.repo").count()).toBeGreaterThan(30);
 
         // No captured picture stands on the page: every screen is drawn in it, a picture to a screen reader by its words,

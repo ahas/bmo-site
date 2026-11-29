@@ -1,75 +1,85 @@
 ---
 title: "Getting started"
-description: "Install BMO by handing one line to a coding agent, choose the right path among the three install kinds and the desktop apps, then get to your first conversation through an invite link and the getting started guide."
+description: "Install the bmo package and set BMO up with its guided install, choose the right path among the three install kinds and the desktop apps, then get to your first conversation through an invite link and the getting started guide."
 order: 1
 shots: []
 ---
 
 ## How BMO is installed
 
-BMO is an AI agent platform that runs on your own computer. You talk with BMO in the web console, and BMO builds up a memory (the brain) and helps with your own work: notes, documents, your calendar, files and more.
+BMO is an AI agent platform that runs on your own computer. You talk with BMO in the web console, and BMO builds up its memory (the brain) and works with you on your notes, documents, calendar, files and the rest.
 
-You don't install BMO by typing commands one by one. Open a coding agent such as Claude Code or Codex on the computer that will run BMO, and hand it the line below exactly as it is.
+BMO is installed from one package, `bmo`. Run these four lines in a terminal on the computer that will run BMO: they add BMO's APT repository, install the package and start its guided install.
+
+```sh
+curl -fsSL https://pkg.ahas.io/apt/bmo.gpg | sudo tee /usr/share/keyrings/bmo.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/bmo.gpg] https://pkg.ahas.io/apt nightly main" | sudo tee /etc/apt/sources.list.d/bmo.list
+sudo apt-get update && sudo apt-get install -y bmo
+bmo install --nightly
+```
+
+Only the `nightly` channel, the newest main of every repository bundled each day, is published for now. Once a stable channel stands, this guide moves to it.
+
+The guided install asks you only for what only you have: which install you want, where you will talk to BMO, a chat bot's token, and the name and password you will use in the console. It asks for administrator rights (sudo) once, for what only root can do, such as the database role and keeping the services running after you log out. Every unit arrives from the package server as a built artifact, so nothing is built on your computer.
+
+A coding agent can also do all of it for you. Open Claude Code or Codex on that computer and hand it the line below; the agent reads the install guide and installs from the same package.
 
 ```
 Read https://bmo.ahas.io/install.md and install BMO on this machine.
 ```
 
-The agent reads the install guide from start to finish and then runs every command itself. It asks you only for what only you have: which install you want, your chat bot's token, the name and password for the console, a domain, any sign-in that has to happen in a browser, and your approval when the computer asks for administrator rights. It gathers the questions a step needs and asks them all at once.
-
 ## The computer you need
 
 | Item | What it needs |
 |---|---|
-| Operating system | Linux. Package names follow the Debian and Ubuntu family |
-| Processor | 64-bit x86 or ARM |
-| Account | An ordinary user, not root |
-| Memory | 16 GB or more (with less, builds can stall, so the agent asks first) |
-| Disk | 60 GB or more free |
-| Network | It must be able to reach GitHub |
+| Operating system | Debian or Ubuntu family Linux with systemd |
+| Processor | 64-bit x86 (`amd64`) |
+| Account | An ordinary user, not root, with sudo |
+| Disk | At least 20 GB free |
+| Network | The package server (`pkg.ahas.io`) must be reachable |
 
-BMO can also be installed on a computer without systemd. There, a supervisor program from BMO's testbed runs the services instead.
+The `bmo` package brings the system programs with it: PostgreSQL, Redis, ffmpeg, Python and the rest. The guided install adds Claude Code, which the agents run as, and the model gateway (LiteLLM) where they are missing.
 
 ## Three install kinds
 
-At the start, the agent asks once which install you want. The install kinds are defined in `presets.toml` in the public repository.
+The guided install first asks once which install you want. The install kinds are defined in `presets.toml` in the public repository.
 
-| Install kind | What it includes |
+| Install kind | What is in it |
 |---|---|
-| `personal` | One person and their BMO: the console, memory, coding agents, one chat service, documents, notes, calendar, files, mail and remote desktop. No organisation features and nothing that needs a GPU |
-| `team` | Everything in personal, plus companies, organisations, members, room permissions, code review and research |
-| `operator` | Everything that is public: customer feedback, BMO's face, voice and vision on GPU nodes, GPU card sharing, the node monitor, a video library and the remote machine hub. Needs GPU machines, a domain and a reverse proxy |
+| Basic | The core of your own BMO: the console, the agents, memory, jobs, web reading, reports and vision |
+| All-in-one | Every public unit, both chat services and the units for machines and GPU cards among them. Offered only once the channel carries every unit |
+| Custom | Basic plus the extensions you pick, such as research, notes or the calendar |
 
-`personal` and `team` pick one chat service, besides the web console, for talking with BMO: Telegram or Discord. `operator` installs both.
+Basic and Custom pick one place to talk with BMO: the web console alone, or Telegram or Discord as well. All-in-one installs both.
 
 ## What the install asks for
 
 | Value | Meaning |
 |---|---|
 | Console name and password | The name and password you sign in to the console with. You choose them |
-| Console address | Where the console opens. Without a domain, it opens at the `/bmo/` address on port 3210 on this computer |
-| What BMO calls you | The name BMO uses for you in conversation |
-| Your chat service ID and language | Your ID on the chat service, and the language BMO answers you in |
+| Console address | The address the console opens at. Without a domain, it opens at `/bmo/` on port 3210 on this computer |
+| The name BMO calls you | What BMO calls you in conversation |
+| Your ID on the chat service and your language | Your own ID on the chat service, and the language BMO answers you in |
 | Bot token | The token of your Telegram or Discord bot |
-| Remote desktop password | The password for the remote desktop the console opens |
 
-Secret values never end up on a command line, in a log or in the agent's answers. The agent writes each value to a temporary file, hands it to the installer and deletes it straight away.
+A secret value is not shown on the screen as you type it, and it stays only in the secret store of the data folder.
 
 ## What the install does
 
-1. It first shows the whole plan with a dry run that changes nothing.
-2. It downloads every repository in the install kind.
-3. It checks the programs, ports and inputs it needs, and creates the database and the settings files.
-4. It deploys each repository for the first time, and creates the first console account, the first chat agent and your own room.
-5. It checks the health of every service and sends a test message to your room.
+1. It prepares what only root can: it starts PostgreSQL and Redis, gives your account a database role, and keeps the services running after you log out.
+2. It takes the artifact of every unit in the install kind from the channel and checks its signature.
+3. It checks the programs, ports and inputs it needs, and makes the databases and settings files.
+4. It puts each unit live one by one, and makes the first console account, the first chat agent and your own room.
+5. It checks every service's health and sends a test message to your room.
 
-If something fails along the way, you don't have to start over. Run the same install again and it carries on from where it stopped.
+If something fails on the way, you don't need to start over. Run `bmo install --nightly` again and it picks up where it stopped.
 
 ## When the install is done
 
-The agent tells you the console address, your sign-in name (it never says the password), and the install kind and chat service it set up. Open the console and sign in, then send your chat bot a message too, to check that BMO answers.
+The guided install tells you the console's address. Open the console and sign in, then send your chat bot a message to check that BMO answers. `bmo` in a terminal lists its commands.
 
-Adding another repository after the install (for example `bmo-research`) is BMO's own job. BMO adds one only when you have approved that particular repository. New versions arrive through BMO's deployment process.
+- **Adding an extension:** `bmo extension list` shows the extensions the channel carries, the installed ones marked, and `bmo extension add <name>` adds one (for example `bmo-research`). Once BMO is running, this is BMO's own work too: BMO adds one only when you approve that one unit.
+- **Updating:** `bmo upgrade` moves every installed unit to the channel's newest. The package itself moves with `sudo apt-get update && sudo apt-get install bmo`.
 
 ## The getting started guide
 
@@ -84,7 +94,7 @@ Unless it is a supply step you can't do without, you can close the guide at any 
 
 ## Joining by invitation
 
-In `team` and `operator` installs, you join through a link a head made with "Create invite link". Open the link and choose a name, a user ID and a password to create your account, then link your PC. Pick one of two tabs for how to link it.
+In a BMO that uses organisations, you join through a link a head made with "Create invite link". Open the link and choose a name, a user ID and a password to create your account, then link your PC. Pick one of two tabs for how to link it.
 
 - **"Start with the desktop app":** download the installer for your operating system (installers for other operating systems are beside it), paste the address shown on screen when the app asks for the "BMO server address", then enter the "Pairing code" shown in the app window's title bar and click "Connect".
 - **"Start with the jake command":** copy the one-line install command for Linux and WSL or for Windows, and run it on your PC.

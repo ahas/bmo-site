@@ -23,11 +23,11 @@ export const FAQ: Record<Locale, FaqWords> = {
       },
       {
         q: "What do I need to run it?",
-        a: "A 64-bit Linux machine (x86-64 or ARM) and an ordinary user account; every service is built from source, and the install guide is written for the Debian and Ubuntu family. The All-in-One desktop app runs it on one PC: Linux with 16 GB of memory and 60 GB of disk, or Windows with WSL 2.",
+        a: "A 64-bit x86 Debian or Ubuntu machine with systemd, an ordinary user account with sudo and 20 GB of disk; every unit arrives built from the package host, so nothing is compiled there. The All-in-One desktop app runs it on one PC: Linux with 16 GB of memory and 60 GB of disk, or Windows with WSL 2.",
       },
       {
         q: "How do I install it?",
-        a: "Give Claude Code or Codex on that machine the install guide's address. It asks which install you want and only what you alone know, such as a chat bot's token and the console's name and password, and tells you the console's address when it's done.",
+        a: "Add BMO's APT repository, install the bmo package and run bmo install --nightly; the four lines stand under Get started. The guided install asks which install you want and only what you alone know, such as a chat bot's token and the console's name and password, and tells you the console's address when it's done. Claude Code or Codex can also do all of it from the install guide's address.",
       },
       {
         q: "What happens the first time I sign in?",
@@ -59,11 +59,11 @@ export const FAQ: Record<Locale, FaqWords> = {
       },
       {
         q: "돌리려면 뭐가 필요해요?",
-        a: "64비트 Linux(x86-64 또는 ARM) 컴퓨터와 일반 사용자 계정이면 돼요. 모든 서비스를 소스에서 빌드하고, 설치 매뉴얼은 Debian과 Ubuntu 계열을 기준으로 써 있어요. PC 한 대에서 돌리려면 All-in-One 데스크톱 앱을 쓰세요. 메모리 16GB와 디스크 60GB가 있는 Linux나 WSL 2가 있는 Windows에서 돌아가요.",
+        a: "systemd가 있는 64비트 x86 Debian·Ubuntu 컴퓨터, sudo를 쓸 수 있는 일반 사용자 계정, 디스크 20GB면 돼요. 모든 유닛은 패키지 서버에서 빌드된 채로 받아서 그 컴퓨터에서는 아무것도 빌드하지 않아요. PC 한 대에서 돌리려면 All-in-One 데스크톱 앱을 쓰세요. 메모리 16GB와 디스크 60GB가 있는 Linux나 WSL 2가 있는 Windows면 돼요.",
       },
       {
         q: "어떻게 설치해요?",
-        a: "그 컴퓨터의 Claude Code나 Codex에 설치 매뉴얼 주소를 건네세요. 어떤 설치를 원하는지, 채팅 봇 토큰이나 콘솔 이름과 비밀번호처럼 나만 아는 것만 묻고, 끝나면 콘솔 주소를 알려 줘요.",
+        a: "BMO의 APT 저장소를 추가하고 bmo 패키지를 설치한 뒤 bmo install --nightly를 실행하세요. 네 줄 명령이 시작하기에 있어요. 안내형 설치가 어떤 설치를 원하는지, 채팅 봇 토큰이나 콘솔 이름과 비밀번호처럼 나만 아는 것만 묻고, 끝나면 콘솔 주소를 알려 줘요. Claude Code나 Codex에 설치 매뉴얼 주소를 건네 전부 맡길 수도 있어요.",
       },
       {
         q: "처음 로그인하면 뭐가 나와요?",
@@ -95,11 +95,11 @@ export const FAQ: Record<Locale, FaqWords> = {
       },
       {
         q: "動かすには何が必要ですか？",
-        a: "64 ビットの Linux マシン (x86-64 または ARM) と一般ユーザーのアカウントです。すべてのサービスをソースからビルドし、インストールガイドは Debian と Ubuntu 系を前提に書かれています。PC 1 台で動かすなら All-in-One デスクトップアプリを使えます。メモリ 16 GB とディスク 60 GB の Linux か、WSL 2 のある Windows で動きます。",
+        a: "systemd のある 64 ビット x86 の Debian・Ubuntu マシン、sudo を使える一般ユーザーのアカウント、ディスク 20 GB です。すべてのユニットはパッケージサーバーからビルド済みで届くので、そのマシンでは何もビルドしません。PC 1 台で動かすなら All-in-One デスクトップアプリを使えます。メモリ 16 GB とディスク 60 GB の Linux か、WSL 2 の入った Windows です。",
       },
       {
         q: "どうやってインストールしますか？",
-        a: "そのマシンの Claude Code か Codex に、インストールガイドのアドレスを渡してください。どのインストールにするか、チャットボットのトークンやコンソールの名前とパスワードのような、あなたしか知らないことだけを尋ね、終わるとコンソールのアドレスを教えてくれます。",
+        a: "BMO の APT リポジトリを追加し、bmo パッケージを入れて bmo install --nightly を実行してください。4 行のコマンドは「はじめる」にあります。ガイド付きインストールが、どのインストールにするか、チャットボットのトークンやコンソールの名前とパスワードのような、あなたしか知らないことだけを尋ね、終わるとコンソールのアドレスを教えてくれます。Claude Code か Codex にインストールガイドのアドレスを渡して、すべて任せることもできます。",
       },
       {
         q: "初めてログインすると何が出ますか？",
@@ -131,11 +131,11 @@ export const FAQ: Record<Locale, FaqWords> = {
       },
       {
         q: "跑起来需要什么？",
-        a: "一台 64 位 Linux 机器（x86-64 或 ARM）和一个普通用户账号。所有服务都从源码构建，安装指南按 Debian 和 Ubuntu 系写成。想在一台电脑上跑，可以用 All-in-One 桌面应用：16 GB 内存、60 GB 磁盘的 Linux，或装了 WSL 2 的 Windows。",
+        a: "一台带 systemd 的 64 位 x86 Debian 或 Ubuntu 机器、一个能用 sudo 的普通用户账号和 20 GB 磁盘。所有单元都以构建好的形式从软件包服务器获取，那台机器上不编译任何东西。想在一台电脑上跑，可以用 All-in-One 桌面应用：16 GB 内存、60 GB 磁盘的 Linux，或装了 WSL 2 的 Windows。",
       },
       {
         q: "怎么安装？",
-        a: "把安装指南的地址交给那台机器上的 Claude Code 或 Codex。它会问你要哪种安装，只问只有你知道的东西，比如聊天机器人的令牌、控制台的用户名和密码，装好后告诉你控制台的地址。",
+        a: "添加 BMO 的 APT 软件源，安装 bmo 软件包，然后运行 bmo install --nightly，这四行命令在“开始使用”里。引导式安装会问你要哪种安装，只问只有你知道的东西，比如聊天机器人的令牌、控制台的用户名和密码，装好后告诉你控制台的地址。也可以把安装指南的地址交给 Claude Code 或 Codex，全部交给它来做。",
       },
       {
         q: "第一次登录会看到什么？",
