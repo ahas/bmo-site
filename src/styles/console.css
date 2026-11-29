@@ -1,8 +1,7 @@
 /* The console as the home page draws it: its shell, its parts and its motion, in its own tokens (`.ui-console`, set at
    the top of global.css). A drawn screen is laid out on a canvas of the console's own size (1440 by 900 in the hero,
-   1280 by 800 or 1024 by 720 in the story and the figures, 768 by 720 for the story on a tablet, 390 wide on a phone)
-   and scaled to the room the page gives it, so it keeps the console's measures: 48px bars, a 272px sidebar, a 320px
-   TODO panel, 14px and 16px type. The
+   1280 by 800 or 1024 by 720 in the story and the figures, 390 wide on a phone) and scaled to the room the page gives
+   it, so it keeps the console's measures: 48px bars, a 272px sidebar, a 320px TODO panel, 14px and 16px type. The
    canvas answers to its own width as the console answers to the window's: the TODO panel stands as a pane from 1280,
    as a drawer below; the sidebar stands from 1024; below 768 the phone's bar stands in its place. */
 
@@ -64,9 +63,7 @@
   box-sizing: border-box;
 }
 
-/* The browser's own room round a paragraph, a heading, a list and a table is taken away, at no more weight than one
-   class, so a part's own class always sets its room. */
-.ui-console :where(p, h3, h4, ul, ol, table) {
+.ui-console :is(p, h3, h4, ul, ol, table) {
   margin: 0;
   padding: 0;
 }
@@ -1506,12 +1503,10 @@
 }
 
 /* The rolling digit: the changed figure turns over in a one-character window, the new one in from below on the way up. */
-/* The window is clipped rather than hidden, so it keeps its digits' own baseline beside the words of its line, in a
-   flex row as in a line of text. */
 .rw {
   display: inline-grid;
   height: 1lh;
-  overflow: clip;
+  overflow: hidden;
   vertical-align: bottom;
 }
 

@@ -70,8 +70,9 @@ const text = (spec: Cy, c = 0): string => {
 };
 const cy = (spec: Cy) => JSON.stringify(spec);
 
-const FILED: RoundChips = { context: 18, brain: 3, tools: 2, judged: true, tokens: "3.6K", records: 1 };
-const SHIPPED: RoundChips = { context: 21, brain: 1, tools: 1, judged: true, tokens: "1.9K" };
+// How full the session stands climbs down the conversation, a few points a round.
+const filedChips = (d: number): RoundChips => ({ context: 18 + 5 * (d + 3), brain: 3, tools: 2, judged: true, tokens: "3.6K", records: 1 });
+const shippedChips = (d: number): RoundChips => ({ context: 20 + 5 * (d + 3), brain: 1, tools: 1, judged: true, tokens: "1.9K" });
 
 // The conversation: three turns before this one, enough to fill the room's column at every tick, then this turn's.
 const turn = (d: number, shown: Record<number, 0 | 1> | null, at: Record<"req" | "filed" | "shipped", number>): RoomLine[] => {
@@ -96,9 +97,9 @@ const turn = (d: number, shown: Record<number, 0 | 1> | null, at: Record<"req" |
     },
     // The answer that files the item ends the round the owner's message opened: its record holds what it read from the
     // brain, its two calls and its verdicts, and it wrote down one TODO row.
-    { kind: "msg", text: text(filed), meta: text(filedMeta), took, chips: FILED, cy: { text: cy(filed), meta: cy(filedMeta) }, attrs: part(at.filed, "rise") },
+    { kind: "msg", text: text(filed), meta: text(filedMeta), took, chips: filedChips(d), cy: { text: cy(filed), meta: cy(filedMeta) }, attrs: part(at.filed, "rise") },
     // The line saying what went live ends a round BMO opened itself on the deploy, so no wait is measured for it.
-    { kind: "msg", text: text(shipped), meta: text(shippedMeta), chips: SHIPPED, cy: { text: cy(shipped), meta: cy(shippedMeta) }, attrs: part(at.shipped, "rise") },
+    { kind: "msg", text: text(shipped), meta: text(shippedMeta), chips: shippedChips(d), cy: { text: cy(shipped), meta: cy(shippedMeta) }, attrs: part(at.shipped, "rise") },
   ];
 };
 // The turn under way stands where its answer will, under the owner's message that opened it.
