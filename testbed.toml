@@ -11,8 +11,10 @@ files = ["tests/**/*.test.ts"]
 setup = ["bun install --frozen-lockfile", "bun run build"]
 
 [check]
-# The sweep that holds every tracked file of a public repository free of personal data.
-quick = ["personal-data"]
+# The sweeps: every tracked file of a public repository held free of personal data, and the code held to its ledger.
+quick = ["personal-data", "language"]
+# The site is read in several languages: the repositories' and the product shots' words in each, and test input.
+language_ledger = "docs/language-ledger.json"
 
 # The types of the pages and scripts.
 [[check.step]]

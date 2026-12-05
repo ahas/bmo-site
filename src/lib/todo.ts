@@ -3,8 +3,9 @@ import { valueAt } from "./live";
 import type { Track, timeline } from "./live";
 
 // The TODO panel over a timeline: from each item's state at each tick, where it stands in the panel and what each tab
-// counts. The panel lists its items in three sections as the console does: 결재 대기, then 대기열 (what deploys, then
-// what runs, then what waits), then 완료 (the last done first); a section with nothing awaiting approval says so.
+// counts. The panel lists its items in three sections as the console does: awaiting approval, then the queue (what
+// deploys, then what runs, then what waits), then done (the last done first); a section with nothing awaiting approval
+// says so.
 
 export type TodoState = "waiting" | "running" | "pending" | "deploy" | "deploying" | "done";
 
