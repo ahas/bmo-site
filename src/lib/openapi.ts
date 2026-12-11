@@ -1,6 +1,7 @@
 import SwaggerParser from "@apidevtools/swagger-parser";
 import { Marked } from "marked";
 
+import { required } from "./openapi-field";
 import { REPOSITORY_GROUPS } from "./repositories";
 
 import type { Repository } from "./repositories";
@@ -302,9 +303,9 @@ async function read(repository: Repository, raw: Json): Promise<ApiUnit> {
   return {
     repository,
     slug: repository.name,
-    title: text(info.title) ?? repository.name,
-    version: String(info.version ?? ""),
-    openapi: String(document.openapi ?? ""),
+    title: undashed(required(repository.name, "info.title", info.title)),
+    version: required(repository.name, "info.version", info.version),
+    openapi: required(repository.name, "openapi", document.openapi),
     description: text(info.description),
     servers: (Array.isArray(document.servers) ? (document.servers as Json[]) : []).map((server) => ({ url: String(server.url), description: text(server.description) })),
     security: Object.entries((components.securitySchemes ?? {}) as Record<string, Json>).map(([name, scheme]) => ({ name, text: securityText(scheme) })),

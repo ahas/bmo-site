@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { LOCALES, messagesFor } from "../src/i18n";
+import { ICON_PATHS } from "../src/lib/icons";
 import { CONSOLE } from "../src/i18n/console";
 import { FAQ } from "../src/i18n/faq";
 
@@ -40,6 +41,10 @@ describe("the messages", () => {
         expect(step.note.trim().length).toBeGreaterThan(0);
         expect(step.id).toBe(english.how.steps[index]!.id);
       }
+    });
+
+    test(`${code} names a drawn icon on every feature and every new thing`, () => {
+      for (const item of [...messages.features.items, ...messages.whatsNew.items]) expect(Object.keys(ICON_PATHS)).toContain(item.icon);
     });
 
     test(`${code} marks a word its own title holds`, () => {

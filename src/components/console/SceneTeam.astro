@@ -93,7 +93,7 @@ const rooms: RoomEntry[] = [
 ];
 const ring = line.part({ a: { 0: "off", 5: "on" } }).attrs;
 const agents: AgentEntry[] = [
-  { name: "bmo", letter: "B", fill: "orange" },
+  { name: "bmo", letter: "B", fill: "orange", busy: { "data-st": "off" } },
   { name: "coder-01", letter: "C", fill: "violet", busy: ring },
   { name: "coder-02", letter: "C", fill: "violet", busy: ring },
   { name: "coder-03", letter: "C", fill: "violet", busy: ring },

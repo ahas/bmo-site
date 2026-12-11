@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 import { chromium } from "playwright-core";
 
+import { required } from "../src/lib/openapi-field";
 import { REPOSITORY_GROUPS } from "../src/lib/repositories";
 import { DIST, serveDist } from "./serve";
 
@@ -98,6 +99,23 @@ describe("the API reference", () => {
     expect(files).toEqual(SNAPSHOT.units.map((unit) => unit.name).sort());
     for (const name of files) expect(PUBLIC.has(name)).toBe(true);
     expect(files.length).toBeGreaterThan(20);
+  });
+
+  test("every unit's document names the title, the version and the OpenAPI version the page prints", () => {
+    for (const unit of SNAPSHOT.units) {
+      const document = JSON.parse(readFileSync(join(ROOT, `src/data/openapi/${unit.name}.json`), "utf8")) as { openapi?: unknown; info?: { title?: unknown; version?: unknown } };
+
+      expect([unit.name, required(unit.name, "info.title", document.info?.title).length > 0]).toEqual([unit.name, true]);
+      expect([unit.name, required(unit.name, "info.version", document.info?.version).length > 0]).toEqual([unit.name, true]);
+      expect([unit.name, required(unit.name, "openapi", document.openapi).length > 0]).toEqual([unit.name, true]);
+    }
+  });
+
+  test("a document without a required field fails the build naming the unit and the field", () => {
+    expect(required("bmo-x", "info.title", "X")).toBe("X");
+    expect(() => required("bmo-x", "info.title", undefined)).toThrow("bmo-x: its OpenAPI document names no info.title");
+    expect(() => required("bmo-x", "info.version", "  ")).toThrow("bmo-x: its OpenAPI document names no info.version");
+    expect(() => required("bmo-x", "openapi", 3)).toThrow("bmo-x: its OpenAPI document names no openapi");
   });
 
   for (const locale of LOCALES) {

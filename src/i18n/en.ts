@@ -1,4 +1,12 @@
 // The English words of the site. ko.ts holds the same shape in Korean.
+import type { IconName } from "../lib/icons";
+
+interface IconItem {
+  icon: IconName;
+  title: string;
+  body: string;
+}
+
 export const en = {
   htmlLang: "en",
   path: "/",
@@ -61,7 +69,7 @@ export const en = {
       { icon: "note", title: "Notes, organised", body: "Folders, bookmarks on a folder, a note or a single line, comment threads pinned to words, and the Agent beside each note, answered by your own account's note assistant." },
       { icon: "cloud", title: "Documents on SharePoint", body: "A company or a unit chooses where its people's archive documents are kept: on the BMO server, or in a SharePoint library." },
       { icon: "app", title: "The All-in-One desktop app", body: "BMO itself on your own PC. It installs the personal edition of BMO, runs it there and opens the console in a window. Works on Linux, or on Windows with WSL 2." },
-    ],
+    ] as IconItem[],
     screen: {
       title: "Settings that flow down.",
       caption: "A team under its company and division: the apps it switches on or off, and the one its division locked for it.",
@@ -119,7 +127,7 @@ export const en = {
       { icon: "desk", title: "Your desk in one console", body: "Notes, calendar, drive, mail, remote terminals and desktops, and a video theater. Each is its own service with its own screen." },
       { icon: "voice", title: "A voice and a face", body: "Trained voices read answers and briefings aloud, and a face on a small screen shows how BMO is doing." },
       { icon: "gpu", title: "Your GPUs, shared", body: "The card arbiter lets engines take turns on your GPU nodes, for local text, vision and speech." },
-    ],
+    ] as IconItem[],
   },
   screens: {
     title: "One console for all of it",

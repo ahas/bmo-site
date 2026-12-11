@@ -33,9 +33,9 @@ const ROLES = [
 ];
 const job = line ? line.part({ t: { 0: "#1290 · Claude Code · opus", [movedAt]: "#1290 · Codex · gpt-5.6" } }) : { attrs: {}, text: "#1290 · Codex · gpt-5.6" };
 const AGENTS = [
-  { name: "coder-01", job: "#1288 · Claude Code · opus", road: "Claude Code · opus" },
-  { name: "coder-02", job: "", road: "Claude Code · opus" },
-  { name: "coder-03", job: "", road: "qwen3.8-flash" },
+  { name: "coder-01", job: "#1288 · Claude Code · opus", road: "Claude Code · opus", role: "coder" },
+  { name: "coder-02", job: "", road: "Claude Code · opus", role: "coder" },
+  { name: "coder-03", job: "", road: "qwen3.8-flash", role: "coder" },
   { name: "seeker-01", job: "", road: "OpenRouter · openai/gpt-5.6", role: "seeker" },
 ];
 ---
@@ -107,7 +107,7 @@ const AGENTS = [
                   </span>
                 ) : null}
               </td>
-              <td class="mono">{agent.role ?? "coder"}</td>
+              <td class="mono">{agent.role}</td>
               <td>{agent.road}</td>
               <td class="wide-only">{agent.job || agent.name === "coder-02" ? 1 : 0}</td>
               <td class="wide-only">

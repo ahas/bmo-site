@@ -30,7 +30,7 @@ export interface AgentEntry {
   letter: string;
   fill: RoomEntry["fill"];
   /** The attributes of the busy ring's state, `data-st` on or off. */
-  busy?: Record<string, string>;
+  busy: Record<string, string>;
 }
 
 interface Props {
@@ -121,7 +121,7 @@ const fills = (fill: RoomEntry["fill"]) => `--av: var(--ui-avatar-${fill})`;
           {
             agents.map((agent) => (
               <div class="sb-row">
-                <span class="busy" {...(agent.busy ?? { "data-st": "off" })}>
+                <span class="busy" {...agent.busy}>
                   <span class="av" style={fills(agent.fill)}>{agent.letter}</span>
                   <Sym name="progress-activity" size={32} class="ring spin" />
                 </span>

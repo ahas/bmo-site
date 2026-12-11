@@ -48,7 +48,7 @@ const todo = todoParts(line, [
       { key: "personal", name: "BMO", letter: "B", fill: "orange" },
       { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
     ]}
-    agents={[{ name: "bmo", letter: "B", fill: "orange" }]}
+    agents={[{ name: "bmo", letter: "B", fill: "orange", busy: { "data-st": "off" } }]}
   >
     <Fragment slot="page">
       <header class="tb"><span class="ph-only"><Sym name="menu" /></span><Sym name="corporate-fare" /><span class="tb-name">{ui.screens.org}</span></header>
