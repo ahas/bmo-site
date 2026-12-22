@@ -4,6 +4,7 @@ import Shell from "./Shell.astro";
 import Sym from "./Sym.astro";
 import TodoPanel from "./TodoPanel.astro";
 import { CONSOLE } from "../../i18n/console";
+import { supervisorAgent } from "../../lib/scene";
 import { rest, ticksAttr, timeline } from "../../lib/live";
 import { todoParts } from "../../lib/todo";
 
@@ -48,7 +49,7 @@ const todo = todoParts(line, [
       { key: "personal", name: "BMO", letter: "B", fill: "orange" },
       { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
     ]}
-    agents={[{ name: "bmo", letter: "B", fill: "orange", busy: { "data-st": "off" } }]}
+    agents={[supervisorAgent({ "data-st": "off" })]}
   >
     <Fragment slot="page">
       <header class="tb"><span class="ph-only"><Sym name="menu" /></span><Sym name="corporate-fare" /><span class="tb-name">{ui.screens.org}</span></header>

@@ -1,6 +1,7 @@
 ---
 import Sym from "./Sym.astro";
 import { CONSOLE } from "../../i18n/console";
+import { fill } from "../../i18n";
 import { rest } from "../../lib/live";
 
 import type { Locale } from "../../i18n";
@@ -79,7 +80,7 @@ const clock = clockFrom === undefined ? {} : { "data-clock": JSON.stringify({ fr
             <span class:list={["tc-res", line.call.result.attrs.class]} {...rest(line.call.result.attrs)}>
               <span class="r-run">
                 <Sym name="progress-activity" size={16} class="spin" />
-                {ui.log.running.replace("{time}", "")}
+                {fill(ui.log.running, { time: "" })}
               </span>
               <span class="r-ok">
                 <Sym name="check-circle-outline" size={16} />

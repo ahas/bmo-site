@@ -2,6 +2,7 @@
 import Logo from "../Logo.astro";
 import Sym from "./Sym.astro";
 import { CONSOLE } from "../../i18n/console";
+import { cy, rest } from "../../lib/live";
 
 import type { Locale } from "../../i18n";
 
@@ -72,9 +73,7 @@ interface Props {
 const { locale, room, lines, usage, typing, todoCount } = Astro.props;
 const words = CONSOLE[locale];
 const ui = words.ui;
-const cy = (value: string | undefined) => (value ? { "data-cy": value } : {});
 // A live part's attributes without its classes, which the element merges with its own.
-const rest = (attrs: Record<string, string> = {}) => Object.fromEntries(Object.entries(attrs).filter(([name]) => name !== "class"));
 // Whether a message joins the run of the message before it: the same side, no date mark or running turn between, and
 // sent within ten minutes of it. Whether it is the run's last is the stylesheet's, read off the rows standing after it.
 const minutes = (meta: string | undefined) => {

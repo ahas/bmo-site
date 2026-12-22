@@ -5,11 +5,12 @@ import RunLog from "./RunLog.astro";
 import Shell from "./Shell.astro";
 import Sym from "./Sym.astro";
 import { CONSOLE } from "../../i18n/console";
+import { fill } from "../../i18n";
 import { rest, ticksAttr, timeline } from "../../lib/live";
+import { coderAgent, done, logParts, sidebarRooms, supervisorAgent } from "../../lib/scene";
 
 import type { Locale } from "../../i18n";
 import type { LogLine } from "./RunLog.astro";
-import type { RoomEntry } from "./Shell.astro";
 
 // The story's third scene: the agency's agents at two in the morning. The title bar's usage figures show the Claude
 // Code login in use running down to its limit, then the next login taking over and running down too; a login is used
@@ -39,16 +40,14 @@ const session = line.part(
   },
   "roll",
 );
-const shown = (from: number, to?: number) => line.part({ s: to === undefined ? { 0: 0, [from]: 1 } : { 0: 0, [from]: 1, [to]: 0 } }, "rise").attrs;
-const result = (run: number, ok: number) => line.part({ a: { 0: "run", [run]: "run", [ok]: "ok" } }).attrs;
-const done = (seconds: number) => `${ui.log.done} · ${ui.duration.s.replace("{s}", String(seconds))}`;
+const { shown, result } = logParts(line);
 const CHECKOUT = "coder-02@bmo-note ~/bmo-note";
 const lines: LogLine[] = [
   { kind: "start", time: "01:31", body: words.limits.started },
   {
     kind: "tool",
     time: "01:47",
-    call: { describe: words.job.describe[0]!, tool: "Edit", output: ["client/app/editor/paste.ts"], result: { attrs: { "data-st": "ok" }, done: done(1) } },
+    call: { describe: words.job.describe[0]!, tool: "Edit", output: ["client/app/editor/paste.ts"], result: { attrs: { "data-st": "ok" }, done: done(locale, 1) } },
   },
   { kind: "note", time: "02:14", body: words.limits.moved, attrs: shown(MOVED) },
   { kind: "context", time: "02:14", body: words.limits.handoff, attrs: shown(7) },
@@ -56,26 +55,22 @@ const lines: LogLine[] = [
     kind: "tool",
     time: "02:15",
     attrs: shown(8, 10),
-    call: { describe: words.job.describe[1]!, tool: "Bash", checkout: CHECKOUT, command: "bun test paste-keeps-lines.test.ts", output: [words.lesson.passed], result: { attrs: result(8, 9), done: done(6) } },
+    call: { describe: words.job.describe[1]!, tool: "Bash", checkout: CHECKOUT, command: "bun test paste-keeps-lines.test.ts", output: [words.lesson.passed], result: { attrs: result(8, 9), done: done(locale, 6) } },
   },
   {
     kind: "tool",
     time: "02:16",
     attrs: shown(10, 12),
-    call: { describe: words.job.describe[2]!, tool: "Bash", checkout: CHECKOUT, command: "bun run check", output: ["0 errors · 0 warnings"], result: { attrs: result(10, 11), done: done(41) } },
+    call: { describe: words.job.describe[2]!, tool: "Bash", checkout: CHECKOUT, command: "bun run check", output: ["0 errors · 0 warnings"], result: { attrs: result(10, 11), done: done(locale, 41) } },
   },
   {
     kind: "tool",
     time: "02:18",
     attrs: shown(12),
-    call: { describe: words.job.describe[2]!, tool: "Bash", checkout: CHECKOUT, command: "bmo check", output: ["quick ok · typecheck ok · touched tests ok"], result: { attrs: result(12, 13), done: done(57) } },
+    call: { describe: words.job.describe[2]!, tool: "Bash", checkout: CHECKOUT, command: "bmo check", output: ["quick ok · typecheck ok · touched tests ok"], result: { attrs: result(12, 13), done: done(locale, 57) } },
   },
 ];
-const rooms: RoomEntry[] = [
-  { key: "personal", name: "BMO", letter: "B", fill: "orange" },
-  { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1 },
-  { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
-];
+const rooms = sidebarRooms(locale).slice(0, 3);
 ---
 
 <Canvas label={label} class="scene" attrs={{ "data-live": "step", "data-ticks": ticksAttr(TIMES), "data-hold": "4000" }}>
@@ -84,9 +79,9 @@ const rooms: RoomEntry[] = [
     on="agency"
     rooms={rooms}
     agents={[
-      { name: "bmo", letter: "B", fill: "orange", busy: { "data-st": "off" } },
-      { name: "coder-01", letter: "C", fill: "violet", busy: { "data-st": "on" } },
-      { name: "coder-02", letter: "C", fill: "violet", busy: { "data-st": "on" } },
+      supervisorAgent({ "data-st": "off" }),
+      coderAgent("coder-01", { "data-st": "on" }),
+      coderAgent("coder-02", { "data-st": "on" }),
     ]}
   >
     <Fragment slot="page">
@@ -106,7 +101,7 @@ const rooms: RoomEntry[] = [
       <Agents locale={locale} state="agents" line={line} movedAt={MOVED} />
     </Fragment>
     <Fragment slot="panel">
-      <RunLog locale={locale} agent="coder-02" uptime={ui.log.uptime.replace("{time}", "43:12")} clockFrom={2592} lines={lines} />
+      <RunLog locale={locale} agent="coder-02" uptime={fill(ui.log.uptime, { time: "43:12" })} clockFrom={2592} lines={lines} />
     </Fragment>
   </Shell>
 </Canvas>

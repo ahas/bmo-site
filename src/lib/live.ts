@@ -67,9 +67,9 @@ export function ticksAttr(times: number[]): string {
   return times.map((time) => Math.round(time)).join(",");
 }
 
-/** Words with `{name}` places filled. */
-export function fill(words: string, values: Record<string, string | number>): string {
-  return words.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
+/** The attribute naming the words the hero's script writes into an element, where it writes any. */
+export function cy(spec: string | undefined): Record<string, string> {
+  return spec ? { "data-cy": spec } : {};
 }
 
 /** A live part's attributes without its classes, for an element that merges them with its own. */

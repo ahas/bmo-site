@@ -317,8 +317,3 @@ export const DOCS: Record<Locale, DocsWords> = {
     },
   },
 };
-
-/** A phrase with its {name} slots filled. */
-export function fill(phrase: string, values: Record<string, string | number>): string {
-  return phrase.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}

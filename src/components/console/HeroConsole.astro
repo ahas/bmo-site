@@ -5,7 +5,9 @@ import Shell from "./Shell.astro";
 import Sym from "./Sym.astro";
 import TodoPanel from "./TodoPanel.astro";
 import { CONSOLE } from "../../i18n/console";
-import { fill, ticksAttr, timeline } from "../../lib/live";
+import { fill } from "../../i18n";
+import { ticksAttr, timeline } from "../../lib/live";
+import { coderAgent, supervisorAgent } from "../../lib/scene";
 import { todoParts } from "../../lib/todo";
 
 import type { Locale } from "../../i18n";
@@ -153,10 +155,10 @@ const rooms: RoomEntry[] = [
 ];
 const busy = (track: Record<number, string>, name: string) => ({ ...line.part({ a: track }).attrs, "data-coder": name });
 const agents: AgentEntry[] = [
-  { name: "bmo", letter: "B", fill: "orange", busy: line.part({ a: { 0: "off", 2: "on", 4: "off" } }).attrs },
-  { name: "coder-01", letter: "C", fill: "violet", busy: busy({ 0: "on", 7: "off" }, "coder-01") },
-  { name: "coder-02", letter: "C", fill: "violet", busy: busy({ 0: "off", 5: "on" }, "coder-02") },
-  { name: "coder-03", letter: "C", fill: "violet", busy: busy({ 0: "off" }, "coder-03") },
+  supervisorAgent(line.part({ a: { 0: "off", 2: "on", 4: "off" } }).attrs),
+  coderAgent("coder-01", busy({ 0: "on", 7: "off" }, "coder-01")),
+  coderAgent("coder-02", busy({ 0: "off", 5: "on" }, "coder-02")),
+  coderAgent("coder-03", busy({ 0: "off" }, "coder-03")),
 ];
 const mark = line.part({ a: { 0: "none", 7: "run", 9: "none" } }, "dmark");
 const unit: Cy = { f: "unit", d: -2 };

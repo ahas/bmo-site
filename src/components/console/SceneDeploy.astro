@@ -6,13 +6,15 @@ import Shell from "./Shell.astro";
 import Sym from "./Sym.astro";
 import TodoPanel from "./TodoPanel.astro";
 import { CONSOLE } from "../../i18n/console";
-import { fill, ticksAttr, timeline } from "../../lib/live";
+import { fill } from "../../i18n";
+import { ticksAttr, timeline } from "../../lib/live";
+import { coderAgent, day, sidebarRooms, supervisorAgent } from "../../lib/scene";
 import { todoParts } from "../../lib/todo";
 
 import type { Locale } from "../../i18n";
 import type { StageKey } from "./DeployPopover.astro";
 import type { RoomLine } from "./RoomPage.astro";
-import type { AgentEntry, RoomEntry } from "./Shell.astro";
+import type { AgentEntry } from "./Shell.astro";
 import type { Track } from "../../lib/live";
 
 // The story's last scene: the owner's room at the hourly flush of the deploy queue, the title bar's deploy mark pressed
@@ -82,7 +84,7 @@ const journal = [
   line.part({ t: { 0: "", 10: "bmo-note.service: Failed with result 'exit-code'.", 12: "Started bmo-note.service.", 15: "" } }),
 ];
 const lines: RoomLine[] = [
-  { kind: "date", text: new Intl.DateTimeFormat(locale === "zh" ? "zh-Hans" : locale, { year: "numeric", month: "long", day: "numeric", weekday: "short", timeZone: "UTC" }).format(new Date("2026-11-27")) },
+  { kind: "date", text: day(locale, "2026-11-27") },
   { kind: "msg", mine: true, text: words.deploy.request, meta: "02:31" },
   // The answer to the owner ends his round and files the item; the lines after it end rounds BMO opened itself, on the
   // job's close, the failed health check and the deploy, so no wait is measured for them.
@@ -99,17 +101,12 @@ const todo = todoParts(line, [
   { n: 1284, title: words.night.titles[1304]!, area: "web", state: { 0: "done" } },
   { n: 1281, title: words.night.titles[1303]!, area: "note", state: { 0: "done" } },
 ]);
-const rooms: RoomEntry[] = [
-  { key: "personal", name: "BMO", letter: "B", fill: "orange" },
-  { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1 },
-  { key: "family", name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
-  { key: "study", name: words.rooms.study, letter: [...words.rooms.study][0]!, fill: "violet" },
-];
+const rooms = sidebarRooms(locale);
 const agents: AgentEntry[] = [
-  { name: "bmo", letter: "B", fill: "orange", busy: { "data-st": "off" } },
-  { name: "coder-01", letter: "C", fill: "violet", busy: { "data-st": "on" } },
-  { name: "coder-02", letter: "C", fill: "violet", busy: line.part({ a: { 0: "off", 12: "on", 14: "off" } }).attrs },
-  { name: "coder-03", letter: "C", fill: "violet", busy: { "data-st": "off" } },
+  supervisorAgent({ "data-st": "off" }),
+  coderAgent("coder-01", { "data-st": "on" }),
+  coderAgent("coder-02", line.part({ a: { 0: "off", 12: "on", 14: "off" } }).attrs),
+  coderAgent("coder-03", { "data-st": "off" }),
 ];
 ---
 

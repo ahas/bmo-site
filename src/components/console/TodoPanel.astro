@@ -2,6 +2,7 @@
 import Badge from "./Badge.astro";
 import Sym from "./Sym.astro";
 import { CONSOLE } from "../../i18n/console";
+import { cy } from "../../lib/live";
 
 import type { Locale } from "../../i18n";
 import type { todoParts } from "../../lib/todo";
@@ -18,7 +19,6 @@ interface Props {
 const { locale, parts } = Astro.props;
 const ui = CONSOLE[locale].ui;
 const t = ui.todo;
-const cy = (value: string | undefined) => (value ? { "data-cy": value } : {});
 ---
 
 <div class="todo-head">

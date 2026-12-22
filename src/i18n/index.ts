@@ -29,3 +29,8 @@ export function messagesFor(locale: Locale): Messages {
 export function localePaths(): { params: { locale: string | undefined }; props: { locale: Locale } }[] {
   return LOCALES.map(({ code }) => ({ params: { locale: code === "en" ? undefined : code }, props: { locale: code } }));
 }
+
+/** Words with their `{name}` places filled. */
+export function fill(words: string, values: Record<string, string | number>): string {
+  return words.replace(/\{(\w+)\}/g, (place, name: string) => (name in values ? String(values[name]) : place));
+}

@@ -2,6 +2,7 @@
 import Difference from "./Difference.astro";
 import Faq from "./Faq.astro";
 import GetStarted from "./GetStarted.astro";
+import GithubMark from "./GithubMark.astro";
 import Icon from "./Icon.astro";
 import LiveScript from "./LiveScript.astro";
 import Story from "./Story.astro";
@@ -9,7 +10,7 @@ import Screen from "./console/Screen.astro";
 import Piece from "./console/Piece.astro";
 import HeroConsole from "./console/HeroConsole.astro";
 import Org from "./console/Org.astro";
-import { messagesFor } from "../i18n";
+import { fill, messagesFor } from "../i18n";
 import { PRERELEASE_CHANNELS, currentRelease, megabytes } from "../lib/release";
 import { REPOSITORY_GROUPS } from "../lib/repositories";
 import { DESKTOP_DOC_URL, UMBRELLA_URL, repositoryUrl } from "../lib/site";
@@ -35,14 +36,14 @@ const buttons = (app: ReleaseApp | undefined): { file: ReleaseFile; label: strin
 const prereleases = PRERELEASE_CHANNELS.flatMap((channel) => {
   const build = release?.[channel];
 
-  return build ? [{ build, line: t.download[channel].replace("{version}", build.version) }] : [];
+  return build ? [{ build, line: fill(t.download[channel], { version: build.version }) }] : [];
 });
 // The two desktop apps, each with the files of the release and of each build ahead of it.
 const apps = [
   { key: "remote", words: t.download.apps.remote, files: buttons(release ?? undefined), builds: prereleases.map(({ build, line }) => ({ line, files: buttons(build) })) },
   { key: "all-in-one", words: t.download.apps.allInOne, files: buttons(release?.allInOne), builds: prereleases.map(({ build, line }) => ({ line, files: buttons(build.allInOne) })) },
 ];
-const versionLine = release ? t.download.version.replace("{version}", release.version).replace("{date}", released) : "";
+const versionLine = release ? fill(t.download.version, { version: release.version, date: released }) : "";
 // The comparison's footnotes, numbered in the order their marks stand in the table.
 const notes = ROWS.flatMap((row) => PRODUCTS.filter((product) => row.others[product] === "partial").map((product) => ({ key: `${row.capability}.${product}` as keyof typeof t.compare.notes })));
 const noteNumber = (key: string): number => notes.findIndex((note) => note.key === key) + 1;
@@ -97,7 +98,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "" } as const;
           <span>{t.hero.download}</span>
         </a>
         <a class="button button-ghost" href={UMBRELLA_URL}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2c-3.2.69-3.88-1.37-3.88-1.37-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.27-5.24-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.18a10.96 10.96 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.57.23 2.73.11 3.02.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
+          <GithubMark size={18} />
           <span>{t.hero.source}</span>
         </a>
       </div>
