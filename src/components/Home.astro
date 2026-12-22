@@ -35,12 +35,12 @@ const buttons = (app: ReleaseApp | undefined): { file: ReleaseFile; label: strin
 const prereleases = PRERELEASE_CHANNELS.flatMap((channel) => {
   const build = release?.[channel];
 
-  return build ? [{ channel, build, line: t.download[channel].replace("{version}", build.version) }] : [];
+  return build ? [{ build, line: t.download[channel].replace("{version}", build.version) }] : [];
 });
 // The two desktop apps, each with the files of the release and of each build ahead of it.
 const apps = [
-  { key: "remote", words: t.download.apps.remote, files: buttons(release ?? undefined), builds: prereleases.map(({ channel, build, line }) => ({ channel, line, files: buttons(build) })) },
-  { key: "all-in-one", words: t.download.apps.allInOne, files: buttons(release?.allInOne), builds: prereleases.map(({ channel, build, line }) => ({ channel, line, files: buttons(build.allInOne) })) },
+  { key: "remote", words: t.download.apps.remote, files: buttons(release ?? undefined), builds: prereleases.map(({ build, line }) => ({ line, files: buttons(build) })) },
+  { key: "all-in-one", words: t.download.apps.allInOne, files: buttons(release?.allInOne), builds: prereleases.map(({ build, line }) => ({ line, files: buttons(build.allInOne) })) },
 ];
 const versionLine = release ? t.download.version.replace("{version}", release.version).replace("{date}", released) : "";
 // The comparison's footnotes, numbered in the order their marks stand in the table.
@@ -276,7 +276,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "" } as const;
       <h2 id="download-title" class="display">{t.download.title}</h2>
       <p>{t.download.sub}</p>
       {release ? <p class="release-line">{versionLine}</p> : <p class="release-missing">{t.download.unavailable}</p>}
-      {prereleases.map(({ channel, line }) => <p class="release-prerelease">{line}</p>)}
+      {prereleases.map(({ line }) => <p class="release-prerelease">{line}</p>)}
       <p class="download-note">{t.download.note}</p>
       <a class="text-link" href={DESKTOP_DOC_URL}>{t.download.docs} →</a>
     </div>
