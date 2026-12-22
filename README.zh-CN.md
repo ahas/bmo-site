@@ -2,7 +2,7 @@
 
 # bmo-site
 
-BMO 项目的网站，地址为 https://bmo.ahas.io。一个落地页提供英文（`/`）、韩文（`/ko/`）、日文（`/ja/`）和简体中文（`/zh/`）版本，介绍产品、说明 BMO 的不同之处、一步步展示聊天室里的一个请求如何变成一次发布、展示在页面中绘制的控制台界面、与同样把工作从聊天推向结果的其他智能体产品作比较、说明这个版本新增的内容，提供两个桌面应用的下载，并列出公开仓库。页面默认使用深色主题，访客的系统要求浅色时则显示浅色。这是用 [Astro](https://astro.build) 构建的静态网站：服务器上不运行任何东西，也不向浏览器发送框架。字体（Mona Sans、JetBrains Mono，以及用于韩文、日文和中文的 Noto Sans）来自 npm 包，由构建从网站自身提供。页面附带的小脚本是内联的、可有可无：只在读者允许时添加动效，页面的每个部分没有它也都完整呈现。
+BMO 项目的网站，地址为 https://bmo.ahas.io。一个落地页提供英文（`/`）、韩文（`/ko/`）、日文（`/ja/`）和简体中文（`/zh/`）版本，介绍产品、说明 BMO 的不同之处、只有运行中的系统才能带来的四件事（不停工的团队、不断积累的记忆、用到底的订阅、不搞坏东西的部署）、展示在页面中绘制的控制台界面、与同样把工作从聊天推向结果的其他智能体产品作比较、说明这个版本新增的内容，提供两个桌面应用的下载，并列出公开仓库。页面默认使用深色主题，访客的系统要求浅色时则显示浅色。这是用 [Astro](https://astro.build) 构建的静态网站：服务器上不运行任何东西，也不向浏览器发送框架。字体（Mona Sans、JetBrains Mono，以及用于韩文、日文和中文的 Noto Sans）来自 npm 包，由构建从网站自身提供。页面附带的小脚本是内联的、可有可无：只在读者允许时添加动效，页面的每个部分没有它也都完整呈现。
 
 ## 构建与预览
 
@@ -13,9 +13,9 @@ bun run preview    # serves dist/ at http://localhost:4321
 bun run dev        # the development server with reload
 ```
 
-下载区提供两个桌面应用：打开你已在运行的 BMO 服务器的远程控制器，以及在你的电脑上安装并运行 BMO 本身的 All-in-One。两者都在构建时从 jake 最新 GitHub 发布中的 `release.json`，即 `src/lib/release.ts` 指定的地址读取：远程控制器的文件在 `files` 下，All-in-One 的文件在 `allInOne.files` 下，如有每夜版，其文件在 `nightly` 下。远程控制器会在首次启动时询问各自 BMO 服务器的地址，因此同一套安装程序适用于所有部署。在发布上线之前，这个地址返回 404，下载区会说明暂时还没有可下载的版本，并链接到发布说明。站点由 testbed 部署（见下文「部署」）。
+下载区提供两个桌面应用：打开你已在运行的 BMO 服务器的远程控制器，以及在你的电脑上安装并运行 BMO 本身的 All-in-One。两者都在构建时从 jake 最新 GitHub 发布中的 `release.json`，即 `src/lib/release.ts` 指定的地址读取：远程控制器的文件在 `files` 下，All-in-One 的文件在 `allInOne.files` 下，如发布了领先于正式版的构建，则在 `preview`（最新的 alpha、beta 或发布候选）和 `nightly`（最新的每夜版）下，各自带着版本号列在正式版文件之下。远程控制器会在首次启动时询问各自 BMO 服务器的地址，因此同一套安装程序适用于所有部署。在发布上线之前，这个地址返回 404，下载区会说明暂时还没有可下载的版本，并链接到发布说明。站点由 testbed 部署（见下文「部署」）。
 
-“开始使用”区给出一个人交给自己编程智能体的那一行，智能体按索引的安装手册安装 BMO。`/install.md` 提供这份手册，即索引的 `INSTALL.md`，在构建时从索引的 main 分支、`src/lib/runbook.ts` 指定的地址读取；构建离线或读不到索引时，改为提供一段指向手册的简短说明。该区各语言的文字在 `src/i18n/start.ts` 中。
+“开始使用”区给出在带 systemd 的 64 位 Debian 或 Ubuntu 机器上安装 `bmo` 软件包并启动引导式安装的四行命令、首次登录控制台时要回答的内容、三种安装方式，以及另外两条途径：交给编程智能体的那一行和 All-in-One 桌面应用。`/install.md` 提供这份手册，即索引的 `INSTALL.md`，在构建时从索引的 main 分支、`src/lib/runbook.ts` 指定的地址读取；构建离线或读不到索引时，改为提供一段指向手册的简短说明。该区各语言的文字在 `src/i18n/start.ts` 中。
 
 ## 检查
 
@@ -36,15 +36,16 @@ testbed 像部署其他所有单元一样按 `testbed.toml` 部署站点，因�
 
 | 路径 | 内容 |
 |---|---|
-| `src/pages/` | 英文页面、`ko/` 下的韩文页面、404 页面和站点地图 |
-| `src/components/Home.astro` | 落地页的全部区块，以一种语言的文字写成 |
-| `src/components/Difference.astro`、`Story.astro` | 用删除线呈现的不同之处，以及一步步配图跟随一个请求的故事 |
+| `src/pages/` | `[...locale]/` 下的各语言页面（首页、指南、API 参考、发布说明）、404 页面、站点地图、API 搜索索引和 `/install.md` |
+| `src/components/Home.astro` | 一种语言的落地页：按顺序排列各区块，并直接包含功能、新增内容、控制台界面和结束语 |
+| `src/components/Hero.astro`, `Difference.astro`, `Story.astro`, `Compare.astro`, `GetStarted.astro`, `Download.astro`, `Repositories.astro`, `Faq.astro` | 落地页中单独拆出的区块：首屏、用删除线呈现的不同之处、四个步骤及其场景、比较、开始使用、下载、仓库和常见问题 |
+| `src/components/LiveScript.astro` | 页面唯一的内联脚本：进场效果、首屏倾斜、绘制界面的时间线和故事舞台 |
+| `src/components/console/` | 首页绘制的控制台外框、部件和界面，一个界面一个组件 |
 | `src/layouts/Layout.astro` | 文档头部、导航和页脚 |
-| `src/i18n/` | 网站文案，`en.ts`、`ko.ts`、`ja.ts`、`zh.ts` 结构相同 |
-| `src/lib/` | 地址、版本读取和公开仓库列表 |
-| `src/components/console/` | 首页绘制的控制台界面，各以页面语言的文字写成 |
+| `src/i18n/` | 网站文案，`en.ts`、`ko.ts`、`ja.ts`、`zh.ts` 结构相同，单独存放的区块文案也在这里 |
+| `src/lib/` | 地址、版本读取、公开仓库列表，以及绘制界面共用的部分和时间线 |
 | `src/assets/shots/` | 指南使用的截图，WebP 原图由构建生成多种尺寸的 AVIF 与 WebP |
-| `src/styles/global.css` | 唯一的样式表 |
+| `src/styles/` | 页面的样式表，按顺序加载：`tokens.css`（全部变量）、`base.css`、`home.css`、`frame.css`（页脚和 404）、`docs.css`，以及 `console.css`（控制台外框和部件） |
 | `scripts/shots/` | 用于截图的脚本 |
 | `scripts/deploy/` | 检查站点地址是否提供该发布构建的部署检查 |
 | `testbed.toml` | testbed 检查、测试、构建和部署站点的方式 |

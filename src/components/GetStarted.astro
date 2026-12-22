@@ -9,9 +9,9 @@ interface Props {
   locale: Locale;
 }
 
-// The get-started section: the one line a person hands their coding agent, which reads the install runbook at
-// /install.md and carries the install out, what the first sign-in to the console asks for, the three kinds of install
-// the agent offers, and where else it installs: a machine without systemd, and the All-in-One desktop app.
+// The get-started section: the four commands that install BMO on the machine and start its guided install, what the
+// first sign-in to the console asks for, the three kinds of install, and the two other ways in (a coding agent handed
+// one line, and the All-in-One desktop app), with a link to the install runbook at /install.md.
 const { locale } = Astro.props;
 const words = START[locale];
 const eyebrow = messagesFor(locale).eyebrows.start;

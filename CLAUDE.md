@@ -45,7 +45,7 @@
   result, never beside the models or coding agents BMO runs on. A claim about one of them rests on its official
   documentation, named beside the data with the day it was read, and says only what that documentation describes.
 - **Dark first, light on request, accessible.** The page stands dark, and light where the reader's system asks for
-  it (`prefers-color-scheme`). Colours are the tokens at the top of `src/styles/global.css`, set again for the light
+  it (`prefers-color-scheme`). Colours are the tokens in `src/styles/tokens.css`, set again for the light
   scheme; text keeps at least 4.5:1 contrast in both, every picture has alternative text, every control is reachable
   by keyboard and at least 44px high on a phone.
 - **Checks:** `bun run check`, then `bun run build && bun run test`, which opens the four built home pages at 1440,

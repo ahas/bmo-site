@@ -24,7 +24,7 @@ The download section offers the two desktop apps, the Remote Controller, which o
 
 The what's-new section states in plain words what the release adds, each item backed by the public repositories, with the organisation's settings drawn beside it; its words stand in `src/i18n/` under `whatsNew`.
 
-The get-started section hands a person the one line they give their coding agent, which installs BMO by the index's runbook, never by hand, and says where else the agent installs it: a machine without systemd, under the testbed's supervisor, and the All-in-One desktop app. `/install.md` serves that runbook, the index's `INSTALL.md`, read at build time from the index's main branch, the address `src/lib/runbook.ts` names; where the build is offline or the index cannot be read, it serves a short pointer to the runbook instead. The section's words in each language stand in `src/i18n/start.ts`.
+The get-started section shows the four commands that install the `bmo` package on a 64-bit Debian or Ubuntu machine with systemd and start its guided install, what the first sign-in to the console asks for, the three kinds of install, and the two other ways in: the line a coding agent is handed, and the All-in-One desktop app. `/install.md` serves that runbook, the index's `INSTALL.md`, read at build time from the index's main branch, the address `src/lib/runbook.ts` names; where the build is offline or the index cannot be read, it serves a short pointer to the runbook instead. The section's words in each language stand in `src/i18n/start.ts`.
 
 ## Checks
 
@@ -64,16 +64,16 @@ the host serves.
 
 | Path | Holds |
 |---|---|
-| `src/pages/` | The English page, the Korean page under `ko/`, the not-found page and the sitemap |
-| `src/components/Home.astro` | Every section of the landing page, in the words of one language |
-| `src/components/Difference.astro`, `Story.astro`, `Faq.astro` | The struck-through difference, the four steps with their scenes, and the questions people ask |
+| `src/pages/` | The localized pages under `[...locale]/` (the home page, the guidebook, the API reference and the release notes), the not-found page, the sitemap, the API search index and `/install.md` |
+| `src/components/Home.astro` | The landing page in one language: its sections in order, with the features, what's new, the console's screens and the closing words |
+| `src/components/Hero.astro`, `Difference.astro`, `Story.astro`, `Compare.astro`, `GetStarted.astro`, `Download.astro`, `Repositories.astro`, `Faq.astro` | The landing page's sections of their own: the hero, the struck-through difference, the four steps with their scenes, the comparison, get started, the downloads, the repositories and the questions people ask |
 | `src/components/LiveScript.astro` | The page's one inline script: reveals, the hero's tilt, the drawn screens' timelines and the story's stage |
 | `src/components/console/` | The console's shell, parts and screens the home page draws, one component a screen |
 | `src/layouts/Layout.astro` | The document head, the navigation and the footer |
-| `src/i18n/` | The words of the site, `en.ts`, `ko.ts`, `ja.ts` and `zh.ts` in one shape |
-| `src/lib/` | The addresses, the release read and the list of public repositories |
+| `src/i18n/` | The words of the site, `en.ts`, `ko.ts`, `ja.ts` and `zh.ts` in one shape, and the words of the sections that stand apart |
+| `src/lib/` | The addresses, the release read, the list of public repositories, and what the drawn screens share and play by |
 | `src/assets/shots/` | The screenshots the guidebook shows, as WebP sources the build turns into AVIF and WebP sizes |
-| `src/styles/global.css`, `console.css` | The page's stylesheet with every token, and the console's shell and parts |
+| `src/styles/` | The page's stylesheets, loaded in order: `tokens.css` (every token), `base.css`, `home.css`, `frame.css` (footer and not-found), `docs.css`, and `console.css` (the console's shell and parts) |
 | `scripts/shots/` | The capture scripts the screenshots were taken with |
 | `scripts/deploy/` | The deployment's check that the site's address serves the release's build |
 | `testbed.toml` | How the testbed checks, tests, builds and deploys the site |
