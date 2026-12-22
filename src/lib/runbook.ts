@@ -28,8 +28,6 @@ let cached: Promise<string> | null = null;
 
 /** The runbook's Markdown, or the pointer where the build is offline or the index does not answer it. */
 export function runbook(): Promise<string> {
-  if (process.env.BMO_SITE_OFFLINE === "1") return Promise.resolve(RUNBOOK_POINTER);
-
   cached ??= fetch(RUNBOOK_URL, { signal: AbortSignal.timeout(READ_TIMEOUT_MS) })
     .then(async (answer) => (answer.ok ? await answer.text() : null))
     .then((text) => (text !== null && text.startsWith("# ") ? text : RUNBOOK_POINTER))

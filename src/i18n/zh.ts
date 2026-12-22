@@ -158,7 +158,6 @@ export const zh: Messages = {
       "selfHost.cursor": "Cursor 的 Self-Hosted Machines 在你管理的硬件上执行智能体的工具调用，但智能体本身是 Cursor 的服务。",
     },
     method: "依据各产品 2026 年 11 月 28 日的官方文档判断。来源附在本站仓库中表格数据的旁边。",
-    sources: "来源",
   },
   download: {
     title: "BMO 桌面版",
@@ -193,7 +192,6 @@ export const zh: Messages = {
     },
     listTitle: "每个单元都有自己的公开仓库",
     listSub: "全部采用 MIT 许可。读一个、fork 一个，或者整套跑起来都行。",
-    retired: "已停用",
   },
   closing: {
     lines: ["接下来，", "说一声就行。"],
@@ -207,7 +205,6 @@ export const zh: Messages = {
     copyright: "Copyright © 2026 the BMO authors",
     structure: "结构文档",
     licenseLink: "许可",
-    madeWith: "使用 Astro 构建的静态网站。",
   },
   notFound: {
     title: "找不到页面",

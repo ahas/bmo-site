@@ -27,7 +27,7 @@ const LOCALES = [
   { code: "zh", prefix: "/zh/", lang: "zh-Hans" },
 ] as const;
 
-const PUBLIC = new Set(REPOSITORY_GROUPS.flatMap((group) => group.items.filter((item) => !item.retired).map((item) => item.name)));
+const PUBLIC = new Set(REPOSITORY_GROUPS.flatMap((group) => group.items.map((item) => item.name)));
 const SNAPSHOT = JSON.parse(readFileSync(join(ROOT, "src/data/openapi/snapshot.json"), "utf8")) as { units: { name: string; operations: number }[] };
 // Whether the release's tag stands, which marks it released on the built page.
 const tagged = (version: string): boolean =>

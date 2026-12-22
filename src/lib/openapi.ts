@@ -331,7 +331,7 @@ let cached: Promise<ApiUnit[]> | null = null;
 export function apiUnits(): Promise<ApiUnit[]> {
   cached ??= Promise.all(
     REPOSITORY_GROUPS.flatMap((group) => group.items)
-      .filter((repository) => !repository.retired && SNAPSHOTS[`../data/openapi/${repository.name}.json`])
+      .filter((repository) => SNAPSHOTS[`../data/openapi/${repository.name}.json`])
       .map((repository) => read(repository, SNAPSHOTS[`../data/openapi/${repository.name}.json`]!))
   );
 

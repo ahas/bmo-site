@@ -32,7 +32,7 @@ const words = CONSOLE[locale];
 const ui = words.ui;
 const TIMES = [0, 1500, 2500, 2900, 3300, 3600, 4300, 5300, 6000, 6700, 8600, 9000, 10000, 11000, 13000, 13600, 14200, 14800, 15600, 16000, 16500, 18000];
 // Built at the rollback: the health check failed, the previous release is back and #1290 has gone back to its coder.
-const line = timeline(TIMES.length - 1, 13);
+const line = timeline(13);
 const d = (m: number, s: number) => (m > 0 ? fill(ui.duration.ms, { m, s: String(s).padStart(2, "0") }) : fill(ui.duration.s, { s }));
 const STAGE_TICKS: Record<StageKey, { state: Track<string>; time: Track<string> }> = {
   check: { state: { 0: "todo", 1: "run", 2: "ok", 14: "todo", 15: "run", 16: "ok" }, time: { 0: "", 1: d(0, 8), 2: d(3, 2), 14: "", 15: d(0, 4), 16: d(2, 51) } },
@@ -116,7 +116,7 @@ const agents: AgentEntry[] = [
 <Canvas label={label} class="scene" attrs={{ "data-live": "step", "data-ticks": ticksAttr(TIMES), "data-hold": "4000" }}>
   <Shell locale={locale} on="personal" rooms={rooms} agents={agents}>
     <Fragment slot="page">
-      <RoomPage locale={locale} room={{ name: "BMO", letter: "B", fill: "orange" }} lines={lines} usage={{ account: { text: "account 1" }, session: { text: "88%" }, weekly: { text: "52%" } }}>
+      <RoomPage locale={locale} room={{ name: "BMO", letter: "B", fill: "orange" }} lines={lines} usage={{ account: "account 1", session: "88%", weekly: "52%" }}>
         <span slot="mark" {...mark.attrs}>
           <span class="m-line"><Sym name="hourglass-top" size={16} /><span class="wide-only">{ui.deploy.line} · bmo-note</span></span>
           <span class="m-run"

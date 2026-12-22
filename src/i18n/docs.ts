@@ -33,7 +33,6 @@ export interface ApiWords {
   version: string;
   values: string;
   fallback: string;
-  columns: { name: string; in: string; type: string; description: string };
   back: string;
   snapshot: string;
 }
@@ -99,7 +98,6 @@ export const DOCS: Record<Locale, DocsWords> = {
       version: "Version {version} · OpenAPI {openapi}",
       values: "One of",
       fallback: "Default",
-      columns: { name: "Name", in: "In", type: "Type", description: "Description" },
       back: "Every unit",
       snapshot: "The descriptions are the units' own, in English. They are read from each repository's main branch when the site's snapshot is refreshed.",
     },
@@ -162,7 +160,6 @@ export const DOCS: Record<Locale, DocsWords> = {
       version: "버전 {version} · OpenAPI {openapi}",
       values: "다음 중 하나",
       fallback: "기본값",
-      columns: { name: "이름", in: "위치", type: "타입", description: "설명" },
       back: "모든 유닛",
       snapshot: "설명은 각 유닛이 직접 쓴 영어 원문입니다. 사이트의 스냅샷을 새로 고칠 때 각 저장소의 main 브랜치에서 읽어 옵니다.",
     },
@@ -225,7 +222,6 @@ export const DOCS: Record<Locale, DocsWords> = {
       version: "バージョン {version} · OpenAPI {openapi}",
       values: "次のいずれか",
       fallback: "既定値",
-      columns: { name: "名前", in: "場所", type: "型", description: "説明" },
       back: "すべてのユニット",
       snapshot: "説明は各ユニット自身による英語の原文です。サイトのスナップショットを更新するときに、各リポジトリの main ブランチから読み込みます。",
     },
@@ -288,7 +284,6 @@ export const DOCS: Record<Locale, DocsWords> = {
       version: "版本 {version} · OpenAPI {openapi}",
       values: "可选值",
       fallback: "默认值",
-      columns: { name: "名称", in: "位置", type: "类型", description: "说明" },
       back: "所有单元",
       snapshot: "说明文字是各单元自己写的英文原文，在刷新网站快照时从各仓库的 main 分支读取。",
     },

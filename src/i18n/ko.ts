@@ -158,7 +158,6 @@ export const ko: Messages = {
       "selfHost.cursor": "Cursor의 Self-Hosted Machines는 에이전트의 도구 실행을 내가 관리하는 하드웨어에서 하지만, 에이전트는 Cursor의 서비스예요.",
     },
     method: "2026년 11월 28일에 읽은 각 제품의 공식 문서가 기준이에요. 출처는 이 사이트 저장소의 표 데이터 옆에 있어요.",
-    sources: "출처",
   },
   download: {
     title: "BMO 데스크톱",
@@ -193,7 +192,6 @@ export const ko: Messages = {
     },
     listTitle: "유닛마다 공개 저장소가 하나씩",
     listSub: "모두 MIT 라이선스예요. 하나만 읽어도, 포크해도, 전부 돌려도 돼요.",
-    retired: "운영 종료",
   },
   closing: {
     lines: ["이제", "말만 하세요."],
@@ -207,7 +205,6 @@ export const ko: Messages = {
     copyright: "Copyright © 2026 the BMO authors",
     structure: "구조 문서",
     licenseLink: "라이선스",
-    madeWith: "Astro로 만든 정적 사이트예요.",
   },
   notFound: {
     title: "페이지를 찾을 수 없어요",

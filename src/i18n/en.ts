@@ -164,7 +164,6 @@ export const en = {
       "selfHost.cursor": "Cursor's Self-Hosted Machines run the agents' tool calls on hardware you manage, but the agents are Cursor's service.",
     },
     method: "Judged by each product's official documentation as read on 28 November 2026. The sources sit beside the table's data in this site's repository.",
-    sources: "Sources",
   },
   download: {
     title: "BMO Desktop",
@@ -199,7 +198,6 @@ export const en = {
     },
     listTitle: "Every unit is its own public repository",
     listSub: "All MIT licensed. Read one, fork one, or run the whole set.",
-    retired: "retired",
   },
   closing: {
     lines: ["Now", "just say it."],
@@ -213,7 +211,6 @@ export const en = {
     copyright: "Copyright © 2026 the BMO authors",
     structure: "Structure",
     licenseLink: "License",
-    madeWith: "A static site, built with Astro.",
   },
   notFound: {
     title: "Page not found",

@@ -12,14 +12,14 @@ import type { Locale } from "../../i18n";
 // screen or room is lit, which room has unread messages and which agent is busy is the screen's to say; a part that
 // changes over a timeline takes its tracks from `live` (`src/lib/live.ts`).
 
-export type ScreenKey = "db" | "research" | "monitor" | "documents" | "catalogue" | "siren" | "brain" | "agency" | "org" | "platform";
+export type ScreenKey = "db" | "research" | "monitor" | "documents" | "siren" | "brain" | "agency" | "org" | "platform";
 
 export interface RoomEntry {
   key: string;
   name: string;
   letter: string;
-  /** The avatar's fill, one of the console's eight. */
-  fill: "orange" | "emerald" | "teal" | "sky" | "violet" | "pink" | "amber" | "red";
+  /** The avatar's fill, one of the console's six. */
+  fill: "orange" | "emerald" | "teal" | "sky" | "violet" | "red";
   unread?: number;
   /** The attributes of a room whose place or count changes over a timeline, and its count at the last tick. */
   live?: { row: Record<string, string>; count?: { attrs: Record<string, string>; text: string } };
@@ -45,11 +45,9 @@ interface Props {
   drawer?: boolean;
   /** Whether the screen stands with no TODO panel at all. */
   noPanel?: boolean;
-  /** The attributes the room list takes when its rooms move. */
-  roomList?: Record<string, string>;
 }
 
-const { locale, on, rooms, agents, end = false, drawer = false, noPanel = false, roomList = {} } = Astro.props;
+const { locale, on, rooms, agents, end = false, drawer = false, noPanel = false } = Astro.props;
 const ui = CONSOLE[locale].ui;
 const collate = new Intl.Collator(locale === "zh" ? "zh-Hans" : locale);
 const ICONS: Record<ScreenKey, string> = {
@@ -57,7 +55,6 @@ const ICONS: Record<ScreenKey, string> = {
   research: "travel-explore",
   monitor: "monitor-heart-outline",
   documents: "library-books-outline",
-  catalogue: "storefront-outline",
   siren: "e911-emergency-outline",
   brain: "psychology-outline",
   agency: "list-alt-outline",
@@ -100,7 +97,7 @@ const fills = (fill: RoomEntry["fill"]) => `--av: var(--ui-avatar-${fill})`;
         </div>
         <div class="sb-group">
           <p class="sb-sec">{ui.sections.room} <Sym name="add-comment-outline" /></p>
-          <div class="sb-list" {...roomList}>
+          <div class="sb-list">
             {
               rooms.map((room) => (
                 <div class:list={["sb-row", "mv", room.key === on && "on", room.live?.row.class]} {...rest(room.live?.row)}>

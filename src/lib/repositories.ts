@@ -6,7 +6,6 @@ import type { Locale } from "../i18n";
 export interface Repository {
   name: string;
   role: Record<Locale, string>;
-  retired?: boolean;
 }
 
 export interface RepositoryGroup {
@@ -14,7 +13,7 @@ export interface RepositoryGroup {
   items: Repository[];
 }
 
-const r = (name: string, en: string, ko: string, ja: string, zh: string, retired = false): Repository => ({ name, role: { en, ko, ja, zh }, retired });
+const r = (name: string, en: string, ko: string, ja: string, zh: string): Repository => ({ name, role: { en, ko, ja, zh } });
 
 export const REPOSITORY_GROUPS: RepositoryGroup[] = [
   {

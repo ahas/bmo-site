@@ -54,9 +54,9 @@ export interface RoomLine {
 }
 
 export interface Usage {
-  account: { attrs?: Record<string, string>; text: string };
-  session: { attrs?: Record<string, string>; text: string };
-  weekly: { attrs?: Record<string, string>; text: string };
+  account: string;
+  session: string;
+  weekly: string;
 }
 
 interface Props {
@@ -99,9 +99,9 @@ const joins = (at: number) => {
   <span class="tb-end">
     <slot name="mark" />
     <span class="use wide-only">
-      Claude Code · <span {...usage.account.attrs}>{usage.account.text}</span> · <span class="lbl">{ui.usage.session}</span>
-      <span {...usage.session.attrs}>{usage.session.text}</span> · <span class="lbl">{ui.usage.weekly}</span>
-      <span {...usage.weekly.attrs}>{usage.weekly.text}</span>
+      Claude Code · <span>{usage.account}</span> · <span class="lbl">{ui.usage.session}</span>
+      <span>{usage.session}</span> · <span class="lbl">{ui.usage.weekly}</span>
+      <span>{usage.weekly}</span>
     </span>
     <span class="ph-only"><Sym name="speed" /></span>
     <span class="ph-only todo-btn">

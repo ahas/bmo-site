@@ -27,7 +27,7 @@ const words = CONSOLE[locale];
 const ui = words.ui;
 const TIMES = [0, 900, 1500, 1900, 2100, 2900, 3400, 4200, 5200, 5800, 9800, 10800, 13800, 14800, 17800];
 // Built once the job has moved to its fallback and gone on from its handoff.
-const line = timeline(TIMES.length - 1, 9);
+const line = timeline(9);
 const MOVED = 6;
 const tone = (share: number) => (share <= 10 ? "err" : share <= 40 ? "warn" : "ok");
 const SESSION: Record<number, number> = { 0: 18, 1: 12, 2: 7, 3: 0, 4: 9, 5: 3, 6: 0, 14: 100 };

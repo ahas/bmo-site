@@ -32,8 +32,8 @@ export function valueAt<T>(track: Track<T>, tick: number): T {
   return value;
 }
 
-/** A timeline of ticks up to `last`, whose page is built at tick `at`. */
-export function timeline(last: number, at = last) {
+/** A timeline of ticks whose page is built at tick `at`. */
+export function timeline(at: number) {
   /**
    * The attributes of one live part, its tracks and its final state, `base` among its classes. Its words at the last
    * tick are `text`, which the part is written with.
@@ -59,7 +59,7 @@ export function timeline(last: number, at = last) {
     return { attrs, text: keys.t === undefined ? "" : valueAt(keys.t, at) };
   }
 
-  return { last, at, part };
+  return { part };
 }
 
 /** The ticks' times, in milliseconds from the start, as the script reads them off `data-ticks`. */

@@ -28,18 +28,11 @@
   --shadow: rgb(0 0 0 / 0.8);
   --glow: rgb(95 187 156 / 0.35);
   --tint: rgb(95 187 156 / 0.12);
-  --tint-strong: rgb(95 187 156 / 0.2);
-  --on-tint: #6fd0ae;
   --button-light: rgb(255 255 255 / 0.28);
-  --window-bar: #121816;
-  --window-dot: #2d3935;
-  --glow-a: rgb(95 187 156 / 0.16);
-  --glow-b: rgb(95 187 156 / 0.06);
   --method-get: #6fd0ae;
   --method-post: #6dcdf7;
   --method-put: #f2c14e;
   --method-delete: #f59a93;
-  --hair-06: rgb(233 238 236 / 0.06);
   --hair-12: rgb(233 238 236 / 0.12);
   --hair-38: rgb(233 238 236 / 0.38);
   --glow-hero-a: rgb(111 208 174 / 0.18);
@@ -49,7 +42,6 @@
   --shadow-panel: 0 40px 90px -40px #000000d9;
   --shadow-card: 0 50px 100px -50px #000000b3;
   --accent-hi: #8fe0c3;
-  --accent-lo: #4fa587;
   --accent-ring: rgb(111 208 174 / 0.5);
   --gutter: 24px;
   color-scheme: dark;
@@ -82,18 +74,11 @@
     --shadow: rgb(20 40 33 / 0.28);
     --glow: rgb(11 115 86 / 0.18);
     --tint: rgb(11 115 86 / 0.08);
-    --tint-strong: rgb(11 115 86 / 0.12);
-    --on-tint: #0a6a4f;
     --button-light: rgb(255 255 255 / 0.22);
-    --window-bar: #eef3f1;
-    --window-dot: #c9d5d1;
-    --glow-a: rgb(11 115 86 / 0.1);
-    --glow-b: rgb(11 115 86 / 0.04);
     --method-get: #0b7356;
     --method-post: #0a6a92;
     --method-put: #8a6100;
     --method-delete: #b3261e;
-    --hair-06: rgb(14 21 19 / 0.06);
     --hair-12: rgb(14 21 19 / 0.12);
     --hair-38: rgb(14 21 19 / 0.38);
     --glow-hero-a: rgb(11 115 86 / 0.18);
@@ -103,7 +88,6 @@
     --shadow-panel: 0 40px 90px -40px rgb(20 40 33 / 0.28);
     --shadow-card: 0 50px 100px -50px rgb(20 40 33 / 0.22);
     --accent-hi: #13906c;
-    --accent-lo: #085a43;
     --accent-ring: rgb(11 115 86 / 0.45);
     color-scheme: light;
   }
@@ -114,7 +98,6 @@
    scheme is the console's dark one, its light the console's light. */
 .ui-console {
   --ui-bg: #18181b;
-  --ui-bg-muted: #27272a;
   --ui-bg-elevated: #27272a;
   --ui-bg-accented: #3f3f46;
   --ui-bg-inverted: #ffffff;
@@ -134,7 +117,6 @@
   --ui-warning: #fdc700;
   --ui-warning-rgb: 240 177 0;
   --ui-error: #ffa2a2;
-  --ui-error-rgb: 251 44 54;
   --ui-secondary: #c4b4ff;
   --ui-secondary-rgb: 142 81 255;
   --ui-neutral-rgb: 161 161 170;
@@ -147,8 +129,6 @@
   --ui-avatar-teal: #0f766e;
   --ui-avatar-sky: #0369a1;
   --ui-avatar-violet: #6d28d9;
-  --ui-avatar-pink: #be185d;
-  --ui-avatar-amber: #b45309;
   --ui-avatar-red: #b91c1c;
   --ui-gpu-llm: #10b981;
   --ui-gpu-brain: #0ea5e9;
@@ -157,7 +137,6 @@
   --ui-ansi-gray: #9f9fa9;
   --ui-ansi-yellow: #fdc700;
   --ui-ansi-blue: #8ec5ff;
-  --ui-ansi-red: #ffa2a2;
   --ui-ansi-green: #05df72;
   --ui-scrim: rgb(0 0 0 / 0.5);
   --ui-face: #5fbf9c;
@@ -171,7 +150,6 @@
 @media (prefers-color-scheme: light) {
   .ui-console {
     --ui-bg: #ffffff;
-    --ui-bg-muted: #fafafa;
     --ui-bg-elevated: #f4f4f5;
     --ui-bg-accented: #e4e4e7;
     --ui-bg-inverted: #18181b;
@@ -196,7 +174,6 @@
     --ui-ansi-gray: #52525c;
     --ui-ansi-yellow: #894b00;
     --ui-ansi-blue: #1447e6;
-    --ui-ansi-red: #9f0712;
     --ui-ansi-green: #016630;
     --ui-scrim: rgb(0 0 0 / 0.3);
     --ui-doc-accent: #c10007;
@@ -2145,15 +2122,6 @@ main:focus {
   font-size: 14px;
 }
 
-.tag {
-  font-family: var(--font);
-  font-size: 11.5px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  color: var(--muted);
-}
-
 @media (min-width: 640px) {
   .repo-groups {
     grid-template-columns: repeat(2, 1fr);
@@ -2327,15 +2295,6 @@ main:has(.closing) + .footer {
 
 .not-found h1 {
   font-size: 72px;
-}
-
-.not-found p {
-  margin-top: 12px;
-  color: var(--muted);
-}
-
-.not-found .button {
-  margin-top: 20px;
 }
 
 .not-found-list {

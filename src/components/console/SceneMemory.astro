@@ -27,7 +27,7 @@ const ui = words.ui;
 const lesson = words.lesson;
 const TIMES = [0, 200, 800, 1600, 2600, 3400, 4000, 4400, 8400, 9400, 12400, 13400, 16400, 17400];
 // Built once the coder has read the tip and said it followed it.
-const line = timeline(TIMES.length - 1, 7);
+const line = timeline(7);
 const shown = (from: number, to?: number) => line.part({ s: to === undefined ? { 0: 0, [from]: 1 } : { 0: 0, [from]: 1, [to]: 0 } }, "rise").attrs;
 const result = (run: number, ok: number) => line.part({ a: { 0: "run", [run]: "run", [ok]: "ok" } }).attrs;
 const done = (seconds: number) => `${ui.log.done} · ${ui.duration.s.replace("{s}", String(seconds))}`;

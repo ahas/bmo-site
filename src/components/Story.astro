@@ -38,7 +38,7 @@ const number = (index: number): string => String(index + 1).padStart(2, "0");
             const Scene = SCENES[index]!;
 
             return (
-              <li id={step.id} class:list={["st", index === 0 && "is-current"]} data-step={index}>
+              <li id={step.id} class:list={["st", index === 0 && "is-current"]}>
                 <div class="st-text">
                   <span class="label-mono st-number">{number(index)}</span>
                   <h3>{step.title}</h3>

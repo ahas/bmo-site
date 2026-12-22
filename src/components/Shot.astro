@@ -5,30 +5,27 @@ import type { Themed } from "../lib/shots";
 
 // One screenshot in the colour scheme the page stands in: the dark capture by default, as the site is dark first,
 // and the light capture where the reader's system asks for light, the same way the stylesheet decides. Both are
-// offered as AVIF and WebP at the widths given; a `phone` capture takes the place of the wide one below 600 pixels.
+// offered as AVIF and WebP at the widths given.
 
 interface Props {
   shot: Themed;
   widths: number[];
   sizes: string;
   alt: string;
-  phone?: { shot: Themed; widths: number[]; sizes: string };
   eager?: boolean;
 }
 
-const { shot, widths, sizes, alt, phone, eager = false } = Astro.props;
+const { shot, widths, sizes, alt, eager = false } = Astro.props;
 const LIGHT = "(prefers-color-scheme: light)";
-const PHONE = "(max-width: 599px)";
 
 async function set(src: ImageMetadata, at: number[], format: "avif" | "webp"): Promise<string> {
   return (await getImage({ src, widths: at, format, quality: 72 })).srcSet.attribute;
 }
 
-// Every source in the order the browser weighs them: the phone's light, the phone's dark, the light, the dark.
+// Every source in the order the browser weighs them: the light, then the dark.
 const sources: { media?: string; type: string; srcset: string; sizes: string; width: number; height: number }[] = [];
 
 for (const [themed, at, size, media] of [
-  ...(phone ? ([[phone.shot.light, phone.widths, phone.sizes, `${PHONE} and ${LIGHT}`], [phone.shot.dark, phone.widths, phone.sizes, PHONE]] as const) : []),
   [shot.light, widths, sizes, LIGHT],
   [shot.dark, widths, sizes, undefined],
 ] as const) {

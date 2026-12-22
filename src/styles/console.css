@@ -1363,14 +1363,6 @@
   color: var(--ui-ansi-blue);
 }
 
-.term .r {
-  color: var(--ui-ansi-red);
-}
-
-.term .ok {
-  color: var(--ui-ansi-green);
-}
-
 .term .cmd {
   color: var(--ui-text-highlighted);
 }
@@ -1484,10 +1476,6 @@
   white-space: nowrap;
 }
 
-.ok-ink {
-  color: var(--ui-success);
-}
-
 .ok-soft {
   display: inline-flex;
   padding: 0 4px;
@@ -1498,10 +1486,6 @@
 
 .warn-ink {
   color: var(--ui-warning);
-}
-
-.err-ink {
-  color: var(--ui-error);
 }
 
 .pr-ink {
@@ -2174,10 +2158,6 @@
 
 .ui-console .roll {
   display: inline-block;
-}
-
-.todo-row.rise-in {
-  animation: none;
 }
 
 .typing-pill.fade-in {

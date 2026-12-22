@@ -276,14 +276,14 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "" } as const;
       <h2 id="download-title" class="display">{t.download.title}</h2>
       <p>{t.download.sub}</p>
       {release ? <p class="release-line">{versionLine}</p> : <p class="release-missing">{t.download.unavailable}</p>}
-      {prereleases.map(({ channel, line }) => <p class="release-prerelease" data-channel={channel}>{line}</p>)}
+      {prereleases.map(({ channel, line }) => <p class="release-prerelease">{line}</p>)}
       <p class="download-note">{t.download.note}</p>
       <a class="text-link" href={DESKTOP_DOC_URL}>{t.download.docs} →</a>
     </div>
     <div class="download-files">
       {
         apps.map((app) => (
-          <div class="desktop-app" data-app={app.key}>
+          <div class="desktop-app">
             <h3>{app.words.name}</h3>
             <p>{app.words.body}</p>
             {app.files.length > 0 && (
@@ -306,7 +306,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "" } as const;
             {app.builds.map(
               (build) =>
                 build.files.length > 0 && (
-                  <ul class="prerelease-files" data-channel={build.channel} aria-label={build.line}>
+                  <ul class="prerelease-files" aria-label={build.line}>
                     {build.files.map(({ file, label }) => (
                       <li>
                         <a class="file file-prerelease" href={file.url} download>
@@ -369,7 +369,6 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "" } as const;
                   <a class="repo" href={repositoryUrl(repository.name)}>
                     <span class="repo-name">
                       {repository.name}
-                      {repository.retired && <span class="tag">{t.repositories.retired}</span>}
                     </span>
                     <span class="repo-role">{repository.role[locale]}</span>
                   </a>

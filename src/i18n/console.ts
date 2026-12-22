@@ -11,8 +11,8 @@ export interface ConsoleWords {
   ui: {
     search: string;
     sections: { admin: string; apps: string; room: string; agents: string };
-    screens: Record<"db" | "research" | "monitor" | "documents" | "catalogue" | "siren" | "brain" | "agency" | "org" | "platform", string>;
-    appScreens: Record<"notes" | "calendar" | "documents" | "catalogue", string>;
+    screens: Record<"db" | "research" | "monitor" | "documents" | "siren" | "brain" | "agency" | "org" | "platform", string>;
+    appScreens: Record<"notes" | "calendar" | "documents", string>;
     message: string;
     typing: string;
     took: string;
@@ -33,15 +33,14 @@ export interface ConsoleWords {
       stages: Record<"check" | "backup" | "tree" | "build" | "before" | "restart" | "stayUp" | "after" | "rollback", string>;
       parts: Record<"snapshot" | "pack" | "check", string>;
     };
-    log: Record<"start" | "thinking" | "text" | "tool" | "result" | "context" | "note" | "end", string> & { uptime: string; running: string; done: string };
+    log: Record<"start" | "text" | "tool" | "context" | "note" | "end", string> & { uptime: string; running: string; done: string };
     agents: {
-      tabs: Record<"roles" | "agents" | "repositories" | "models" | "files", string>;
-      columns: Record<"agent" | "state" | "role" | "road" | "sessions" | "threshold" | "warming" | "enabled", string>;
+      tabs: Record<"roles" | "agents" | "repositories" | "models", string>;
+      columns: Record<"agent" | "state" | "role" | "road" | "sessions" | "enabled", string>;
       roleColumns: Record<"role" | "line" | "bundles" | "skills" | "prompt" | "agents", string>;
       bundles: { read: string; sites: string };
       fallbacks: string;
       fallbacksHint: string;
-      supervisors: string;
       byDefault: string;
       none: string;
       running: string;
@@ -62,17 +61,15 @@ export interface ConsoleWords {
       versionOf: string;
       useLine: string;
       types: Record<"tip" | "check" | "fact" | "situation" | "promise", string>;
-      people: string;
     };
     org: {
-      tabs: Record<"chart" | "users" | "positions" | "invites" | "agents" | "apps" | "artifacts", string>;
+      tabs: Record<"chart" | "users" | "agents" | "apps" | "artifacts", string>;
       me: string;
       platform: string;
       onAbove: string;
       offAbove: string;
       follows: string;
       locked: string;
-      lock: string;
     };
     artifact: { title: string; contents: string; refs: string; noRefs: string };
     duration: { s: string; ms: string };
@@ -84,7 +81,6 @@ export interface ConsoleWords {
    * as many as the screen shows items at once, so no title stands twice on it.
    */
   hero: {
-    alt: string;
     variants: { request: string; title: string; area: string; effect: string }[];
     filed: string;
     shipped: string;
@@ -105,7 +101,6 @@ export interface ConsoleWords {
   lesson: {
     stored: string;
     reading: string;
-    condition: string;
     others: { type: "fact" | "situation" | "check" | "promise"; text: string; layer: string; importance: number; from: string }[];
     start: string;
     read: string;
@@ -141,8 +136,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     ui: {
       search: "Search…",
       sections: { admin: "System services", apps: "Applications", room: "Room", agents: "Agents" },
-      screens: { db: "DB", research: "Research", monitor: "Monitor", documents: "Document viewer", catalogue: "Store", siren: "Cache siren", brain: "Brain", agency: "Agency", org: "Organization", platform: "Platform settings" },
-      appScreens: { notes: "Notes", calendar: "Calendar", documents: "Documents", catalogue: "App catalogue" },
+      screens: { db: "DB", research: "Research", monitor: "Monitor", documents: "Document viewer", siren: "Cache siren", brain: "Brain", agency: "Agency", org: "Organization", platform: "Platform settings" },
+      appScreens: { notes: "Notes", calendar: "Calendar", documents: "Documents" },
       message: "Message",
       typing: "Typing…",
       took: "Took {time}",
@@ -163,15 +158,14 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         stages: { check: "Checks and tests", backup: "Backup", tree: "Preparing release", build: "Build", before: "Pre-switch steps", restart: "Restart services", stayUp: "Health check", after: "Wrap-up", rollback: "Rollback" },
         parts: { snapshot: "Snapshot", pack: "Pack", check: "Check" },
       },
-      log: { start: "Start", thinking: "Thinking", text: "Text", tool: "Tool call", result: "Tool result", context: "Context", note: "Note", end: "End", uptime: "Uptime {time}", running: "Running {time}", done: "Done" },
+      log: { start: "Start", text: "Text", tool: "Tool call", context: "Context", note: "Note", end: "End", uptime: "Uptime {time}", running: "Running {time}", done: "Done" },
       agents: {
-        tabs: { roles: "Roles", agents: "Agents", repositories: "Repositories", models: "Registered models", files: "Model files" },
-        columns: { agent: "Agent", state: "Status", role: "Role", road: "Provider · model", sessions: "Sessions", threshold: "Compaction threshold", warming: "Keep cache warm", enabled: "Use" },
+        tabs: { roles: "Roles", agents: "Agents", repositories: "Repositories", models: "Registered models" },
+        columns: { agent: "Agent", state: "Status", role: "Role", road: "Provider · model", sessions: "Sessions", enabled: "Use" },
         roleColumns: { role: "Role", line: "Run line", bundles: "Feature bundles", skills: "Skills", prompt: "Role prompt", agents: "Agents" },
         bundles: { read: "Read the web", sites: "Site tools" },
         fallbacks: "Fallbacks",
         fallbacksHint: "Used from the top only where this agent's road clearly cannot answer: its provider off, no key, balance or login, or blocked for access or a limit. An error a run met never moves it.",
-        supervisors: "Supervisors",
         byDefault: "(default)",
         none: "None",
         running: "{busy}/{total} running",
@@ -192,17 +186,15 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         versionOf: "Version {n} of {of}",
         useLine: "Used {uses} times · importance {importance}",
         types: { tip: "Tip", check: "Check", fact: "Fact", situation: "Situation rule", promise: "Promise" },
-        people: "People",
       },
       org: {
-        tabs: { chart: "Org chart", users: "Users", positions: "Positions & types", invites: "Invites", agents: "Agents", apps: "Apps, tools & skills", artifacts: "Artifacts" },
+        tabs: { chart: "Org chart", users: "Users", agents: "Agents", apps: "Apps, tools & skills", artifacts: "Artifacts" },
         me: "Me",
         platform: "Global",
         onAbove: "On, following parent organization",
         offAbove: "Off, following parent organization",
         follows: "Follow parent organization",
         locked: "This app is locked by the parent organization and can't be changed.",
-        lock: "Lock for sub-organizations",
       },
       artifact: { title: "Artifacts", contents: "Contents", refs: "Referenced pages 0", noRefs: "No referenced pages" },
       duration: { s: "{s}s", ms: "{m}m {s}s" },
@@ -210,7 +202,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     owner: "Alex",
     rooms: { family: "Family chat", study: "Study group", weekly: "Weekly sync notes" },
     hero: {
-      alt: "The BMO console's room screen. Alex asks BMO to fix the line breaks lost when pasting into notes; BMO files it as #1290 and a coder takes it, while the TODO panel moves earlier work on to deploy and done, and BMO says what went live.",
       variants: [
         { request: "Pasting into notes drops the line breaks. Fix it.", title: "Keep line breaks on paste", area: "note", effect: "A pasted block keeps its line breaks now." },
         { request: "Show public holidays in the calendar's week view.", title: "Holidays in the week view", area: "calendar", effect: "The week view shows public holidays now." },
@@ -249,7 +240,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     lesson: {
       stored: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
       reading: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
-      condition: "bmo-note editor paste change",
       others: [
         { type: "fact", text: "Alex wants a three-line summary before any long document.", layer: "people", importance: 9, from: "2026-11-11" },
         { type: "situation", text: "When asked to fix a bug, put it on the TODO board first.", layer: "work", importance: 8, from: "2026-10-03" },
@@ -299,8 +289,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     ui: {
       search: "검색…",
       sections: { admin: "시스템 서비스", apps: "애플리케이션", room: "방", agents: "에이전트" },
-      screens: { db: "DB", research: "리서치", monitor: "모니터", documents: "문서 뷰어", catalogue: "스토어", siren: "캐시 사이렌", brain: "브레인", agency: "에이전시", org: "조직", platform: "플랫폼 설정" },
-      appScreens: { notes: "노트", calendar: "캘린더", documents: "문서", catalogue: "앱 카탈로그" },
+      screens: { db: "DB", research: "리서치", monitor: "모니터", documents: "문서 뷰어", siren: "캐시 사이렌", brain: "브레인", agency: "에이전시", org: "조직", platform: "플랫폼 설정" },
+      appScreens: { notes: "노트", calendar: "캘린더", documents: "문서" },
       message: "메시지",
       typing: "입력 중…",
       took: "{time} 소요",
@@ -321,15 +311,14 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         stages: { check: "검사·테스트", backup: "백업", tree: "릴리스 준비", build: "빌드", before: "전환 전 단계", restart: "서비스 재시작", stayUp: "헬스 체크", after: "마무리", rollback: "롤백" },
         parts: { snapshot: "스냅샷", pack: "압축", check: "확인" },
       },
-      log: { start: "시작", thinking: "생각", text: "텍스트", tool: "툴 호출", result: "툴 결과", context: "컨텍스트", note: "메모", end: "끝", uptime: "업타임 {time}", running: "실행 중 {time}", done: "완료" },
+      log: { start: "시작", text: "텍스트", tool: "툴 호출", context: "컨텍스트", note: "메모", end: "끝", uptime: "업타임 {time}", running: "실행 중 {time}", done: "완료" },
       agents: {
-        tabs: { roles: "역할", agents: "에이전트", repositories: "저장소", models: "등록 모델", files: "모델 파일" },
-        columns: { agent: "에이전트", state: "상태", role: "역할", road: "공급자 · 모델", sessions: "세션", threshold: "압축 기준", warming: "캐시 유지", enabled: "사용" },
+        tabs: { roles: "역할", agents: "에이전트", repositories: "저장소", models: "등록 모델" },
+        columns: { agent: "에이전트", state: "상태", role: "역할", road: "공급자 · 모델", sessions: "세션", enabled: "사용" },
         roleColumns: { role: "역할", line: "실행 라인", bundles: "기능 묶음", skills: "스킬", prompt: "역할 프롬프트", agents: "에이전트" },
         bundles: { read: "웹 읽기", sites: "사이트 도구" },
         fallbacks: "폴백",
         fallbacksHint: "이 에이전트의 길을 명확히 쓸 수 없을 때만 위에서부터 차례로 씁니다. 공급자가 꺼졌거나 키·잔액·로그인이 없거나 접근·한도로 막힌 때이고, 에러가 났다고 넘어가지 않습니다.",
-        supervisors: "감독관",
         byDefault: "(기본값)",
         none: "없음",
         running: "{busy}/{total} 실행",
@@ -350,17 +339,15 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         versionOf: "{of}개 중 {n}번째 버전",
         useLine: "쓴 횟수 {uses} · 중요도 {importance}",
         types: { tip: "요령", check: "점검", fact: "사실", situation: "상황 규칙", promise: "약속" },
-        people: "인물",
       },
       org: {
-        tabs: { chart: "조직도", users: "사용자", positions: "직책·종류", invites: "초대", agents: "에이전트", apps: "앱·도구·스킬", artifacts: "아티팩트" },
+        tabs: { chart: "조직도", users: "사용자", agents: "에이전트", apps: "앱·도구·스킬", artifacts: "아티팩트" },
         me: "나",
         platform: "플랫폼 전체",
         onAbove: "상위 조직을 따라 켬",
         offAbove: "상위 조직을 따라 끔",
         follows: "상위 조직 따름",
         locked: "상위 조직에서 잠근 앱이라 바꿀 수 없습니다.",
-        lock: "하위 조직 잠금",
       },
       artifact: { title: "아티팩트", contents: "목차", refs: "참조 페이지 0", noRefs: "참조 페이지 없음" },
       duration: { s: "{s}초", ms: "{m}분 {s}초" },
@@ -368,7 +355,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     owner: "Alex",
     rooms: { family: "가족 단톡방", study: "스터디 모임", weekly: "주간 회의록" },
     hero: {
-      alt: "BMO 콘솔의 대화방 화면. 노트에 붙여넣으면 줄바꿈이 사라지는 버그를 고쳐 달라는 말에 BMO가 #1290으로 올리고 코더가 맡아요. 오른쪽 TODO에서는 앞선 일이 배포 대기와 완료로 옮겨 가고, BMO가 무엇이 라이브가 됐는지 알려요.",
       variants: [
         { request: "노트 붙여넣기 하면 줄바꿈이 사라져. 고쳐 줘.", title: "노트 붙여넣기 줄바꿈 유지", area: "note", effect: "이제 노트에 붙여넣어도 줄바꿈이 그대로예요." },
         { request: "캘린더 주간 보기에 공휴일도 보여 줘.", title: "캘린더 주간 보기 공휴일 표시", area: "calendar", effect: "이제 캘린더 주간 보기에 공휴일이 보여요." },
@@ -407,7 +393,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     lesson: {
       stored: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
       reading: "bmo-note 에디터의 붙여넣기를 바꿀 때는 여러 줄을 붙여넣는 브라우저 테스트를 함께 추가한다.",
-      condition: "bmo-note editor paste change",
       others: [
         { type: "fact", text: "Alex는 긴 문서보다 세 줄 요약을 먼저 원한다.", layer: "people", importance: 9, from: "2026-11-11" },
         { type: "situation", text: "버그를 고쳐 달라는 말을 들으면 바로 TODO로 올린다.", layer: "work", importance: 8, from: "2026-10-03" },
@@ -457,8 +442,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     ui: {
       search: "検索…",
       sections: { admin: "システムサービス", apps: "アプリケーション", room: "ルーム", agents: "エージェント" },
-      screens: { db: "DB", research: "リサーチ", monitor: "モニター", documents: "ドキュメントビューアー", catalogue: "ストア", siren: "キャッシュサイレン", brain: "ブレイン", agency: "エージェンシー", org: "組織", platform: "プラットフォーム設定" },
-      appScreens: { notes: "ノート", calendar: "カレンダー", documents: "ドキュメント", catalogue: "アプリカタログ" },
+      screens: { db: "DB", research: "リサーチ", monitor: "モニター", documents: "ドキュメントビューアー", siren: "キャッシュサイレン", brain: "ブレイン", agency: "エージェンシー", org: "組織", platform: "プラットフォーム設定" },
+      appScreens: { notes: "ノート", calendar: "カレンダー", documents: "ドキュメント" },
       message: "メッセージ",
       typing: "入力中…",
       took: "所要時間 {time}",
@@ -479,15 +464,14 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         stages: { check: "検査・テスト", backup: "バックアップ", tree: "リリース準備", build: "ビルド", before: "切り替え前の段階", restart: "サービス再起動", stayUp: "ヘルスチェック", after: "仕上げ", rollback: "ロールバック" },
         parts: { snapshot: "スナップショット", pack: "圧縮", check: "確認" },
       },
-      log: { start: "開始", thinking: "思考", text: "テキスト", tool: "ツール呼び出し", result: "ツールの結果", context: "コンテキスト", note: "メモ", end: "終了", uptime: "稼働時間 {time}", running: "実行中 {time}", done: "完了" },
+      log: { start: "開始", text: "テキスト", tool: "ツール呼び出し", context: "コンテキスト", note: "メモ", end: "終了", uptime: "稼働時間 {time}", running: "実行中 {time}", done: "完了" },
       agents: {
-        tabs: { roles: "ロール", agents: "エージェント", repositories: "リポジトリ", models: "登録モデル", files: "モデルファイル" },
-        columns: { agent: "エージェント", state: "状態", role: "ロール", road: "プロバイダー · モデル", sessions: "セッション", threshold: "圧縮しきい値", warming: "キャッシュ維持", enabled: "使用" },
+        tabs: { roles: "ロール", agents: "エージェント", repositories: "リポジトリ", models: "登録モデル" },
+        columns: { agent: "エージェント", state: "状態", role: "ロール", road: "プロバイダー · モデル", sessions: "セッション", enabled: "使用" },
         roleColumns: { role: "ロール", line: "実行ライン", bundles: "機能バンドル", skills: "スキル", prompt: "ロールプロンプト", agents: "エージェント" },
         bundles: { read: "Web の読み取り", sites: "サイトツール" },
         fallbacks: "フォールバック",
         fallbacksHint: "このエージェントの道が明らかに使えない時だけ、上から順に使います。プロバイダーがオフ、キー・残高・ログインがない、アクセスや上限で止まっている時で、エラーが出ただけでは切り替えません。",
-        supervisors: "スーパーバイザー",
         byDefault: "(既定値)",
         none: "なし",
         running: "{busy}/{total} 実行",
@@ -508,17 +492,15 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         versionOf: "{of}件中 {n}番目のバージョン",
         useLine: "使用 {uses}回 · 重要度 {importance}",
         types: { tip: "コツ", check: "点検", fact: "事実", situation: "状況ルール", promise: "約束" },
-        people: "人物",
       },
       org: {
-        tabs: { chart: "組織図", users: "ユーザー", positions: "役職・種類", invites: "招待", agents: "エージェント", apps: "アプリ・ツール・スキル", artifacts: "アーティファクト" },
+        tabs: { chart: "組織図", users: "ユーザー", agents: "エージェント", apps: "アプリ・ツール・スキル", artifacts: "アーティファクト" },
         me: "自分",
         platform: "全体",
         onAbove: "上位組織に従いオン",
         offAbove: "上位組織に従いオフ",
         follows: "上位組織に従う",
         locked: "上位組織でロックされたアプリのため、変更できません。",
-        lock: "下位組織をロック",
       },
       artifact: { title: "アーティファクト", contents: "目次", refs: "参照ページ 0", noRefs: "参照ページなし" },
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
@@ -526,7 +508,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     owner: "Alex",
     rooms: { family: "家族のグループ", study: "勉強会", weekly: "週次ミーティングの議事録" },
     hero: {
-      alt: "BMO コンソールのルーム画面。ノートに貼り付けると改行が消えるバグを直してほしいと頼むと、BMO が #1290 として登録し、コーダーが引き受けます。右の TODO では先に進んでいた作業がデプロイ待ちと完了に移り、BMO が何がライブになったかを伝えます。",
       variants: [
         { request: "ノートに貼り付けると改行が消えます。直してください。", title: "貼り付け時の改行を保つ", area: "note", effect: "ノートに貼り付けても改行がそのまま残るようになりました。" },
         { request: "カレンダーの週表示に祝日も出してください。", title: "週表示に祝日を表示", area: "calendar", effect: "カレンダーの週表示に祝日が出るようになりました。" },
@@ -565,7 +546,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     lesson: {
       stored: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
       reading: "bmo-note のエディターの貼り付けを変えるときは、複数行を貼り付けるブラウザーテストも追加する。",
-      condition: "bmo-note editor paste change",
       others: [
         { type: "fact", text: "Alex は長い文書より先に 3 行の要約を求める。", layer: "people", importance: 9, from: "2026-11-11" },
         { type: "situation", text: "バグを直してと言われたら、すぐ TODO に登録する。", layer: "work", importance: 8, from: "2026-10-03" },
@@ -615,8 +595,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     ui: {
       search: "搜索…",
       sections: { admin: "系统服务", apps: "应用", room: "房间", agents: "智能体" },
-      screens: { db: "DB", research: "调研", monitor: "监控", documents: "文档查看器", catalogue: "应用商店", siren: "缓存警报", brain: "Brain", agency: "代理中心", org: "组织", platform: "平台设置" },
-      appScreens: { notes: "笔记", calendar: "日历", documents: "文档", catalogue: "应用目录" },
+      screens: { db: "DB", research: "调研", monitor: "监控", documents: "文档查看器", siren: "缓存警报", brain: "Brain", agency: "代理中心", org: "组织", platform: "平台设置" },
+      appScreens: { notes: "笔记", calendar: "日历", documents: "文档" },
       message: "消息",
       typing: "正在输入…",
       took: "耗时{time}",
@@ -637,15 +617,14 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         stages: { check: "检查与测试", backup: "备份", tree: "准备发布", build: "构建", before: "切换前步骤", restart: "重启服务", stayUp: "健康检查", after: "收尾", rollback: "回滚" },
         parts: { snapshot: "快照", pack: "打包", check: "检查" },
       },
-      log: { start: "开始", thinking: "思考", text: "文本", tool: "工具调用", result: "工具结果", context: "上下文", note: "备注", end: "结束", uptime: "运行时长 {time}", running: "运行中 {time}", done: "完成" },
+      log: { start: "开始", text: "文本", tool: "工具调用", context: "上下文", note: "备注", end: "结束", uptime: "运行时长 {time}", running: "运行中 {time}", done: "完成" },
       agents: {
-        tabs: { roles: "角色", agents: "智能体", repositories: "仓库", models: "注册模型", files: "模型文件" },
-        columns: { agent: "智能体", state: "状态", role: "角色", road: "提供商 · 模型", sessions: "会话", threshold: "压缩阈值", warming: "保持缓存", enabled: "使用" },
+        tabs: { roles: "角色", agents: "智能体", repositories: "仓库", models: "注册模型" },
+        columns: { agent: "智能体", state: "状态", role: "角色", road: "提供商 · 模型", sessions: "会话", enabled: "使用" },
         roleColumns: { role: "角色", line: "运行线路", bundles: "功能包", skills: "技能", prompt: "角色提示词", agents: "智能体" },
         bundles: { read: "读取网页", sites: "站点工具" },
         fallbacks: "备用",
         fallbacksHint: "仅在该代理的线路明确无法使用时从上到下依次使用：提供方已关闭、没有密钥、余额或登录，或因访问或限额被封锁。运行中遇到错误不会切换。",
-        supervisors: "主管",
         byDefault: "(默认)",
         none: "无",
         running: "{busy}/{total} 运行",
@@ -666,17 +645,15 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         versionOf: "第 {n} 个版本，共 {of} 个",
         useLine: "使用 {uses} 次 · 重要度 {importance}",
         types: { tip: "技巧", check: "检查项", fact: "事实", situation: "情境规则", promise: "约定" },
-        people: "人物",
       },
       org: {
-        tabs: { chart: "组织架构图", users: "用户", positions: "职务·类型", invites: "邀请", agents: "智能体", apps: "应用·工具·技能", artifacts: "制品" },
+        tabs: { chart: "组织架构图", users: "用户", agents: "智能体", apps: "应用·工具·技能", artifacts: "制品" },
         me: "我",
         platform: "全部",
         onAbove: "遵循上级组织：开启",
         offAbove: "遵循上级组织：关闭",
         follows: "遵循上级组织",
         locked: "该应用已被上级组织锁定，无法更改。",
-        lock: "锁定下级组织",
       },
       artifact: { title: "制品", contents: "目录", refs: "引用页面 0", noRefs: "没有引用页面" },
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
@@ -684,7 +661,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     owner: "Alex",
     rooms: { family: "家庭群聊", study: "学习小组", weekly: "周会纪要" },
     hero: {
-      alt: "BMO 控制台的房间界面。Alex 让 BMO 修好往笔记里粘贴时丢失换行的问题，BMO 把它登记为 #1290，由一个编码智能体接手；右边的 TODO 里，之前的工作移到等待部署和完成，BMO 说明哪些已经上线。",
       variants: [
         { request: "往笔记里粘贴会丢掉换行，帮我修一下。", title: "粘贴时保留换行", area: "note", effect: "现在粘贴到笔记里，换行都会保留。" },
         { request: "日历的周视图里也显示公共假日吧。", title: "周视图显示公共假日", area: "calendar", effect: "现在日历的周视图会显示公共假日。" },
@@ -723,7 +699,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     lesson: {
       stored: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
       reading: "修改 bmo-note 编辑器的粘贴功能时，要同时加一个粘贴多行内容的浏览器测试。",
-      condition: "bmo-note editor paste change",
       others: [
         { type: "fact", text: "Alex 希望长文档之前先有三行摘要。", layer: "people", importance: 9, from: "2026-11-11" },
         { type: "situation", text: "听到要修 bug，就先登记到 TODO。", layer: "work", importance: 8, from: "2026-10-03" },

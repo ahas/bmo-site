@@ -158,7 +158,6 @@ export const ja: Messages = {
       "selfHost.cursor": "Cursor の Self-Hosted Machines はエージェントのツール実行を自分が管理するハードウェアで行いますが、エージェントは Cursor のサービスです。",
     },
     method: "各製品の公式ドキュメント（2026 年 11 月 28 日時点）をもとに判断しています。出典は、このサイトのリポジトリで表のデータの横にあります。",
-    sources: "出典",
   },
   download: {
     title: "BMO デスクトップ",
@@ -193,7 +192,6 @@ export const ja: Messages = {
     },
     listTitle: "どのユニットにも、公開リポジトリがひとつずつ",
     listSub: "すべて MIT ライセンスです。ひとつだけ読むのも、フォークするのも、全部動かすのも自由です。",
-    retired: "運用終了",
   },
   closing: {
     lines: ["あとは、", "言うだけ。"],
@@ -207,7 +205,6 @@ export const ja: Messages = {
     copyright: "Copyright © 2026 the BMO authors",
     structure: "構成ドキュメント",
     licenseLink: "ライセンス",
-    madeWith: "Astro で作った静的サイトです。",
   },
   notFound: {
     title: "ページが見つかりません",

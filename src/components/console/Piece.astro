@@ -92,7 +92,7 @@ const mib = new Intl.NumberFormat("en-US");
         <Sym name="progress-activity" size={16} class="spin" />
         <span>{words.fragments.code}</span>
       </p>
-      <p class="dim" data-clock={JSON.stringify({ from: 1560, fmt: ui.log.running, unit: "m" })}>
+      <p class="dim" data-clock={JSON.stringify({ from: 1560, fmt: ui.log.running })}>
         {fill(ui.log.running, { time: "26:00" })}
       </p>
       <div class="frag-calls">

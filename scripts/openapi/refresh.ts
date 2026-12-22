@@ -74,7 +74,7 @@ function onMain(path: string): string {
 
 const root = resolve(argument("--root") ?? join(SITE, "../.."));
 const found = checkouts(root);
-const publicNames = REPOSITORY_GROUPS.flatMap((group) => group.items.filter((item) => !item.retired).map((item) => item.name));
+const publicNames = REPOSITORY_GROUPS.flatMap((group) => group.items.map((item) => item.name));
 const written: { name: string; commit: string; operations: number }[] = [];
 const fetched = new Set<string>();
 

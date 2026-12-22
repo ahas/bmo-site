@@ -31,8 +31,6 @@ export interface ReleaseApp {
 /** The channels whose builds stand ahead of the release, in the order the page lists them. */
 export const PRERELEASE_CHANNELS = ["preview", "nightly"] as const;
 
-export type PrereleaseChannel = (typeof PRERELEASE_CHANNELS)[number];
-
 /** A build ahead of the release, a preview or a nightly: its own version, the remote controller's files and the All-in-One's. */
 export interface Prerelease extends ReleaseApp {
   version: string;
@@ -73,8 +71,6 @@ let cached: Promise<Release | null> | null = null;
 
 /** The current release, or null where the build is offline or no release is published yet. */
 export function currentRelease(): Promise<Release | null> {
-  if (process.env.BMO_SITE_OFFLINE === "1") return Promise.resolve(null);
-
   const read = (url: string): Promise<Release | null> =>
     fetch(url, { signal: AbortSignal.timeout(READ_TIMEOUT_MS) })
       .then(async (answer) => (answer.ok ? ((await answer.json()) as unknown) : null))
