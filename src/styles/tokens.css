@@ -1,0 +1,181 @@
+/* The site's tokens: dark first, a light scheme where the reader's system asks for one. Every colour is a token here;
+   the light scheme sets the same tokens again. One accent, hairline rings instead of heavy shadows, three radii and one
+   easing. */
+
+:root {
+  --bg: #0b0e0d;
+  --bg-raised: #111614;
+  --surface: #151b19;
+  --border: #25302c;
+  --border-strong: #34433e;
+  --ring: rgb(233 238 236 / 0.09);
+  --ring-strong: rgb(233 238 236 / 0.16);
+  --text: #e9eeec;
+  --muted: #a3aeaa;
+  --faint: #7f8b87;
+  --accent: #6fd0ae;
+  --accent-strong: #5fbb9c;
+  --on-accent: #04110c;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 22px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1168px;
+  --cjk: "Noto Sans KR Variable";
+  --nav-bg: #0b0e0d;
+  --nav-border: rgb(37 48 44 / 0.7);
+  --glass: rgb(21 27 25 / 0.6);
+  --shadow: rgb(0 0 0 / 0.8);
+  --glow: rgb(95 187 156 / 0.35);
+  --tint: rgb(95 187 156 / 0.12);
+  --button-light: rgb(255 255 255 / 0.28);
+  --method-get: #6fd0ae;
+  --method-post: #6dcdf7;
+  --method-put: #f2c14e;
+  --method-delete: #f59a93;
+  --hair-12: rgb(233 238 236 / 0.12);
+  --hair-38: rgb(233 238 236 / 0.38);
+  --glow-hero-a: rgb(111 208 174 / 0.18);
+  --glow-hero-b: rgb(111 208 174 / 0.07);
+  --strike-glow: rgb(111 208 174 / 0.35);
+  --horizon: 0 -1px 32px -12px rgb(111 208 174 / 0.35), 0 -60px 150px -60px rgb(111 208 174 / 0.3);
+  --shadow-panel: 0 40px 90px -40px #000000d9;
+  --shadow-card: 0 50px 100px -50px #000000b3;
+  --accent-hi: #8fe0c3;
+  --accent-ring: rgb(111 208 174 / 0.5);
+  --gutter: 24px;
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f9f8;
+    --bg-raised: #ffffff;
+    --surface: #edf3f0;
+    --border: #d9e3df;
+    --border-strong: #bfcdc8;
+    --ring: rgb(14 21 19 / 0.09);
+    --ring-strong: rgb(14 21 19 / 0.16);
+    --text: #0e1513;
+    --muted: #44514c;
+    --faint: #5b6863;
+    --accent: #0b7356;
+    --accent-strong: #0a6a4f;
+    --on-accent: #ffffff;
+    --nav-bg: #f6f9f8;
+    --nav-border: rgb(191 205 200 / 0.7);
+    --glass: rgb(255 255 255 / 0.7);
+    --shadow: rgb(20 40 33 / 0.28);
+    --glow: rgb(11 115 86 / 0.18);
+    --tint: rgb(11 115 86 / 0.08);
+    --button-light: rgb(255 255 255 / 0.22);
+    --method-get: #0b7356;
+    --method-post: #0a6a92;
+    --method-put: #8a6100;
+    --method-delete: #b3261e;
+    --hair-12: rgb(14 21 19 / 0.12);
+    --hair-38: rgb(14 21 19 / 0.38);
+    --glow-hero-a: rgb(11 115 86 / 0.18);
+    --glow-hero-b: rgb(11 115 86 / 0.07);
+    --strike-glow: rgb(11 115 86 / 0.35);
+    --horizon: 0 -1px 32px -12px rgb(11 115 86 / 0.35), 0 -60px 150px -60px rgb(11 115 86 / 0.3);
+    --shadow-panel: 0 40px 90px -40px rgb(20 40 33 / 0.28);
+    --shadow-card: 0 50px 100px -50px rgb(20 40 33 / 0.22);
+    --accent-hi: #13906c;
+    --accent-ring: rgb(11 115 86 / 0.45);
+    color-scheme: light;
+  }
+}
+
+/* The console's own tokens, for every screen the page draws of it (`.ui-console`): its theme teal on neutral zinc, the
+   Nuxt UI defaults the console's bmo-ui sets, so a drawn screen never reads the page's accent or ground. The page's dark
+   scheme is the console's dark one, its light the console's light. */
+.ui-console {
+  --ui-bg: #18181b;
+  --ui-bg-elevated: #27272a;
+  --ui-bg-accented: #3f3f46;
+  --ui-bg-inverted: #ffffff;
+  --ui-border: #27272a;
+  --ui-border-accented: #3f3f46;
+  --ui-text-dimmed: #71717b;
+  --ui-text-muted: #9f9fa9;
+  --ui-text: #e4e4e7;
+  --ui-text-highlighted: #ffffff;
+  --ui-primary: #00d5be;
+  --ui-primary-rgb: 0 213 190;
+  --ui-ink-primary: #46ecd5;
+  --ui-info: #8ec5ff;
+  --ui-info-rgb: 81 162 255;
+  --ui-success: #05df72;
+  --ui-success-rgb: 0 201 80;
+  --ui-warning: #fdc700;
+  --ui-warning-rgb: 240 177 0;
+  --ui-error: #ffa2a2;
+  --ui-secondary: #c4b4ff;
+  --ui-secondary-rgb: 142 81 255;
+  --ui-neutral-rgb: 161 161 170;
+  --ui-focus: #00d5be;
+  --ui-chat-mine: #17504f;
+  --ui-chat-theirs: #27272a;
+  --ui-name: #00bcff;
+  --ui-avatar-orange: #c2410c;
+  --ui-avatar-emerald: #047857;
+  --ui-avatar-teal: #0f766e;
+  --ui-avatar-sky: #0369a1;
+  --ui-avatar-violet: #6d28d9;
+  --ui-avatar-red: #b91c1c;
+  --ui-gpu-llm: #10b981;
+  --ui-gpu-brain: #0ea5e9;
+  --ui-gpu-voice: #f59e0b;
+  --ui-gpu-eye: #8b5cf6;
+  --ui-ansi-gray: #9f9fa9;
+  --ui-ansi-yellow: #fdc700;
+  --ui-ansi-blue: #8ec5ff;
+  --ui-ansi-green: #05df72;
+  --ui-scrim: rgb(0 0 0 / 0.5);
+  --ui-face: #5fbf9c;
+  --ui-pill: #18181b;
+  --ui-pill-text: #e4e4e7;
+  --ui-knob: #ffffff;
+  --ui-on-avatar: #ffffff;
+  --ui-doc-accent: #ff6467;
+}
+
+@media (prefers-color-scheme: light) {
+  .ui-console {
+    --ui-bg: #ffffff;
+    --ui-bg-elevated: #f4f4f5;
+    --ui-bg-accented: #e4e4e7;
+    --ui-bg-inverted: #18181b;
+    --ui-border: #e4e4e7;
+    --ui-border-accented: #d4d4d8;
+    --ui-text-dimmed: #9f9fa9;
+    --ui-text-muted: #52525c;
+    --ui-text: #3f3f46;
+    --ui-text-highlighted: #18181b;
+    --ui-primary: #00bba7;
+    --ui-primary-rgb: 0 187 167;
+    --ui-ink-primary: #005f5a;
+    --ui-info: #1447e6;
+    --ui-success: #016630;
+    --ui-warning: #894b00;
+    --ui-error: #9f0712;
+    --ui-secondary: #5d0ec0;
+    --ui-focus: #009689;
+    --ui-chat-mine: #d8f3f3;
+    --ui-chat-theirs: #f4f4f5;
+    --ui-name: #0069a8;
+    --ui-ansi-gray: #52525c;
+    --ui-ansi-yellow: #894b00;
+    --ui-ansi-blue: #1447e6;
+    --ui-ansi-green: #016630;
+    --ui-scrim: rgb(0 0 0 / 0.3);
+    --ui-doc-accent: #c10007;
+  }
+}

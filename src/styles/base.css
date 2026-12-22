@@ -1,0 +1,411 @@
+/* What every page shares: the faces, the elements, the navigation and the buttons. */
+
+/* The faces: Mona Sans for Latin, and for Korean, Japanese and Chinese the Noto Sans of the language an element is
+   written in, so a language's name in the menu is drawn in its own script's face. */
+[lang|="ko"] {
+  --cjk: "Noto Sans KR Variable";
+}
+
+[lang|="ja"] {
+  --cjk: "Noto Sans JP Variable";
+}
+
+[lang|="zh"] {
+  --cjk: "Noto Sans SC Variable";
+}
+
+[lang] {
+  --font: "Mona Sans Variable", var(--cjk), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono Variable", var(--cjk), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), 1200px);
+  margin-inline: auto;
+}
+
+/* The display face: heavy, tight and set close, the way every large heading on the home page stands. Korean,
+   Japanese and Chinese keep a little more air between their lines and letters. */
+.display {
+  font-weight: 780;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+:is(:lang(ko), :lang(ja), :lang(zh)) .display {
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+/* Japanese has no spaces to break at, so its headings break between phrases where the browser can find them. */
+:lang(ja) .display {
+  word-break: auto-phrase;
+}
+
+/* Labels and numbers: mono, upper case, spaced. */
+.eyebrow,
+.label-mono {
+  display: block;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.label-mono {
+  color: var(--faint);
+  letter-spacing: 0.08em;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Navigation */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  box-shadow: 0 1px 0 var(--nav-border);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* On the home page the script keeps the header clear over the hero and lays its ground once the page has scrolled. */
+.js .nav:not(.is-solid) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: none;
+  gap: 4px;
+}
+
+.nav-links a,
+.lang {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+
+.nav-links a:hover,
+.lang:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.nav-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-github {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+.nav-github:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.lang {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu summary {
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-menu[open] summary {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.lang-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 11;
+  min-width: 160px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  box-shadow: 0 20px 50px -20px var(--shadow);
+}
+
+.lang-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-list a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.lang-list a[aria-current="page"] {
+  color: var(--accent);
+}
+
+/* Buttons and links */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-weight: 650;
+  font-size: 16px;
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.button-primary {
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent) 55%, var(--accent-strong));
+  color: var(--on-accent);
+  box-shadow:
+    inset 0 1px 0 var(--button-light),
+    0 0 0 1px var(--accent-ring),
+    0 12px 32px -12px var(--glow);
+}
+
+.button-primary:hover {
+  filter: brightness(1.12);
+  box-shadow:
+    inset 0 1px 0 var(--button-light),
+    0 0 0 1px var(--accent-ring),
+    0 14px 40px -12px var(--glow);
+}
+
+.button-primary:active {
+  translate: 0 1px;
+}
+
+.button-primary .arrow {
+  transition: translate 0.25s ease;
+}
+
+.button-primary:hover .arrow {
+  translate: 3px 0;
+}
+
+.button-ghost {
+  color: var(--text);
+  background: var(--glass);
+  box-shadow: 0 0 0 1px var(--ring-strong);
+}
+
+.button-ghost:hover,
+.button-ghost:active {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--faint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.text-link {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* The reassurance under a call to action: a check before each line. */
+.assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.assurances li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assurances li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.mono {
+  font-family: var(--mono);
+}
