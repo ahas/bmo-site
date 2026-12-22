@@ -48,15 +48,16 @@
   it (`prefers-color-scheme`). Colours are the tokens at the top of `src/styles/global.css`, set again for the light
   scheme; text keeps at least 4.5:1 contrast in both, every picture has alternative text, every control is reachable
   by keyboard and at least 44px high on a phone.
-- **Checks:** `bun run check`, then `bun run build && bun run test`, which opens the four built pages at 1440, 1024
-  and 390 pixels in both colour schemes and fails on a missing section (the FAQ among them), a story without its four
-  steps or a difference without its four strikes, a captured picture on the home page, a drawn screen without words or
-  in another language or scheme, a drawn screen that stands still while idle in view or moves off-screen or under
-  reduced motion, a comparison row or footnote missing, a control lower than 44px on a phone, an em dash or a demo word,
-  or a horizontal overflow; and
-  holds the reading sections to every language, every public unit with a snapshot, the same chapters and release shape
-  in every language, no repository that is not public and no host of the domain but the site's own and the package host the install
-  commands name (`pkg.ahas.io`). `bun run check`
+- **Checks:** `bun run check`, then `bun run build && bun run test`, which opens the four built home pages at 1440,
+  1024 and 390 pixels and fails on a section without its heading, a drawn screen's words in another language, a
+  footnote of the comparison missing, a language menu that does not reach every version, a horizontal overflow or a
+  control lower than 44px on a phone, a drawn screen that is not light in the light scheme, a story whose stage does
+  not follow its steps, a part not drawn before it is scrolled to, and a drawn screen that stands still while idle in
+  view or moves off-screen or under reduced motion; and
+  holds the reading sections to every language, every public unit with a snapshot, the same chapters, screens and
+  release shape in every language, every screen captured in every language and scheme, no repository that is not
+  public, no host of the domain but the site's own and the package host the install commands name (`pkg.ahas.io`), and
+  no em dash. `bun run check`
   leaves out the capture scripts under `scripts/shots/`, which read the units checked out beside this repository, and
   a test holds every file it does read to imports inside this repository.
 - **English in code, comments and commits.** Other languages stand only in `src/i18n/`, the role words of

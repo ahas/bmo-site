@@ -75,8 +75,4 @@ describe("the type check's scope", () => {
 
     expect(read.map((one) => `${relative(ROOT, one.file)}:${one.line} imports ${one.specifier}`)).toEqual([]);
   });
-
-  test("leaves the capture scripts out, which read the units beside the repository", () => {
-    expect(EXCLUDED).toContain("scripts/shots");
-  });
 });

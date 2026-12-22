@@ -238,7 +238,7 @@ const MARK_SIGN = { yes: "✓", partial: "", none: "" } as const;
                 const number = mark === "partial" ? noteNumber(`${row.capability}.${product}`) : 0;
 
                 return (
-                  <td data-kind={NAMES[product]} data-mark={mark}>
+                  <td data-kind={NAMES[product]}>
                     <span class:list={["mark", `mark-${mark}`]} aria-hidden="true">{MARK_SIGN[mark]}</span>
                     <span class="mark-word">{t.compare.marks[mark]}</span>
                     {number > 0 && (

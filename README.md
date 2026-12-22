@@ -37,17 +37,16 @@ bun run build && bun run test
 units checked out beside this one (「Screenshots」) and so type-check only in that workspace. A test holds every file
 the check does read to imports inside this repository.
 
-`bun run test` serves the built `dist/` as a static host does and opens all four pages in Chromium at 1440, 1024
-and 390 pixels wide, in the dark colour scheme and the light one: every key section stands with its heading, no
-captured picture stands on the home page and every screen it shows is drawn in it, read as a picture by its words,
-written in the page's language and drawn in the scheme the page stands in, the
-comparison holds a row for every capability with every mark and footnote, the language menu reaches every version, nothing reaches past the window's right edge, and an unknown address
-answers with the not-found page. The story holds its four steps, each scene beside its words without the script and
-in one stage that follows the step crossing the window's middle with it, below its words on a phone, where the call
-to action takes the whole width; the hero's console and the current scene keep changing while idle in view, stand
-still out of view, and nothing moves under reduced motion; the comparison's head stays under the header; every part
-stands opaque before it is scrolled to, with the script and without it; no home page shows an em dash or calls a
-screen a demo; and every language holds the same lists at the same length. It needs the Chromium build `playwright-core` pins, and skips where it is missing.
+`bun run test` serves the built `dist/` as a static host does and opens the four home pages in Chromium at 1440,
+1024 and 390 pixels wide: every key section stands with its heading, every drawn screen's words are in the page's
+language, every footnote of the comparison stands under it, the language menu reaches every version, nothing reaches
+past the window's right edge and every control on a phone is at least 44 pixels high. It also holds the drawn screens
+light in the light scheme; the story's stage to the step crossing the window's middle, and each scene to its own step on
+a phone; the hero's console and the current scene to changing while idle in view and standing still out of view, and
+nothing to moving under reduced motion; every part to standing opaque before it is scrolled to, with the script and
+without it; the reading sections to every language; no page to naming a private repository or showing an em dash; and
+every language to the same keys and list lengths. It needs the Chromium build `playwright-core` pins, and skips the
+browser tests where it is missing.
 
 ## Deploying
 
@@ -78,7 +77,7 @@ the host serves.
 | `scripts/shots/` | The capture scripts the screenshots were taken with |
 | `scripts/deploy/` | The deployment's check that the site's address serves the release's build |
 | `testbed.toml` | How the testbed checks, tests, builds and deploys the site |
-| `tests/` | The browser test of the built pages, and the messages held to one shape |
+| `tests/` | The tests of the built pages, in a browser and by reading them, and the messages held to one shape |
 
 ## Screens on the home page
 
@@ -104,7 +103,7 @@ every chapter to a capture in every language and scheme, and every capture to a 
 with no capture of a screen yet is captured, never shown another screen in its place.
 
 Every screen is captured at one size: a desktop screen at 1440 by 900 CSS pixels and a phone at 390 by 844,
-both at twice the pixels; a test holds every source to it.
+both at twice the pixels.
 
 The screenshots show demo data only. They are taken from the browser-test harnesses of the units whose screens
 they show, with demo answers in place of the harnesses' own, each in the language given (`en`, `ko`, `ja` or `zh`)

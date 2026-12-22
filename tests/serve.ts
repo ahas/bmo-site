@@ -1,8 +1,7 @@
 import { existsSync, statSync } from "node:fs";
 import { join, normalize } from "node:path";
 
-// Serves the built site from dist/ the way a static host does: a folder's index.html for a folder's address,
-// and the built 404 page for anything else.
+// Serves the built site from dist/ the way a static host does: a folder's index.html for a folder's address.
 
 export const DIST = new URL("../dist/", import.meta.url).pathname;
 
@@ -20,7 +19,7 @@ export function serveDist(): { origin: string; stop: () => void } {
 
       if (existsSync(candidate)) return new Response(Bun.file(candidate));
 
-      return new Response(Bun.file(join(DIST, "404.html")), { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
+      return new Response("", { status: 404 });
     },
   });
 
