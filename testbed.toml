@@ -45,11 +45,12 @@ data_root = "~/.local/share/bmo-site/data"
 env_links = [{ link = "publish.target", target = "env/publish-target" }]
 
 # The release's build copied whole onto the serving host before the flip, every file it no longer holds taken away
-# there; a copy that fails leaves the release unrecorded and the deploy tree where it stood.
+# there. A copy that fails is tried again, five times in all, since the host may drop a connection; one that keeps
+# failing leaves the release unrecorded and the deploy tree where it stood.
 [[deploy.step]]
 id = "publish"
 phase = "before-flip"
-command = "target=\"$(cat publish.target)\" && test -n \"$target\" && rsync -a --delete dist/ \"$target\""
+command = "target=\"$(cat publish.target)\" && test -n \"$target\" && for wait in 2 4 8 16 0; do rsync -a --delete dist/ \"$target\" && exit 0; sleep \"$wait\"; done; exit 1"
 
 # What the site's address serves held to the release's own build.
 [[deploy.step]]
