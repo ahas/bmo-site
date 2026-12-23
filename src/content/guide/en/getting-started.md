@@ -48,7 +48,7 @@ The guided install first asks once which install you want. The install kinds are
 |---|---|
 | Basic | The core of your own BMO: the console, the agents, memory, jobs, web reading, reports and vision |
 | All-in-one | Every public unit, both chat services and the units for machines and GPU cards among them. Offered only once the channel carries every unit |
-| Custom | Basic plus the extensions you pick, such as research, notes or the calendar |
+| Custom | Basic plus the extensions you pick, such as research, projects, notes or the calendar |
 
 Basic and Custom pick one place to talk with BMO: the web console alone, or Telegram or Discord as well. All-in-one installs both.
 
@@ -78,7 +78,7 @@ If something fails on the way, you don't need to start over. Run `bmo install --
 
 The guided install tells you the console's address. Open the console and sign in, then send your chat bot a message to check that BMO answers. `bmo` in a terminal lists its commands.
 
-- **Adding an extension:** `bmo extension list` shows the extensions the channel carries, the installed ones marked, and `bmo extension add <name>` adds one (for example `bmo-research`). Once BMO is running, this is BMO's own work too: BMO adds one only when you approve that one unit.
+- **Adding an extension:** `bmo extension list` shows the extensions the channel carries, the installed ones marked, and `bmo extension add <name>` adds one (for example `bmo-research` or `bmo-project`). Once BMO is running, this is BMO's own work too: BMO adds one only when you approve that one unit.
 - **Updating:** `bmo upgrade` moves every installed unit to the channel's newest. The package itself moves with `sudo apt-get update && sudo apt-get install bmo`.
 
 ## The getting started guide

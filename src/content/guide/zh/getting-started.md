@@ -48,7 +48,7 @@ PostgreSQL、Redis、ffmpeg、Python 等系统程序由 `bmo` 软件包一并安
 |---|---|
 | 基础 | 你自己的 BMO 的核心：控制台、智能体、记忆、作业、网页读取、报告、视觉 |
 | 全合一 | 所有公开单元，包括两个聊天服务以及管理机器和 GPU 卡的单元。只有频道里所有单元都就绪时才能选择 |
-| 自定义 | 在基础上加上你挑选的扩展，例如调研、笔记或日历 |
+| 自定义 | 在基础上加上你挑选的扩展，例如调研、项目、笔记或日历 |
 
 基础和自定义要选一个和 BMO 对话的地方：只用网页控制台，或者再加上 Telegram 或 Discord。全合一两个都装。
 
@@ -78,7 +78,7 @@ PostgreSQL、Redis、ffmpeg、Python 等系统程序由 `bmo` 软件包一并安
 
 引导式安装会告诉你控制台的地址。打开控制台登录，再给聊天机器人发一条消息，确认 BMO 会回答。在终端里输入 `bmo` 可以看到它的命令。
 
-- **添加扩展：** `bmo extension list` 列出频道里的扩展并标出已安装的，`bmo extension add <名称>` 逐个添加（例如 `bmo-research`）。BMO 已经在运行时，这也是 BMO 自己的工作：只有你批准了那一个单元，BMO 才会添加。
+- **添加扩展：** `bmo extension list` 列出频道里的扩展并标出已安装的，`bmo extension add <名称>` 逐个添加（例如 `bmo-research`、`bmo-project`）。BMO 已经在运行时，这也是 BMO 自己的工作：只有你批准了那一个单元，BMO 才会添加。
 - **更新：** `bmo upgrade` 把已安装的所有单元升级到频道的最新版本。软件包本身用 `sudo apt-get update && sudo apt-get install bmo` 升级。
 
 ## 入门指南

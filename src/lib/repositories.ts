@@ -43,6 +43,7 @@ export const REPOSITORY_GROUPS: RepositoryGroup[] = [
     title: { en: "Work", ko: "업무", ja: "仕事", zh: "工作" },
     items: [
       r("bmo-job", "Items, queues, leases and questions", "항목, 대기열, 임대, 질문", "項目、キュー、リース、質問", "工作项、队列、租约与提问"),
+      r("bmo-project", "The space one undertaking is carried on in: its links, goals, issues, workers, queue and room", "일 하나를 이어 가는 공간: 링크, 목표, 이슈, 워커, 대기열, 방", "ひとつの仕事を進めるための場所：リンク、目標、課題、ワーカー、キュー、ルーム", "推进一项事业的空间：链接、目标、议题、工作者、队列与房间"),
       r("bmo-testbed", "The build queue, checks, suite and deployment", "빌드 대기열, 검사, 테스트, 배포", "ビルドキュー、チェック、テスト、デプロイ", "构建队列、检查、测试与部署"),
       r("bmo-review", "Code review over registered checkouts", "등록된 체크아웃의 코드 리뷰", "登録済みチェックアウトのコードレビュー", "对已登记检出目录的代码评审"),
       r("bmo-research", "Research runs filed as documents", "문서로 남는 리서치", "ドキュメントとして残るリサーチ", "以文档形式存档的调研"),
