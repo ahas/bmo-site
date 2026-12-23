@@ -4,6 +4,6 @@
   "scripts/shots/console-apps-shot.ts": 51,
   "scripts/shots/demo.ts": 63,
   "scripts/shots/note-shot.ts": 18,
-  "src/lib/repositories.ts": 43,
+  "src/lib/repositories.ts": 44,
   "tests/pages.test.ts": 3
 }
