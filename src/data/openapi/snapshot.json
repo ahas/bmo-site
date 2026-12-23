@@ -2,7 +2,7 @@
   "units": [
     {
       "name": "bmo-receiver",
-      "commit": "88e952aba352885f00eec7f7cf89827154efa860",
+      "commit": "1fcee659f2da4f0f344e18eed5fb24308ff5d2b8",
       "operations": 170
     },
     {
@@ -12,8 +12,8 @@
     },
     {
       "name": "bmo-agency",
-      "commit": "db4c238bd83f3f3a6bf4d4ef894f81de57e33789",
-      "operations": 312
+      "commit": "ba62430fcc96082691a3f2881977155c81e3b729",
+      "operations": 313
     },
     {
       "name": "bmo-brain",
@@ -22,12 +22,12 @@
     },
     {
       "name": "bmo-pocket",
-      "commit": "17ae7173f5788284ed2db4af72dab6c307a3799c",
+      "commit": "680dd6de73bbd4cc9bda6602b46916542d2c6696",
       "operations": 21
     },
     {
       "name": "bmo-web",
-      "commit": "c1cde398b6237f7375fc683470c9aafae5370599",
+      "commit": "a901a8c36d52e0aba0d7cbad0f267aa5abb4ca84",
       "operations": 202
     },
     {
@@ -47,12 +47,12 @@
     },
     {
       "name": "bmo-job",
-      "commit": "beb8f3fa2f8887890c73feb88f76f69841cdacad",
+      "commit": "36b5a8a1a83172c4a026f5ed15bd9d90c19d0834",
       "operations": 46
     },
     {
       "name": "bmo-testbed",
-      "commit": "93b32cf081342aafe9871834c0241f9295e2dedc",
+      "commit": "906374eb45584844b723635e0ab574aad03c0c1b",
       "operations": 9
     },
     {
