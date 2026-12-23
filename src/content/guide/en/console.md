@@ -23,7 +23,7 @@ The platform administrator's home screen shows at a glance what rooms and agents
 
 - **"Search":** the search at the very top opens from anywhere with Ctrl+K (⌘K on a Mac). It finds screens and their tabs, rooms and agents, and people in your organisation by name.
 - **Screen groups:** the screens are split into three groups.
-  - "System services": the admin screens that look after the deployment, the screens heads of organisations use, and the "Store" everyone opens. "Organization", "Platform settings", "Agency", "Brain" and others are here, and everyone with an account sees at least the "Store" in this group.
+  - "System services": the admin screens that look after the deployment, the screens heads of organisations use, and the "Marketplace" everyone opens. "Organization", "Platform settings", "Agency", "Brain" and others are here, and everyone with an account sees at least the "Marketplace" in this group.
   - "Applications": screens for everyday use, such as "Notes", "Calendar", "Artifacts" and "Mail".
   - "My apps": the screens of personal apps your BMO made for you. If an app's name isn't written in your language, it is shown translated, with the original name in a tooltip.
 - **"Rooms":** your list of rooms. Pinned rooms stay at the top, and when a new message arrives the room moves up and shows an unread count.
@@ -72,7 +72,7 @@ When you hand BMO a piece of work, such as "fix this bug", BMO files it as a TOD
 | "Machine" | The machines linked to your account and their status, and "Disconnect device" |
 | "Desktop" | App settings and the "Update channel", shown only when the console is opened inside the desktop app |
 | "Secrets" | Where you leave API keys or passwords without putting them in a conversation |
-| "My personal apps", "My skills" | The apps and MCP servers BMO made for you, and the skills you made or installed from the store |
+| "My personal apps", "My skills" | The apps and MCP servers BMO made for you, and the skills you made or installed from the marketplace |
 | "Theme", "Rooms" | Language, display mode, auto-translate, theme and room colours |
 
 The platform administrator also has "Notifications" and "Voice briefing".

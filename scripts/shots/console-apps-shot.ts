@@ -1,7 +1,7 @@
 // The console's organisation and app screens on the console bmo-web stands up for its browser tests (its
 // tests/support/browser-console.ts), in the language given and in both colour schemes, each answered with a demo
-// company: the organisation screen's agents tab for a team three links down the delegation chain, the company's app
-// catalogue, the reader's own personal apps in the settings, and the language picker of the display settings. Usage:
+// company: the organisation screen's agents tab for a team three links down the delegation chain, the company's
+// marketplace, the reader's own personal apps in the settings, and the language picker of the display settings. Usage:
 // `bun scripts/shots/console-apps-shot.ts <en|ko|ja|zh> [org|catalogue|personal-apps|language ...]`, every screen where
 // none is named.
 import { chromium } from "playwright-core";
@@ -30,7 +30,7 @@ interface Words {
   review: string;
   /** What ends a sentence in the language, after an app's description in the reader's own list. */
   stop: string;
-  apps: Record<"weekly" | "rates" | "rooms" | "receipts" | "trip" | "sheet" | "review" | "issues", App>;
+  apps: Record<"weekly" | "rates" | "rooms" | "receipts" | "trip" | "sheet" | "review" | "issues" | "kit", App>;
 }
 
 const WORDS: Record<Locale, Words> = {
@@ -53,6 +53,7 @@ const WORDS: Record<Locale, Words> = {
       sheet: ["지출 시트 올리기", "정리한 지출 표를 팀 스프레드시트에 올립니다"],
       review: ["코드 리뷰 체크리스트", "리뷰할 때 확인할 항목과 의견을 쓰는 방식을 에이전트에게 알려 주는 스킬"],
       issues: ["이슈 트래커", "팀 이슈 트래커의 이슈를 찾고 읽는 MCP 서버"],
+      kit: ["개발팀 도구 모음", "코드 리뷰 체크리스트와 이슈 트래커를 함께 설치합니다"],
     },
   },
   en: {
@@ -74,6 +75,7 @@ const WORDS: Record<Locale, Words> = {
       sheet: ["Expense sheet upload", "Uploads the sorted expense table to the team's spreadsheet"],
       review: ["Code review checklist", "A skill telling an agent what to check in a review and how to write its comments"],
       issues: ["Issue tracker", "An MCP server that finds and reads issues in the team's tracker"],
+      kit: ["Developer toolkit", "Installs the code review checklist and the issue tracker together"],
     },
   },
   ja: {
@@ -95,6 +97,7 @@ const WORDS: Record<Locale, Words> = {
       sheet: ["支出シートのアップロード", "まとめた支出表をチームのスプレッドシートに上げます"],
       review: ["コードレビューのチェックリスト", "レビューで確認する項目とコメントの書き方をエージェントに伝えるスキル"],
       issues: ["課題トラッカー", "チームの課題トラッカーの課題を探して読む MCP サーバー"],
+      kit: ["開発チームのツールセット", "コードレビューのチェックリストと課題トラッカーをまとめてインストールします"],
     },
   },
   zh: {
@@ -116,6 +119,7 @@ const WORDS: Record<Locale, Words> = {
       sheet: ["上传支出表", "把整理好的支出表上传到团队的电子表格"],
       review: ["代码评审清单", "告诉智能体评审时要检查什么、如何写意见的技能"],
       issues: ["问题跟踪器", "查找并读取团队问题跟踪器中问题的 MCP 服务器"],
+      kit: ["开发组工具集", "一起安装代码评审清单和问题跟踪器"],
     },
   },
 };
@@ -183,37 +187,48 @@ async function answerOrganization(context: BrowserContext, words: Words): Promis
   await context.route(/\/api\/organization\/units\/\d+\/agent-permissions$/, (route) => route.fulfill({ json: permissions }));
 }
 
-// --- The company's app catalogue: personal apps its people shared ---
+// --- The company's marketplace: the plugins its people shared ---
 
 function catalogueOf(words: Words, language: string) {
   const review = { state: "written", report: words.review, at: NOW - 3 * DAY };
-  const may = { install: true, update: false, uninstall: false, clone: true, withdraw: false, approve: false, promote: false, recall: [], turnOn: [], translate: false, text: false };
-  const app = (id: string, [title, description]: readonly [string, string], maker: string, installs: number, over: Record<string, unknown> = {}) => {
-    const permissions = (over.permissions as { network: string[]; secrets: string[] } | undefined) ?? { network: [], secrets: [] };
+  const may = { install: true, update: false, uninstall: false, clone: true, withdraw: false, approve: false, promote: false, recall: [], turnOn: [], turnOnOwn: false, translate: false, text: false };
+  const none = { network: [] as string[], secrets: [] as string[] };
+  const part = (kind: "app" | "skill" | "mcp", name: string, [title, description]: readonly [string, string], permissions = none) => ({
+    kind, name, path: "", titles: { [language]: title }, descriptions: { [language]: description }, permissions, tools: [], hooks: [], server: null,
+  });
+  const plugin = (id: string, [title, description]: readonly [string, string], category: string, maker: string, installs: number, age: number, over: Record<string, unknown> = {}) => {
+    const name = id.replace(/-/g, "_");
+    const permissions = (over.permissions as typeof none | undefined) ?? none;
+    const parts = (over.parts as ReturnType<typeof part>[] | undefined) ?? [part("app", name, [title, description], permissions)];
+    const sharedAt = (NOW - age * DAY) * 1000;
 
     return {
-      id, key: `shared-1-${id}`, kind: "app", name: id.replace(/-/g, "_"), title, description, language, titles: { [language]: title }, descriptions: { [language]: description }, machine: [], server: null,
+      id, key: `shared-1-${id}`, kind: parts.length > 1 ? "plugin" : parts[0]!.kind, name, title, description, language, titles: { [language]: title }, descriptions: { [language]: description }, machine: [], names: {}, server: null,
+      parts, leftOut: [], listing: { category, details: {}, icon: null, links: { documentation: null, support: null, website: null, privacy: null }, developer: null },
+      sharedAt, extension: null, builtIn: false, on: null, origin: null, registryOrigin: null,
       maker, owner: maker, targets: [{ company: true }], version: "1.0.0",
-      versions: [{ version: "1.0.0", sharedAt: NOW - 5 * DAY, sourceHash: "demo", permissions, review }], permissions, review,
+      versions: [{ version: "1.0.0", sharedAt, sourceHash: "demo", permissions, memories: [], review, parts, leftOut: [] }], permissions, memories: [], review,
       approval: { required: false, approved: true }, installs, withdrawn: null, promotion: null, installed: null, updateWaiting: false, permissionsGrown: false, may,
       ...over,
     };
   };
+  const tracker = { network: ["issues.example.com"], secrets: ["ISSUES_TOKEN"] };
 
   return {
     company: words.company,
+    me: "1",
     ceiling: ["team", "heads", "company"],
     apps: [
-      app("weekly-report", words.apps.weekly, "2", 23, { installed: { version: "1.0.0", how: "unit" } }),
-      app("exchange-alert", words.apps.rates, "3", 8, { permissions: { network: ["rates.example.com"], secrets: [] }, updateWaiting: true, installed: { version: "0.9.0", how: "self" } }),
-      app("meeting-rooms", words.apps.rooms, "4", 0, { permissions: { network: ["rooms.example.com"], secrets: ["ROOMS_TOKEN"] }, approval: { required: true, approved: false } }),
-      app("receipt-table", words.apps.receipts, "1", 12, { installed: { version: "1.0.0", how: "self" } }),
-      app("trip-plan", words.apps.trip, "5", 5),
-      app("review-checklist", words.apps.review, "2", 17, { kind: "skill", installed: { version: "1.0.0", how: "self" } }),
-      app("issue-tracker", words.apps.issues, "3", 9, {
-        kind: "mcp", permissions: { network: ["issues.example.com"], secrets: ["ISSUES_TOKEN"] },
-        server: { transport: "remote", url: "https://issues.example.com/mcp", auth: "bearer", header: null, secret: "ISSUES_TOKEN" },
+      plugin("weekly-report", words.apps.weekly, "productivity", "2", 23, 30, { installed: { version: "1.0.0", how: "unit" } }),
+      plugin("dev-toolkit", words.apps.kit, "development", "3", 17, 12, {
+        permissions: tracker,
+        parts: [part("skill", "review_checklist", words.apps.review), part("mcp", "issue_tracker", words.apps.issues, tracker)],
+        installed: { version: "1.0.0", how: "self" },
       }),
+      plugin("receipt-table", words.apps.receipts, "files-documents", "1", 12, 20, { installed: { version: "1.0.0", how: "self" } }),
+      plugin("exchange-alert", words.apps.rates, "business-operations", "3", 8, 9, { permissions: { network: ["rates.example.com"], secrets: [] }, updateWaiting: true, installed: { version: "0.9.0", how: "self" } }),
+      plugin("trip-plan", words.apps.trip, "utilities", "5", 5, 1),
+      plugin("meeting-rooms", words.apps.rooms, "communication", "4", 0, 5, { permissions: { network: ["rooms.example.com"], secrets: ["ROOMS_TOKEN"] }, approval: { required: true, approved: false } }),
     ],
     notices: [{ kind: "shared", app: "trip-plan", at: NOW - 3600 }],
     seenAt: NOW - 2 * DAY,
@@ -261,11 +276,11 @@ const SCREENS: Record<string, (context: BrowserContext, locale: Locale) => Promi
     return page;
   },
   async catalogue(context, locale) {
-    await context.route(/\/api\/account\/app-catalogue$/, (route) => route.fulfill({ json: catalogueOf(WORDS[locale], packName(locale)) }));
+    await context.route(/\/api\/account\/app-catalogue(\?|$)/, (route) => route.fulfill({ json: catalogueOf(WORDS[locale], packName(locale)) }));
 
     const page = await context.newPage();
 
-    await page.goto(`${ORIGIN}/app-catalogue`);
+    await page.goto(`${ORIGIN}/marketplace`);
     await settle(page, WORDS[locale].apps.weekly[0], locale);
 
     return page;

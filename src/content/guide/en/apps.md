@@ -1,10 +1,10 @@
 ---
 title: "Apps and personal tools"
-description: "The personal apps BMO makes for you, skills and MCP servers, the store for sharing within the company, and what an app is allowed to reach (isolation, network and secrets)."
+description: "The personal apps BMO makes for you, skills and MCP servers, the marketplace for sharing plugins within the company, and what an app is allowed to reach (isolation, network and secrets)."
 order: 5
 shots:
   - name: catalogue
-    alt: "The store: app search and the sharing scope and kind filters at the top, and below them the list of shared apps, skills and MCP servers with their status marks and install counts"
+    alt: "The marketplace: plugin search and the share button at the top with the category, contents, sharing scope and sort choices, and below them a card for each plugin with its icon, name, one-line description, what it holds and its install count"
   - name: personal-apps
     alt: "My personal apps in settings: each app with its description, update time, version, the network addresses and secret names it uses, and buttons to share, go back a version or delete"
 ---
@@ -68,31 +68,44 @@ Network and secret use stay off until the platform allows them for the company. 
 
 ## Sharing
 
-Click "Share" and, in the "Share the app" window ("Share skill" for a skill), choose "Team", "Heads above" or "Whole company". You can only choose as far as your organisation allows.
+You share the apps, skills and MCP servers you made as a **plugin**. One plugin holds as many of them as you like: skills and MCP servers alone, or an app along with them. Click "Share a plugin" in the marketplace, or "Share" in "My personal apps" or "My skills" (that item comes already picked), and the "Share plugin" window opens. It has three tabs.
 
-Sharing happens only within your own company. The app's source is copied to the company store, and each recipient's PC builds that source itself to make its own copy. Each recipient's data stays on their own PC. For every shared version, a review agent writes a "Review report" on what the app does and whether it tries to use more than its manifest says. If the organisation requires it, others can install the app only after a head gives their "Approve".
+- **"Contents":** pick from one list of your apps, MCP servers and skills. A copy installed from the marketplace can't be shared again.
+- **"Listing":** write its "Key", "Name", "Category", "One-line description", "Description" and "Icon", and links to documentation, support, a website and a privacy policy. Links must be `https://` addresses, and the icon an SVG of at most 64 KB. The "Key" is used in the address and set only on the first share.
+- **"Shared with":** choose "Team", "Heads above" or "Whole company". You can only choose as far as your organisation allows.
 
-## The store
+The "Category" says what a plugin is used for, apart from what it holds: "Files and documents", "Communication", "Productivity", "Data and analysis", "Development", "Design and media", "Business operations", "Research and learning" or "Utilities". A plugin with none shows as "Other".
 
-The "Store" under "System services" in the sidebar gathers the apps, skills and MCP servers people in the company have shared. Everyone with an account can open it. Other companies' items don't appear.
+From the menu on a plugin's page, "Share a new version" adds or removes what it holds, and "Edit listing" changes how it is presented without making a new version.
 
-- At the top are "Find an app" and two filters: "Shared with" ("All", "Team", "Heads above", "Whole company", "Named directly") and "Kind" ("All kinds", "App", "Skill", "MCP").
-- Newly shared items, updates that need checking and items waiting for your approval gather in "Notices", and "Mark all read" clears them.
-- Each line shows a kind icon, the name, who made it, what it does, a status icon such as "Installed", "Update available" or "Awaiting approval", and the install count.
-- Click an item to see its kind, who made it, its version, when it was shared, its installs, who it is shared with, its "Permissions", its "Review report", and "View source" to read its source. For an MCP server, "Connection" shows the remote address and the authentication method, the names of the secrets it uses, or the command it runs on your PC. A skill is marked "No permissions", saying the agents it is attached to use it only as instructions.
-- "Install" makes your own copy: apps and MCP servers are installed on your PC, and skills are kept by BMO. When there is a new version, "Update" moves you to it, and a new version that asks for no more permissions arrives on its own.
-- The menu has "Approve", "Clone" (bring it in as your own, which then gets no more updates), "Request platform app", "Fill other languages", "Delete" and "Stop sharing".
+Sharing happens only within your own company. The source of what a plugin holds is copied to the company marketplace, and each recipient's PC builds an app's source itself to make its own copy. Each recipient's data stays on their own PC. For every shared version, a review agent writes a "Review report" on what it does and whether it tries to use more than its manifest says. If the organisation requires it, others can install it only after a head gives their "Approve".
 
-**You read it in your language.** If an item's name and description are written in your language they appear as they are; if they were filled in by translation they appear with the "Translated by the translator" mark. If there is no text in your language, it is translated when you view it, and you switch between "Show original" and "Show translation". Review reports are read the same way. The maker and heads can use "Fill other languages" to fill in, with the translator, whichever of the console's four languages are missing.
+## The marketplace
 
-Heads also have "Set in organisation". Clicking "Open" goes to the organisation screen's "Apps, tools & skills" tab, where they turn the app on for that organisation, installing it on everyone's PC, turn it off, or use "Recall" to remove it from every PC in that organisation and keep it off.
+The "Marketplace" (BMO Marketplace) under "System services" in the sidebar gathers the plugins people in the company have shared. Everyone with an account can open it. Other companies' plugins don't appear.
+
+- At the top are "Find a plugin" and four choices: "Category", "Contents" ("App", "Skill", "MCP", "Other items"), "Shared with" and "Sort" ("Most installed", "Newest", "By name"). What you choose stays in the address.
+- Each card shows the icon, name, one-line description, how many items of each kind it holds, the developer and the install count, with status marks such as "Installed", "Update available" or "Awaiting approval".
+- Newly shared plugins, updates that need checking and plugins waiting for your approval gather in "Notices", and "Mark all read" clears them.
+
+**A plugin's page.** Click a card to open the plugin's own page, at its own address. It shows the name, one-line description, the "Install" button, "Category", "Developer", the date "Added", links, the description, the apps, skills and MCP servers it holds with each one's tools and permissions, what is "Not installed", and "Related plugins". The "Review and versions" tab has the review report and the version history, and the "Source" tab the source.
+
+**Installing and updating.** "Install" first shows what the plugin holds and what each item asks for, and on your confirmation installs all of it together. A plugin holding an app or an MCP server needs your PC linked. Installed skills and MCP servers are used once you attach them with "Attach to agents". A new version that adds no item, permission or hook arrives on its own. One that does shows what is added, what is removed and which permissions grow, and moves only when you click "Update". "Delete" removes everything the plugin holds.
+
+**What is not installed.** A repository written for another tool can hold parts BMO has no place for, such as hooks, commands and agents. BMO neither installs nor runs them, and tells you what they are before you install, so the plugin may behave differently from its original. To install from a GitHub repository's address, click "Install from a repository". A repository with several skills in a `skills/` folder installs as one plugin even without a BMO manifest.
+
+The menu has "Approve", "Clone" (bring it in as your own, which then gets no more updates), "Request platform app", "Fill other languages", "Delete" and "Stop sharing".
+
+**You read it in your language.** If a plugin's name and description are written in your language they appear as they are; if they were filled in by translation they appear with the "Translated by the translator" mark. If there is no text in your language, it is translated when you view it, and you switch between "Show original" and "Show translation". Review reports are read the same way. Whoever may edit the listing, and the maker's head, can use "Fill other languages" to fill in, with the translator, whichever of the console's four languages are missing.
+
+A head's plugin page also has an "Organisation" group. Clicking "Open" goes to the organisation screen's "Apps, tools & skills" tab, where they turn the app on for that organisation, installing it on everyone's PC, turn it off, or use "Recall" to remove it from every PC in that organisation and keep it off.
 
 ## Stopping sharing and recalling
 
 - **"Stop sharing"** is done by the maker or owner, and blocks only new installs. Copies already installed keep running.
 - **"Recall"** is done by a head (in their own organisation) or the platform administrator (across the whole platform). It removes every copy in that scope and stops it from being turned on again.
 
-If the maker leaves the company, the apps they shared stay in the store and their head becomes the new owner.
+If the maker leaves the company, the plugins they shared stay in the marketplace and their head becomes the new owner.
 
 ## Good to know
 

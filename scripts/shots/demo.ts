@@ -111,7 +111,11 @@ const ITEM_BASE = {
 };
 
 export function item(id: number, title: string, over: Record<string, unknown> = {}) {
-  return { ...ITEM_BASE, id, title, priority: id, ...over };
+  // Where the item stands on its road, as the console reads a row's state from it.
+  const state = over.done ? "done" : over.running ? "working" : "waiting";
+  const place = { item: id, state, job: null, stage: null, stages: null, liveStage: null, reviewWaits: null, repository: null, commit: null, waitingCommits: [], wait: null, waitReason: null, jobWaiting: null, jobStalled: null, jobLooping: null, heldBy: null, at: null };
+
+  return { ...ITEM_BASE, id, title, priority: id, place, ...over };
 }
 
 /** The TODO items' titles, by item id, in one language. */
@@ -182,14 +186,16 @@ export function doneOf(locale: Locale) {
 /** Visible labels the server's stand-ins render themselves, swapped in the page for demo names. */
 const NEUTRAL_SWAPS: [string, string][] = [
   ["Agent A", "BMO"],
+  ["Agent C", "Mina"],
   ["agent-topbar", "Alex"],
   ["Repository A", "bmo-note"],
   ["claude-02", "account 1"],
 ];
 
 /** The stand-ins' screen and room names, each swapped for its demo name in one language. */
-function localSwaps(screens: [string, string, string], rooms: Record<string, string>): [string, string][] {
+function localSwaps(screens: [string, string, string, string], rooms: Record<string, string>): [string, string][] {
   return [
+    ["screen-named-administrator", screens[3]],
     ["screen-a", screens[0]],
     ["screen-b", screens[1]],
     ["screen-released", screens[2]],
@@ -203,8 +209,8 @@ function localSwaps(screens: [string, string, string], rooms: Record<string, str
 }
 
 export const TEXT_SWAPS: Record<Locale, [string, string][]> = {
-  en: [...NEUTRAL_SWAPS, ...localSwaps(["Notes", "Calendar", "Documents"], ROOM_TITLES.en)],
-  ko: [...NEUTRAL_SWAPS, ...localSwaps(["노트", "캘린더", "문서"], ROOM_TITLES.ko)],
-  ja: [...NEUTRAL_SWAPS, ...localSwaps(["ノート", "カレンダー", "ドキュメント"], ROOM_TITLES.ja)],
-  zh: [...NEUTRAL_SWAPS, ...localSwaps(["笔记", "日历", "文档"], ROOM_TITLES.zh)],
+  en: [...NEUTRAL_SWAPS, ...localSwaps(["Notes", "Calendar", "Documents", "Admin"], ROOM_TITLES.en)],
+  ko: [...NEUTRAL_SWAPS, ...localSwaps(["노트", "캘린더", "문서", "관리"], ROOM_TITLES.ko)],
+  ja: [...NEUTRAL_SWAPS, ...localSwaps(["ノート", "カレンダー", "ドキュメント", "管理"], ROOM_TITLES.ja)],
+  zh: [...NEUTRAL_SWAPS, ...localSwaps(["笔记", "日历", "文档", "管理"], ROOM_TITLES.zh)],
 };

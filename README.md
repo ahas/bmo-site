@@ -115,7 +115,7 @@ and in both schemes:
 - `scripts/shots/console-screens-shot.ts <language> [agents|cards]`: on the same console, the agency's roles and the
   GPU cards of the monitor's services tab.
 - `scripts/shots/console-apps-shot.ts <language> [org|catalogue|personal-apps|language]`: on the same console, with
-  a demo company, the organisation screen's agents tab for a team, the app catalogue, the reader's personal apps and
+  a demo company, the organisation screen's agents tab for a team, the marketplace, the reader's personal apps and
   the language menu of the display settings.
 - `scripts/shots/brain-shot.ts <language>`: a person's memories and sheet on `bmo-brain`'s browser host.
 - `scripts/shots/artifact-shot.ts <language>`: an archive document, on `bmo-artifact`'s browser host.
