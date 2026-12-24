@@ -2,6 +2,7 @@
 import GithubMark from "./GithubMark.astro";
 import HeroConsole from "./console/HeroConsole.astro";
 import { messagesFor } from "../i18n";
+import { CATCHPHRASE_LINES, CATCHPHRASE_MARK } from "../i18n/catchphrase";
 import { currentRelease } from "../lib/release";
 import { UMBRELLA_URL } from "../lib/site";
 
@@ -14,14 +15,12 @@ interface Props {
 const { locale } = Astro.props;
 const t = messagesFor(locale);
 const release = await currentRelease();
-// The hero's title, a word at a time where the language spaces its words and a line at a time where it does not, so
-// each part can rise in turn; the marked word keeps the line drawn under it.
-const SPACED = locale === "en" || locale === "ko";
-const titleParts = t.hero.titleLines.map((line, lineIndex) => {
-  const at = line.indexOf(t.hero.titleMark);
-  const segments = at < 0 ? [{ text: line, mark: false }] : [{ text: line.slice(0, at), mark: false }, { text: t.hero.titleMark, mark: true }, { text: line.slice(at + t.hero.titleMark.length), mark: false }];
+// The title rises a word at a time; the marked words and what follows them stay on one line.
+const words = (text: string) => text.split(/(?<= )/).filter(Boolean);
+const titleLines = CATCHPHRASE_LINES.map((line) => {
+  const [before, after] = line.split(CATCHPHRASE_MARK);
 
-  return segments.flatMap((segment) => (segment.mark ? [segment] : SPACED ? segment.text.split(/(?<= )/).filter(Boolean).map((text) => ({ text, mark: false })) : segment.text ? [segment] : [])).map((part) => ({ ...part, line: lineIndex }));
+  return { words: words(before), after };
 });
 let wordIndex = 0;
 ---
@@ -30,18 +29,17 @@ let wordIndex = 0;
   <div class="container hero-copy">
     <div class="hero-lead">
       <p class="eyebrow hero-rise" style="--d: 0s">{t.hero.eyebrow}</p>
-      <h1 id="hero-title" class="hero-title display">
+      <h1 id="hero-title" class="hero-title display" lang="en">
         {
-          titleParts.map((parts) => (
-            <span class="hero-line">
-              {parts.map((part) =>
-                part.mark ? (
-                  <span class="w hero-mark" style={`--wi: ${wordIndex++}`}>{part.text}<svg class="hero-mark-line" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11.5C58 5.5 128 3.2 206 4.6c33 .6 63 2.2 91 4.6" pathLength="1" /></svg></span>
-                ) : (
-                  <span class="w" style={`--wi: ${SPACED ? wordIndex++ : (wordIndex++, part.line * 2)}`}>{part.text}</span>
-                ),
-              )}
-            </span>
+          titleLines.map((line, lineIndex) => (
+            <>
+              {lineIndex > 0 && " "}
+              <span class="hero-line">
+                {line.words.map((word) => <span class="w" style={`--wi: ${wordIndex++}`}>{word}</span>)}{line.after !== undefined && (
+                  <span class="w w-keep" style={`--wi: ${wordIndex++}`}><span class="hero-mark">{CATCHPHRASE_MARK}<svg class="hero-mark-line" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11.5C58 5.5 128 3.2 206 4.6c33 .6 63 2.2 91 4.6" pathLength="1" /></svg></span>{line.after}</span>
+                )}
+              </span>
+            </>
           ))
         }
       </h1>

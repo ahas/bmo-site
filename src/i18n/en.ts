@@ -11,9 +11,9 @@ export const en = {
   htmlLang: "en",
   path: "/",
   meta: {
-    title: "BMO: the AI team that carries what you say to the end",
+    title: "BMO: the open-source AI team that works with you in your chat rooms",
     description:
-      "Say one line in a chat room. BMO's team carries it to the end while you're away: it remembers what you told it, carries on with the next login when one hits its limit, and puts the previous release back if a deploy fails. Open source.",
+      "Say one line in a chat room. BMO's team keeps working while you're away: it remembers what you told it, carries on with the next login when one hits its limit, and puts the previous release back if a deploy fails. Open source.",
   },
   nav: {
     features: "Features",
@@ -31,8 +31,6 @@ export const en = {
   },
   hero: {
     eyebrow: "Open source · MIT licensed",
-    titleLines: ["Say it once.", "BMO carries it", "to the end."],
-    titleMark: "to the end",
     sub: "One line in Telegram, Discord or the console is enough. BMO's team keeps at it while you're away, remembers what you told it last month, carries on with the next login when one hits its limit, and puts the previous release back if a deploy fails.",
     download: "Download the desktop app",
     source: "View the source",
@@ -201,7 +199,7 @@ export const en = {
   },
   closing: {
     lines: ["Now", "just say it."],
-    sub: "Install BMO, connect a room and say what needs doing. Its team carries the work to the end, through the night and past a usage limit, and tells you in the room once it's live.",
+    sub: "Install BMO, connect a room and say what needs doing. Its team keeps working, through the night and past a usage limit, and tells you in the room once it's live.",
     cta: "Start on GitHub",
   },
   footer: {

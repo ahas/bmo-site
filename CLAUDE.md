@@ -5,8 +5,10 @@
   the page reads fully without it, and each module only adds motion, plays the drawn screens' live parts while they
   are in view, and lifts the story's scenes into its sticky stage.
 - **Four languages, one shape.** Every word a page shows lives in `src/i18n/` (`en.ts`, `ko.ts`, `ja.ts`, `zh.ts`),
-  which keep the same keys; a section takes its words from there, never inline. English is at `/`, Korean at
-  `/ko/`, Japanese at `/ja/`, Simplified Chinese at `/zh/`. Product names stay as they are in every language.
+  which keep the same keys; a section takes its words from there, never inline. The first screen's title is the English
+  catchphrase of `src/i18n/catchphrase.ts`, shown as written, capitals and all, in every language and never
+  translated. English is at `/`, Korean at `/ko/`, Japanese at `/ja/`, Simplified Chinese at `/zh/`. Product names
+  stay as they are in every language.
 - **The home page draws its screens; the guidebook captures its own.** The home page shows no screenshot: every
   screen it shows is drawn in the page by a component under `src/components/console/`, reproducing the console's own
   composition and tokens (the `.ui-console` scope: the console's teal and zinc theme, Pretendard, Material Symbols,

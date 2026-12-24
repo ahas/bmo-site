@@ -5,9 +5,9 @@ export const zh: Messages = {
   htmlLang: "zh-Hans",
   path: "/zh/",
   meta: {
-    title: "BMO：说一句，就帮你办到底的 AI 团队",
+    title: "BMO：在聊天室里与你一起工作的开源 AI 团队",
     description:
-      "在聊天室里说一句话。你不在的时候，BMO 的团队也会把事情办到底：记得你说过的话，一个登录到了上限就换下一个接着做，部署失败就换回上一个版本。开源。",
+      "在聊天室里说一句话。你不在的时候，BMO 的团队也会继续工作：记得你说过的话，一个登录到了上限就换下一个接着做，部署失败就换回上一个版本。开源。",
   },
   nav: {
     features: "功能",
@@ -25,8 +25,6 @@ export const zh: Messages = {
   },
   hero: {
     eyebrow: "开源 · MIT 许可",
-    titleLines: ["说一句就够了，", "BMO 替你", "做到底。"],
-    titleMark: "做到底",
     sub: "在 Telegram、Discord 或控制台里说一句就行。你不在的时候，BMO 的团队也一直在干活：记得你上个月说过的话，一个登录到了上限就换下一个接着做，部署失败就换回上一个版本。",
     download: "下载桌面应用",
     source: "查看源代码",
