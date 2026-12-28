@@ -3,12 +3,15 @@
 - **A static site.** Astro builds every page into `dist/`; no server code, no client framework. Script stays optional
   and inline, one small module per live area (the hero's console, the story's stage, each live fragment, the header):
   the page reads fully without it, and each module only adds motion, plays the drawn screens' live parts while they
-  are in view, and lifts the story's scenes into its sticky stage.
+  are in view, and lifts the story's scenes into its sticky stage. The one exception is language: the English home page's head moves
+  a reader of another language on, and a picked language is kept in the browser.
 - **Four languages, one shape.** Every word a page shows lives in `src/i18n/` (`en.ts`, `ko.ts`, `ja.ts`, `zh.ts`),
   which keep the same keys; a section takes its words from there, never inline. The first screen's title is the English
   catchphrase of `src/i18n/catchphrase.ts`, shown as written, capitals and all, in every language and never
   translated. English is at `/`, Korean at `/ko/`, Japanese at `/ja/`, Simplified Chinese at `/zh/`. Product names
-  stay as they are in every language.
+  stay as they are in every language. Opened from outside the site by a reader, `/` goes to the picked language, else
+  to the first of the device's languages the site has, English or none of them giving Korean in the `Asia/Seoul` time
+  zone and English elsewhere. An address under a language code and a search engine's collector are never moved.
 - **The home page draws its screens; the guidebook captures its own.** The home page shows no screenshot: every
   screen it shows is drawn in the page by a component under `src/components/console/`, reproducing the console's own
   composition and tokens (the `.ui-console` scope: the console's teal and zinc theme, Pretendard, Material Symbols,

@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { LOCALES, messagesFor } from "../i18n";
 
 const en = messagesFor("en");
-const languages = LOCALES.map((entry) => messagesFor(entry.code));
+const languages = LOCALES.map(({ code }) => ({ code, words: messagesFor(code) }));
 ---
 
 <Layout locale="en" title={`${en.notFound.title} · BMO`} noindex>
@@ -12,9 +12,9 @@ const languages = LOCALES.map((entry) => messagesFor(entry.code));
       <h1>404</h1>
       <ul class="not-found-list">
         {
-          languages.map((words) => (
+          languages.map(({ code, words }) => (
             <li lang={words.htmlLang}>
-              {words.notFound.body} <a href={words.path}>{words.notFound.home}</a>
+              {words.notFound.body} <a href={words.path} data-language={code}>{words.notFound.home}</a>
             </li>
           ))
         }

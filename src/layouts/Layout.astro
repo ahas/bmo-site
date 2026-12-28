@@ -3,7 +3,7 @@ import { getImage } from "astro:assets";
 
 import GithubMark from "../components/GithubMark.astro";
 import Logo from "../components/Logo.astro";
-import { LOCALES, messagesFor } from "../i18n";
+import { LANGUAGE_KEY, LOCALES, messagesFor } from "../i18n";
 import { COFFEE_URL, GITHUB_OWNER_URL, LICENSE_URL, SITE_URL, SPONSOR_URL, STRUCTURE_URL, UMBRELLA_URL } from "../lib/site";
 import { shot } from "../lib/shots";
 // The faces are served from the site itself: Mona Sans for every heading and line, JetBrains Mono for labels and
@@ -55,6 +55,7 @@ const sections = [
 <html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
+    <slot name="head" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0e0d" media="(prefers-color-scheme: dark)" />
@@ -105,6 +106,7 @@ const sections = [
                       hreflang={entry.messages.htmlLang}
                       lang={entry.messages.htmlLang}
                       aria-current={entry.code === locale ? "page" : undefined}
+                      data-language={entry.code}
                     >
                       {entry.name}
                     </a>
@@ -143,7 +145,7 @@ const sections = [
             languages
               .filter((entry) => entry.code !== locale)
               .map((entry) => (
-                <a href={entry.messages.path} hreflang={entry.messages.htmlLang} lang={entry.messages.htmlLang}>
+                <a href={entry.messages.path} hreflang={entry.messages.htmlLang} lang={entry.messages.htmlLang} data-language={entry.code}>
                   {entry.name}
                 </a>
               ))
@@ -151,7 +153,7 @@ const sections = [
         </nav>
       </div>
     </footer>
-    <script is:inline>
+    <script is:inline define:vars={{ languageKey: LANGUAGE_KEY }}>
       // Opens a reading section's contents list where it stands beside the page; on a narrow screen it stays folded above.
       (function () {
         if (!window.matchMedia("(min-width: 1000px)").matches) return;
@@ -171,6 +173,18 @@ const sections = [
         });
         document.addEventListener("click", function (event) {
           if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+      })();
+      // Keeps the language picked from a link, which the first address opens in from then on.
+      (function () {
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest("a[data-language]");
+          if (!link) return;
+          try {
+            localStorage.setItem(languageKey, link.getAttribute("data-language"));
+          } catch (error) {
+            // A browser that blocks storage keeps no choice; the link opens all the same.
+          }
         });
       })();
     </script>

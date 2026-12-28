@@ -1,4 +1,5 @@
 ---
+import FirstLanguage from "../../components/FirstLanguage.astro";
 import Home from "../../components/Home.astro";
 import Layout from "../../layouts/Layout.astro";
 import { localePaths } from "../../i18n";
@@ -17,5 +18,6 @@ const { locale } = Astro.props;
 ---
 
 <Layout locale={locale}>
+  <Fragment slot="head">{locale === "en" && <FirstLanguage />}</Fragment>
   <Home locale={locale} />
 </Layout>

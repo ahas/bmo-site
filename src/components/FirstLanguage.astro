@@ -1,0 +1,50 @@
+---
+import { LANGUAGE_KEY, LOCALES, messagesFor } from "../i18n";
+
+// Stands in the head of the English home page alone and takes a reader of another language to that language's page.
+const paths = Object.fromEntries(LOCALES.map(({ code }) => [code, messagesFor(code).path]));
+---
+
+<script is:inline data-first-language define:vars={{ paths, languageKey: LANGUAGE_KEY }}>
+  (function () {
+    // A visit from inside the site, or from a search engine's collector, stays where it asked to be.
+    if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+    if (/bot|crawl|spider|slurp|yeti|daumoa|inspectiontool/i.test(navigator.userAgent)) return;
+
+    function chosen() {
+      try {
+        var stored = localStorage.getItem(languageKey);
+        return Object.hasOwn(paths, stored) ? stored : null;
+      } catch (error) {
+        // A browser that blocks storage holds no choice.
+        return null;
+      }
+    }
+
+    function preferred() {
+      for (var i = 0; i < navigator.languages.length; i++) {
+        var code = navigator.languages[i].split("-")[0].toLowerCase();
+        if (Object.hasOwn(paths, code)) return code;
+      }
+      return null;
+    }
+
+    function device() {
+      var code = preferred();
+      if (code && code !== "en") return code;
+      return Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Seoul" ? "ko" : "en";
+    }
+
+    var language = chosen() || device();
+    if (language === "en") return;
+
+    var target = paths[language] + location.search + location.hash;
+    try {
+      document.documentElement.style.visibility = "hidden";
+      location.replace(target);
+    } catch (error) {
+      document.documentElement.style.visibility = "";
+      console.error(error);
+    }
+  })();
+</script>

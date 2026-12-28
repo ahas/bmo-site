@@ -7,9 +7,11 @@ Japanese at `/ja/` and Simplified Chinese at `/zh/`, with what an agent harness 
 what the release adds, the two desktop apps' downloads, how a unit is added, the list of public repositories and the questions people ask. The pages stand dark, and light where the reader's
 system asks for light. It is a static site built with [Astro](https://astro.build); nothing runs on a server and the pages
 ship no framework to the browser. The faces (Mona Sans, JetBrains Mono, Noto Sans for Korean, Japanese and Chinese,
-and the console's Pretendard) are npm packages the build serves from the site itself. The script a page carries is
-inline and optional: it only adds motion where the reader allows it, plays the drawn screens while they are in view
-and lifts the story's scenes into its stage, and every part of the page stands drawn without it.
+and the console's Pretendard) are npm packages the build serves from the site itself. The scripts a page carries are
+inline and optional: they add motion where the reader allows it, play the drawn screens while they are in view,
+lift the story's scenes into its stage and keep the language a reader picks, and every part of the page stands drawn
+without them. The first address, `/`, opens in the picked language, else in the device's (Korean also for an English or
+unlisted device in the `Asia/Seoul` time zone); the addresses under a language code move nobody.
 
 ## Build and preview
 
@@ -67,7 +69,8 @@ the host serves.
 | `src/pages/` | The localized pages under `[...locale]/` (the home page, the guidebook, the API reference and the release notes), the not-found page, the sitemap, the API search index and `/install.md` |
 | `src/components/Home.astro` | The landing page in one language: its sections in order, with the features, what's new, the console's screens and the closing words |
 | `src/components/Hero.astro`, `Difference.astro`, `Story.astro`, `Compare.astro`, `GetStarted.astro`, `Download.astro`, `Repositories.astro`, `Faq.astro` | The landing page's sections of their own: the hero, the struck-through difference, the four steps with their scenes, the comparison, get started, the downloads, the repositories and the questions people ask |
-| `src/components/LiveScript.astro` | The page's one inline script: reveals, the hero's tilt, the drawn screens' timelines and the story's stage |
+| `src/components/LiveScript.astro` | The home page's motion script: reveals, the hero's tilt, the drawn screens' timelines and the story's stage |
+| `src/components/FirstLanguage.astro` | The script of `/` that takes a reader of another language to that language's page |
 | `src/components/console/` | The console's shell, parts and screens the home page draws, one component a screen |
 | `src/layouts/Layout.astro` | The document head, the navigation and the footer |
 | `src/i18n/` | The words of the site, `en.ts`, `ko.ts`, `ja.ts` and `zh.ts` in one shape, and the words of the sections that stand apart |

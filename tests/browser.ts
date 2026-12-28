@@ -42,6 +42,8 @@ export function openSite() {
 
   return {
     url: (path: string) => `${server.origin}${path}`,
-    context: (width: typeof DESKTOP, options: BrowserContextOptions = {}) => browser.newContext({ viewport: width.viewport, isMobile: width.mobile, hasTouch: width.mobile, ...options }),
+    // An English device away from Korea, whatever this machine is set to: the first address moves no other reader.
+    context: (width: typeof DESKTOP, options: BrowserContextOptions = {}) =>
+      browser.newContext({ viewport: width.viewport, isMobile: width.mobile, hasTouch: width.mobile, locale: "en-US", timezoneId: "America/New_York", ...options }),
   };
 }

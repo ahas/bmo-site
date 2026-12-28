@@ -16,6 +16,9 @@ export const LOCALES: { code: Locale; name: string }[] = [
   { code: "zh", name: "简体中文" },
 ];
 
+/** Where the browser keeps the language a reader picked on the page. */
+export const LANGUAGE_KEY = "bmo-site-language";
+
 const MESSAGES: Record<Locale, Messages> = { en, ko, ja, zh };
 
 export function messagesFor(locale: Locale): Messages {
