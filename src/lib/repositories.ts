@@ -36,7 +36,7 @@ export const REPOSITORY_GROUPS: RepositoryGroup[] = [
       r("bmo-discord", "The Discord chat provider", "Discord 채팅 프로바이더", "Discord チャットプロバイダー", "Discord 聊天接入"),
       r("bmo-voice", "Trained voices and speech synthesis", "학습된 목소리와 음성 합성", "学習した声と音声合成", "训练好的声音与语音合成"),
       r("bmo-face", "The face on the case's screen and its editor", "케이스 화면의 얼굴과 편집기", "本体画面の顔とそのエディター", "机身屏幕上的面孔及其编辑器"),
-      r("bmo-persona", "BMO's persona: its voice, manner and lore", "BMO의 페르소나: 말투, 성격, 이야기", "BMO のペルソナ：話し方、性格、物語", "BMO 的人设：语气、性格与故事"),
+      r("bmo-persona", "An optional persona: BMO's voice, manner and lore", "선택해서 더하는 BMO 페르소나: 말투, 성격, 이야기", "任意で加える BMO のペルソナ：話し方、性格、物語", "可选添加的 BMO 人设：语气、性格与故事"),
     ],
   },
   {

@@ -31,7 +31,7 @@ export const FAQ: Record<Locale, FaqWords> = {
       },
       {
         q: "What happens the first time I sign in?",
-        a: "The console opens its start guide and asks, one step at a time, what BMO needs before it can answer you. On a fresh platform that starts with a provider for it: a Claude login on the server, a provider's API key or a local AI. It ends with your first conversation with BMO.",
+        a: "The console opens its start guide. As the administrator of a new platform you make your supervisor there, your own assistant: a provider for it if none is connected yet (a Claude login on the server, a provider's API key or a local AI), then its name and picture, its model and a persona, none by default. You can hear its greeting before you create it, and the guide ends with your first conversation.",
       },
       {
         q: "Do the agents deploy on their own?",
@@ -67,7 +67,7 @@ export const FAQ: Record<Locale, FaqWords> = {
       },
       {
         q: "처음 로그인하면 뭐가 나와요?",
-        a: "콘솔이 시작 안내를 열고, BMO가 나에게 답하기 전에 필요한 것을 한 단계씩 물어요. 처음 세운 플랫폼이라면 쓸 공급원부터 묻는데, 서버의 Claude 로그인, 공급자의 API 키, 로컬 AI 가운데 하나예요. 마지막은 BMO와의 첫 대화예요.",
+        a: "콘솔이 시작 안내를 열어요. 새 플랫폼의 관리자는 여기서 나만의 비서인 감독관을 만들어요. 연결된 공급원이 없으면 먼저 연결하고(서버의 Claude 로그인, 공급자의 API 키, 로컬 AI 중 하나), 이름과 사진, 모델, 페르소나(기본은 없음)를 정해요. 만들기 전에 인사를 들어 볼 수 있고, 마지막은 첫 대화예요.",
       },
       {
         q: "에이전트가 마음대로 배포하나요?",
@@ -103,7 +103,7 @@ export const FAQ: Record<Locale, FaqWords> = {
       },
       {
         q: "初めてログインすると何が出ますか？",
-        a: "コンソールがスタートガイドを開き、BMO があなたに答える前に必要なことを 1 段階ずつ尋ねます。立ち上げたばかりのプラットフォームなら、まず使う供給元を尋ねます。サーバーでの Claude ログイン、プロバイダーの API キー、ローカル AI のいずれかです。最後は BMO との最初の会話です。",
+        a: "コンソールがスタートガイドを開きます。新しいプラットフォームの管理者は、ここで自分だけのアシスタントであるスーパーバイザーを作ります。接続した供給元がなければ先に接続し（サーバーでの Claude ログイン、プロバイダーの API キー、ローカル AI のいずれか）、名前と写真、モデル、ペルソナ（初期値はなし）を決めます。作る前にあいさつを聞くことができ、最後は最初の会話です。",
       },
       {
         q: "エージェントが勝手にデプロイしますか？",
@@ -139,7 +139,7 @@ export const FAQ: Record<Locale, FaqWords> = {
       },
       {
         q: "第一次登录会看到什么？",
-        a: "控制台会打开开始向导，一步一步问 BMO 回答你之前需要的东西。刚搭好的平台会先问用哪个供应来源：服务器上的 Claude 登录、提供方的 API 密钥，或者本地 AI。最后一步是你和 BMO 的第一次对话。",
+        a: "控制台会打开开始向导。新平台的管理员在这里创建自己的助手，也就是主管：如果还没有连接供应来源，先连接一个（服务器上的 Claude 登录、提供方的 API 密钥或本地 AI），再设定名称和头像、模型和人设（默认为无）。创建前可以听听它的问候语，最后一步是第一次对话。",
       },
       {
         q: "智能体会自己去部署吗？",

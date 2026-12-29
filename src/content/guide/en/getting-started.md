@@ -1,6 +1,6 @@
 ---
 title: "Getting started"
-description: "Install the bmo package and set BMO up with its guided install, choose the right path among the three install kinds and the desktop apps, then get to your first conversation through an invite link and the getting started guide."
+description: "Install the bmo package and set BMO up with its guided install, choose the right path among the three install kinds and the desktop apps, then make your supervisor on the first sign-in, or join by an invite link."
 order: 1
 shots: []
 ---
@@ -58,7 +58,6 @@ Basic and Custom pick one place to talk with BMO: the web console alone, or Tele
 |---|---|
 | Console name and password | The name and password you sign in to the console with. You choose them |
 | Console address | The address the console opens at. Without a domain, it opens at `/bmo/` on port 3210 on this computer |
-| The name BMO calls you | What BMO calls you in conversation |
 | Your ID on the chat service and your language | Your own ID on the chat service, and the language BMO answers you in |
 | Bot token | The token of your Telegram or Discord bot |
 
@@ -69,28 +68,47 @@ A secret value is not shown on the screen as you type it, and it stays only in t
 1. It prepares what only root can: it starts PostgreSQL and Redis, gives your account a database role, and keeps the services running after you log out.
 2. It takes the artifact of every unit in the install kind from the channel and checks its signature.
 3. It checks the programs, ports and inputs it needs, and makes the databases and settings files.
-4. It puts each unit live one by one, and makes the first console account, the first chat agent and your own room.
-5. It checks every service's health and sends a test message to your room.
+4. It puts each unit live one by one and makes the first console account.
+5. It checks every service's health.
 
 If something fails on the way, you don't need to start over. Run `bmo install --nightly` again and it picks up where it stopped.
 
 ## When the install is done
 
-The guided install tells you the console's address. Open the console and sign in, then send your chat bot a message to check that BMO answers. `bmo` in a terminal lists its commands.
+The guided install tells you the console's address. It makes no supervisor, the assistant you talk to: open the console, sign in and make it as described below. With a chat service, send your bot a message once the supervisor stands, to check that it answers. `bmo` in a terminal lists its commands.
 
 - **Adding an extension:** `bmo extension list` shows the extensions the channel carries, the installed ones marked, and `bmo extension add <name>` adds one (for example `bmo-research` or `bmo-project`). Once BMO is running, this is BMO's own work too: BMO adds one only when you approve that one unit.
+- **Persona:** no install kind brings one. BMO's own persona is an extension you can add once your supervisor stands: `bmo extension add bmo-persona`.
 - **Updating:** `bmo upgrade` moves every installed unit to the channel's newest. The package itself moves with `sudo apt-get update && sudo apt-get install bmo`.
 
 ## The getting started guide
 
-The first time you sign in, the console opens the **getting started guide** (`/start`). It asks, one step at a time, what needs deciding before BMO answers you, and ends with your first conversation with BMO. At the top of the screen are `{n}/{m}` and a progress bar, and you move between steps with "Back" and "Next".
+The first time you sign in, the console opens the **getting started guide** (`/start`). It asks, one step at a time, what needs deciding before your assistant can answer you, and ends with your first conversation. At the top of the screen are `{n}/{m}` and a progress bar, and you move between steps with "Back" and "Next".
 
-- **The platform administrator:** it opens only when the platform has no supply source it can use. The steps are "Platform supply" (a Claude sign-in on the server, a provider's API key, or "Local AI" at an OpenAI-compatible address), "Connection test", "Default model" (the provider and model of the default supervisor that answers in rooms), "Company name" and "First chat".
+- **The platform administrator:** while there is no supervisor, the guide always opens. It starts with "Platform supply" (a Claude sign-in on the server, a provider's API key, or "Local AI" at an OpenAI-compatible address) and "Connection test" where no supply source works yet, goes on to making the supervisor, then "Company name" where it applies and "First chat". Once a supervisor exists, the guide opens by itself only when the platform has no supply source it can use.
 - **Members:** of "Welcome", "Supply", "Provider", "Connect", "Connection test", "Machine" and "First chat", only the steps with something to do appear. If the organisation supplies everything, the supply steps are left out. People who must have their own Claude sign-in or key can't move on until it passes the test, and people for whom it is optional can skip with "Later".
 - **"Connection test"** runs once now on the source you chose and tells you "Connected" or why it doesn't work.
 - **"Machine"**, when your PC isn't linked yet, walks you through getting the desktop app and entering the pairing code.
 
 Unless it is a supply step you can't do without, you can close the guide at any time, and the steps you have done are saved. Open it again later with "Show getting started again" under "Account" in "Settings".
+
+## Making your supervisor
+
+Your supervisor is your own assistant. While the platform has none, the administrator's sign-in opens the getting started guide to make it, whether or not an AI is already connected:
+
+1. **Name and picture.** If you are in a hurry, create it here with the defaults.
+2. **Model:** the provider and the model. You can pick only what can answer on this install, and connect another provider right there.
+3. **Persona:** none, which is plain and polite and is the default, or a few lines of your own.
+
+At each of these you can hear the greeting it would give with what you have chosen, and change your mind. Once it is made, you go on to your first conversation. If you close the guide before that, it picks up where you left it at your next sign-in, and until then the console says that there is no supervisor yet. Name, model and persona can be changed later in the supervisor's settings.
+
+Without the console, or through a coding agent, the same is done with commands. Sign in to Claude Code on the machine first (`claude`, then `/login`), give that login to the first account, hear the greeting, then make the supervisor. To give it a persona of your own, put the text in a file and add `--persona-file <path>` to the last two commands.
+
+```sh
+bmo agent --account-add owner --path "$HOME/.claude" --kind directory --owner 1
+bmo supervisor greet --label "<name>" --provider claude-code --model claude-sonnet-5 --language en
+bmo supervisor add --label "<name>" --provider claude-code --model claude-sonnet-5
+```
 
 ## Joining by invitation
 
@@ -99,7 +117,7 @@ In a BMO that uses organisations, you join through a link a head made with "Crea
 - **"Start with the desktop app":** download the installer for your operating system (installers for other operating systems are beside it), paste the address shown on screen when the app asks for the "BMO server address", then enter the "Pairing code" shown in the app window's title bar and click "Connect".
 - **"Start with the jake command":** copy the one-line install command for Linux and WSL or for Windows, and run it on your PC.
 
-Once the PC is linked, your account is ready, and your own BMO, your private room and the agents from the organisation's "Signup setup" are created. Signing in takes you straight into the getting started guide.
+Once the PC is linked, your account is ready, and your own BMO, your private room and the agents from the organisation's "Signup setup" are created. Signing in takes you straight into the getting started guide. If the administrator has not made the first supervisor yet, yours follows once they have.
 
 **Only one agent attaches to a PC.** If you open the desktop app on a PC where a jake of the same name is already installed, the app doesn't start its built-in agent and tells you the installed jake is looking after this PC. "Switch to the built-in agent" takes the installed jake down with its own uninstaller and switches to the app's agent. The hub, too, refuses a second install under the same name.
 
