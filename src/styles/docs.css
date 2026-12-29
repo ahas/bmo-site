@@ -300,6 +300,7 @@
   border: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 
 .guide-body th {
