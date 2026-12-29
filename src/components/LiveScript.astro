@@ -9,7 +9,7 @@
 //   either goes back to a tick of its loop or starts again; the hero's console moves its words on each turn;
 // - the story keeps one current step, the one crossing the window's middle, and on a wide screen lifts the scenes
 //   into one stage beside the steps, showing and playing the current one;
-// - the rooms in the feature card take messages, and the command in the repositories section types unit by unit.
+// - the command in the repositories section types unit by unit.
 // Under reduced motion nothing plays and every screen stands in its final state; only the story's current step moves.
 ---
 
@@ -404,46 +404,6 @@
     }
 
     if (!motion || !watching) return;
-
-    // The rooms in the feature card take a message each in turn, and the one that took it moves to the top.
-    document.querySelectorAll('[data-live="rooms"]').forEach(function (root) {
-      var rows = Array.prototype.slice.call(root.querySelectorAll(".sb-row"));
-      var order = rows.map(function (_, index) {
-        return index;
-      });
-      var beat = 0;
-      var timer = 0;
-      var seen = false;
-      var turn = function () {
-        beat += 1;
-        var pick = order[1 + (beat % (order.length - 1))];
-        var row = rows[pick];
-        var count = row.querySelector(".cnt");
-        var mark = row.querySelector(".typing-mark");
-        var before = rows.map(function (one) {
-          return one.getBoundingClientRect();
-        });
-        if (beat % 3 === 0 && mark) {
-          mark.classList.remove("off");
-          setTimeout(function () {
-            mark.classList.add("off");
-          }, 2000);
-        }
-        count.classList.remove("off");
-        roll(count, String(Number(count.textContent.trim() || 0) + 1), true);
-        order.splice(order.indexOf(pick), 1);
-        order.unshift(pick);
-        order.forEach(function (index, place) {
-          rows[index].style.order = place;
-        });
-        slide(root, rows, before);
-      };
-      new IntersectionObserver(function (entries) {
-        seen = entries[0].isIntersecting;
-        clearInterval(timer);
-        if (seen && document.visibilityState !== "hidden") timer = setInterval(turn, 2900);
-      }).observe(root);
-    });
 
     // The command that adds a unit types itself, one unit after another, lighting the unit it names.
     document.querySelectorAll('[data-live="type"]').forEach(function (root) {

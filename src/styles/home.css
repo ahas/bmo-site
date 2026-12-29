@@ -395,23 +395,6 @@
   overflow: hidden;
 }
 
-.frag-rooms .sb-list {
-  height: 160px;
-  overflow: hidden;
-}
-
-.frag-rooms .sb-sec {
-  padding-top: 0;
-}
-
-.frag .typing-mark {
-  color: var(--ui-text-muted);
-}
-
-.frag .typing-mark.off {
-  display: none;
-}
-
 .frag .dim {
   color: var(--ui-text-muted);
 }
@@ -429,20 +412,6 @@
 
 .frag-calls > .tc {
   grid-area: 1 / 1;
-}
-
-.frag-check .pop {
-  position: static;
-  width: auto;
-  padding: 0;
-  box-shadow: none;
-}
-
-/* The stages stand in two columns only where each keeps room for its name and its time on one line. */
-.frag-check .stages {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(240px, 40%)), 1fr));
-  gap: 4px 24px;
 }
 
 .frag-brain .tbl td {
@@ -511,10 +480,6 @@
   .bento .feature {
     grid-column: span 6;
   }
-
-  .bento .feature[style*="--span: 12"] {
-    grid-column: span 12;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -527,7 +492,7 @@
   }
 }
 
-/* What's new: the feature cards, two to a row so the ten stand in even rows */
+/* What's new: the feature cards, two to a row so they stand in even rows */
 
 @media (min-width: 1024px) {
   .news {
@@ -730,36 +695,6 @@
 .difference-line .sent {
   display: inline-block;
   white-space: pre-wrap;
-}
-
-.diff-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.diff-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 14px;
-  text-decoration: none;
-}
-
-.diff-links a:hover {
-  color: var(--text);
-}
-
-.diff-links .label-mono {
-  display: inline;
-  color: var(--accent);
-  font-size: 12px;
 }
 
 /* The story: the steps on the left, the stage with the current step's scene on the right. */
@@ -1721,25 +1656,8 @@
   font-size: clamp(38px, 5.4vw, 76px);
 }
 
-.closing h2 .sent {
-  display: inline-block;
-  white-space: pre-wrap;
-}
-
-.closing p {
-  max-width: 34em;
-  margin-top: 24px;
-  color: var(--muted);
-  font-size: clamp(17px, 1.4vw, 19px);
-}
-
 .closing .button {
   margin-top: 36px;
-}
-
-.closing .assurances {
-  justify-content: center;
-  margin-top: 28px;
 }
 
 main:has(.closing) + .footer {

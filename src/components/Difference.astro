@@ -8,9 +8,8 @@ interface Props {
 }
 
 // What an agent harness still leaves undone, four lines struck through one after another, then what BMO does instead,
-// a clause at a time, and under it a link to each of the story's four steps. The strike is drawn under the words from
-// the left once the lines come into view, and the words then step back; without the script, or under reduced motion,
-// the lines stand struck and stepped back from the first.
+// a clause at a time. The strike is drawn under the words from the left once the lines come into view, and the words then
+// step back; without the script, or under reduced motion, the lines stand struck and stepped back from the first.
 const { locale } = Astro.props;
 const t = messagesFor(locale);
 ---
@@ -31,18 +30,6 @@ const t = messagesFor(locale);
       <h2 id="difference-title" class="difference-line display" data-reveal>
         {t.difference.lines.map((clause) => <span class="sent">{clause} </span>)}
       </h2>
-      <ul class="diff-links" data-reveal>
-        {
-          t.how.steps.map((step, index) => (
-            <li>
-              <a href={`#${step.id}`}>
-                <span class="label-mono">{String(index + 1).padStart(2, "0")}</span>
-                {step.short}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </div>
 </section>

@@ -13,7 +13,6 @@ import Screen from "./console/Screen.astro";
 import Piece from "./console/Piece.astro";
 import Org from "./console/Org.astro";
 import { messagesFor } from "../i18n";
-import { UMBRELLA_URL } from "../lib/site";
 
 import type { Locale } from "../i18n";
 
@@ -25,9 +24,9 @@ const { locale } = Astro.props;
 const t = messagesFor(locale);
 // The feature cards in the bento's order, each by its icon's name: a wide card's span of the twelve columns, and the
 // cards that hold a live piece of the console beneath their words.
-const BENTO = ["rooms", "code", "brain", "gate", "archive", "check", "desk", "voice", "gpu"];
-const SPAN: Record<string, number> = { rooms: 7, code: 5, check: 12 };
-const FRAGMENTS = new Set(["rooms", "code", "check", "brain", "gpu"]);
+const BENTO = ["code", "brain", "archive", "chain", "share", "gpu", "org", "desk", "globe", "check"];
+const SPAN: Record<string, number> = { code: 7, brain: 5, gpu: 7, org: 5 };
+const FRAGMENTS = new Set(["code", "brain", "gpu"]);
 const features = [...t.features.items].sort((a, b) => BENTO.indexOf(a.icon) - BENTO.indexOf(b.icon));
 ---
 
@@ -57,7 +56,7 @@ const features = [...t.features.items].sort((a, b) => BENTO.indexOf(a.icon) - BE
               <h3>{feature.title}</h3>
               <p>{feature.body}</p>
             </div>
-            {FRAGMENTS.has(feature.icon) && <Piece locale={locale} kind={feature.icon as "rooms" | "code" | "check" | "brain" | "gpu"} />}
+            {FRAGMENTS.has(feature.icon) && <Piece locale={locale} kind={feature.icon as "code" | "brain" | "gpu"} />}
           </li>
         ))
       }
@@ -128,15 +127,11 @@ const features = [...t.features.items].sort((a, b) => BENTO.indexOf(a.icon) - BE
 
 <section class="closing" aria-labelledby="closing-title">
   <div class="container closing-inner" data-reveal>
-    <h2 id="closing-title" class="display">{t.closing.lines.map((clause) => <span class="sent">{clause} </span>)}</h2>
-    <p>{t.closing.sub}</p>
-    <a class="button button-primary" href={UMBRELLA_URL}>
+    <h2 id="closing-title" class="display">{t.closing.title}</h2>
+    <a class="button button-primary" href="#start">
       <span>{t.closing.cta}</span>
       <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
     </a>
-    <ul class="assurances">
-      {t.hero.checks.map((check) => <li>{check}</li>)}
-    </ul>
   </div>
 </section>
 

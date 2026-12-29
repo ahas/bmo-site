@@ -11,8 +11,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = messagesFor(locale);
-// The unit the command that adds a unit to an install names first, as the index's install guide gives the command:
-// `bmo install --add <unit> --index ~/bmo`.
+// The unit the command that adds a unit to an install names first, as the install guide gives the command:
+// `bmo extension add <unit>`.
 const ADD_UNIT = "bmo-research";
 ---
 
@@ -26,7 +26,7 @@ const ADD_UNIT = "bmo-research";
     <div class="extend" data-reveal>
       <figure class="extend-command ui-console" data-live="type" data-units={JSON.stringify(Object.keys(t.repositories.units).slice(0, 4))}>
         <figcaption>{t.repositories.addLabel}</figcaption>
-        <pre><code><span class="g">~</span> <span class="b">❯</span> bmo install --add <span class="type-unit">{ADD_UNIT}</span> --index ~/bmo<span class="caret" aria-hidden="true"></span></code></pre>
+        <pre><code><span class="g">~</span> <span class="b">❯</span> bmo extension add <span class="type-unit">{ADD_UNIT}</span><span class="caret" aria-hidden="true"></span></code></pre>
       </figure>
       <ul class="extend-units">
         {

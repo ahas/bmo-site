@@ -1,35 +1,24 @@
 ---
-import DeployPopover from "./DeployPopover.astro";
 import Sym from "./Sym.astro";
 import { CONSOLE } from "../../i18n/console";
 import { fill } from "../../i18n";
 import { rest, ticksAttr, timeline } from "../../lib/live";
 
 import type { Locale } from "../../i18n";
-import type { StageKey } from "./DeployPopover.astro";
 import type { Track } from "../../lib/live";
 
-// A piece of a console screen inside a feature card, at the console's own size: the sidebar's rooms (`rooms`), a run
-// log's tool call (`code`), the deploy popover's stages (`check`), two versions of a memory (`brain`) and the monitor's
-// GPU memory (`gpu`). Each plays while its card is in view; its words repeat the card's, so a screen reader skips it.
-// The rooms' list keeps its height while its rooms move, so the card never changes size.
+// A piece of a console screen inside a feature card, at the console's own size: a run log's tool call (`code`), two
+// versions of a memory (`brain`) and the monitor's GPU memory (`gpu`). Each plays while its card is in view; its words
+// repeat the card's, so a screen reader skips it.
 
 interface Props {
   locale: Locale;
-  kind: "rooms" | "code" | "check" | "brain" | "gpu";
+  kind: "code" | "brain" | "gpu";
 }
 
 const { locale, kind } = Astro.props;
 const words = CONSOLE[locale];
 const ui = words.ui;
-const ROOMS = [
-  { name: "BMO", letter: "B", fill: "orange", unread: 0 },
-  { name: words.rooms.family, letter: [...words.rooms.family][0]!, fill: "emerald", unread: 2 },
-  { name: words.rooms.study, letter: [...words.rooms.study][0]!, fill: "violet", unread: 1 },
-  { name: words.rooms.weekly, letter: [...words.rooms.weekly][0]!, fill: "sky", unread: 0 },
-  { name: "bmo-web", letter: "W", fill: "teal", unread: 4 },
-];
-
 // The tool call turning its page over three calls, each settling in turn.
 const code = timeline(5);
 const CALLS = [
@@ -38,21 +27,6 @@ const CALLS = [
   { command: "bun test paste-keeps-lines.test.ts", output: ["paste-keeps-lines.test.ts:", "(pass) keeps line breaks", "1 pass · 0 fail"] },
 ];
 const done = fill(ui.duration.ms, { m: 29, s: "07" });
-
-// The deploy's stages ticking through to its wrap-up.
-const ORDER: StageKey[] = ["check", "backup", "tree", "build", "before", "restart", "stayUp", "after"];
-const check = timeline(ORDER.length);
-const d = (s: number) => (s >= 60 ? fill(ui.duration.ms, { m: Math.floor(s / 60), s: String(s % 60).padStart(2, "0") }) : fill(ui.duration.s, { s }));
-const SPENT = [182, 41, 6, 108, 2, 4, 12, 1];
-const stages = Object.fromEntries(
-  ORDER.map((key, at) => [
-    key,
-    {
-      state: check.part({ a: { 0: at === 0 ? "run" : "todo", [at]: "run", [at + 1]: "ok" } as Track<string> }),
-      time: check.part({ t: { 0: "", [at + 1]: d(SPENT[at]!) } }),
-    },
-  ]),
-);
 
 // The GPU cards' memory, an engine to a card.
 const gpu = timeline(3);
@@ -65,27 +39,6 @@ const CARDS = [
 const mib = new Intl.NumberFormat("en-US");
 ---
 
-{
-  kind === "rooms" && (
-    <div class="ui-console frag frag-rooms" aria-hidden="true" data-live="rooms">
-      <p class="sb-sec">
-        {ui.sections.room} <Sym name="add-comment-outline" />
-      </p>
-      <div class="sb-list">
-        {ROOMS.map((room, at) => (
-          <div class:list={["sb-row", "mv", at === 0 && "on"]} style={`order: ${at}`}>
-            <span class="av" style={`--av: var(--ui-avatar-${room.fill})`}>
-              {room.letter}
-            </span>
-            <span>{room.name}</span>
-            <Sym name="more-horiz" class="typing-mark off" />
-            <span class:list={["cnt", "roll", room.unread === 0 && "off"]}>{room.unread}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 {
   kind === "code" && (
     <div class="ui-console frag frag-code" aria-hidden="true" data-live="view" data-ticks={ticksAttr([0, 1500, 3000, 4500, 6000, 7500])} data-hold="1500" data-loop="0">
@@ -128,13 +81,6 @@ const mib = new Intl.NumberFormat("en-US");
           );
         })}
       </div>
-    </div>
-  )
-}
-{
-  kind === "check" && (
-    <div class="ui-console frag frag-check" aria-hidden="true" data-live="view" data-ticks={ticksAttr(ORDER.map((_, at) => at * 1000).concat(ORDER.length * 1000))} data-hold="1000">
-      <DeployPopover locale={locale} stages={stages} />
     </div>
   )
 }

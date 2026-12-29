@@ -75,7 +75,7 @@ export interface ConsoleWords {
     duration: { s: string; ms: string };
   };
   owner: string;
-  rooms: { family: string; study: string; weekly: string };
+  rooms: { family: string; study: string };
   /**
    * The hero's room: the owner's request, filed, taken, deployed and told, in turns that follow each other. There are
    * as many as the screen shows items at once, so no title stands twice on it.
@@ -200,7 +200,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       duration: { s: "{s}s", ms: "{m}m {s}s" },
     },
     owner: "Alex",
-    rooms: { family: "Family chat", study: "Study group", weekly: "Weekly sync notes" },
+    rooms: { family: "Family chat", study: "Study group" },
     hero: {
       variants: [
         { request: "Pasting into notes drops the line breaks. Fix it.", title: "Keep line breaks on paste", area: "note", effect: "A pasted block keeps its line breaks now." },
@@ -353,7 +353,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       duration: { s: "{s}초", ms: "{m}분 {s}초" },
     },
     owner: "Alex",
-    rooms: { family: "가족 단톡방", study: "스터디 모임", weekly: "주간 회의록" },
+    rooms: { family: "가족 단톡방", study: "스터디 모임" },
     hero: {
       variants: [
         { request: "노트 붙여넣기 하면 줄바꿈이 사라져. 고쳐 줘.", title: "노트 붙여넣기 줄바꿈 유지", area: "note", effect: "이제 노트에 붙여넣어도 줄바꿈이 그대로예요." },
@@ -506,7 +506,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
     },
     owner: "Alex",
-    rooms: { family: "家族のグループ", study: "勉強会", weekly: "週次ミーティングの議事録" },
+    rooms: { family: "家族のグループ", study: "勉強会" },
     hero: {
       variants: [
         { request: "ノートに貼り付けると改行が消えます。直してください。", title: "貼り付け時の改行を保つ", area: "note", effect: "ノートに貼り付けても改行がそのまま残るようになりました。" },
@@ -659,7 +659,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
     },
     owner: "Alex",
-    rooms: { family: "家庭群聊", study: "学习小组", weekly: "周会纪要" },
+    rooms: { family: "家庭群聊", study: "学习小组" },
     hero: {
       variants: [
         { request: "往笔记里粘贴会丢掉换行，帮我修一下。", title: "粘贴时保留换行", area: "note", effect: "现在粘贴到笔记里，换行都会保留。" },
