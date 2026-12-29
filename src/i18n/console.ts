@@ -288,7 +288,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
   ko: {
     ui: {
       search: "검색…",
-      sections: { admin: "시스템 서비스", apps: "애플리케이션", room: "방", agents: "에이전트" },
+      sections: { admin: "시스템 서비스", apps: "애플리케이션", room: "대화방", agents: "에이전트" },
       screens: { db: "DB", research: "리서치", monitor: "모니터", documents: "문서 뷰어", siren: "캐시 사이렌", brain: "브레인", agency: "에이전시", org: "조직", platform: "플랫폼 설정" },
       appScreens: { notes: "노트", calendar: "캘린더", documents: "문서" },
       message: "메시지",
@@ -372,7 +372,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         1301: "노트 붙여넣기 줄바꿈 유지",
         1302: "노트 태그로 찾기",
         1303: "노트 글자 수 표시",
-        1304: "최근 메시지 순으로 방 정렬",
+        1304: "최근 메시지 순으로 대화방 정렬",
         1305: "휴대폰 제목 표시줄의 배포 표시",
         1306: "캘린더 주간 보기 공휴일 표시",
         1307: "드라이브 공유 링크 만료일 선택",
@@ -436,7 +436,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       ],
       body: "모델 A가 놓친 기억을 가장 많이 찾았고, 모델 B는 조금 덜 찾는 대신 가장 빠릅니다. 세 모델 모두 채팅 엔진 옆에서 일반 그래픽 카드 한 장으로 돌아갑니다.",
     },
-    fragments: { code: "바뀐 곳이 닿는 테스트 실행", older: "버그를 고쳐 달라는 말을 들으면 방에서 바로 고친다.", gpu: { llm: "텍스트", brain: "브레인", voice: "음성", eye: "비전" } },
+    fragments: { code: "바뀐 곳이 닿는 테스트 실행", older: "버그를 고쳐 달라는 말을 들으면 대화방에서 바로 고친다.", gpu: { llm: "텍스트", brain: "브레인", voice: "음성", eye: "비전" } },
   },
   ja: {
     ui: {

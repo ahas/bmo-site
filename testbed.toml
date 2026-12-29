@@ -12,9 +12,17 @@ setup = ["bun install --frozen-lockfile", "bun run build"]
 
 [check]
 # The sweeps: every tracked file of a public repository held free of personal data, and the code held to its ledger.
-quick = ["personal-data", "language"]
+quick = ["personal-data", "language", "rules"]
 # The site is read in several languages: the repositories' and the product shots' words in each, and test input.
 language_ledger = "docs/language-ledger.json"
+
+# The Korean word for a room is the one bmo-web's WORDING.md names; the two older words are refused.
+[[check.rule]]
+id = "korean-room-word"
+files = ["**/ko.json", "**/ko.toml", "**/ko.yaml", "**/ko/**", "README.ko.md", "src/i18n/**", "src/data/releases.json", "src/lib/repositories.ts"]
+except = ["**/vendor/**", "**/tests/**", "**/fixtures/**"]
+line = '\x{CC44}\x{D305}\x{BC29}|(^|[^\p{Hangul}])\x{BC29}($|[^\x{BC95}\x{C2DD}\x{D5A5}\x{C9C0}\x{C5B8}\x{AE08}\x{BB38}\x{C548}\x{CE68}\x{C1A1}\x{C5B4}\x{D574}])'
+why = "Write the room as bmo-web's WORDING.md names it in Korean."
 
 # The types of the pages and scripts.
 [[check.step]]

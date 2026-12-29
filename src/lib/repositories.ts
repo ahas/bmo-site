@@ -20,7 +20,7 @@ export const REPOSITORY_GROUPS: RepositoryGroup[] = [
     title: { en: "The turn", ko: "대화의 흐름", ja: "会話の流れ", zh: "对话流程" },
     items: [
       r("bmo", "The structure every unit holds to, and the index of units", "모든 유닛이 따르는 구조와 유닛 목록", "全ユニットが従う構成とユニット一覧", "所有单元遵循的结构与单元目录"),
-      r("bmo-receiver", "Rooms, rules, windows, the turn and the wake", "방, 규칙, 대화 창, 턴과 깨우기", "ルーム、ルール、会話ウィンドウ、ターンと起動", "聊天室、规则、对话窗口、轮次与唤醒"),
+      r("bmo-receiver", "Rooms, rules, windows, the turn and the wake", "대화방, 규칙, 대화 창, 턴과 깨우기", "ルーム、ルール、会話ウィンドウ、ターンと起動", "聊天室、规则、对话窗口、轮次与唤醒"),
       r("bmo-gate", "Sanitises a turn, picks its reference, checks the answer", "턴 정화, 참고 자료 선택, 답변 검사", "ターンの浄化、参考資料の選択、回答のチェック", "净化每一轮、挑选参考资料、检查回答"),
       r("bmo-agency", "Agent sessions supplied, placed, carried and ended", "에이전트 세션의 공급, 배치, 진행, 종료", "エージェントセッションの供給・配置・進行・終了", "智能体会话的供给、安排、推进与结束"),
       r("bmo-brain", "Long-term memory as a service", "서비스로서의 장기 기억", "サービスとしての長期記憶", "以服务形式提供的长期记忆"),
@@ -29,7 +29,7 @@ export const REPOSITORY_GROUPS: RepositoryGroup[] = [
     ],
   },
   {
-    title: { en: "Rooms and presence", ko: "방과 존재감", ja: "ルームと存在感", zh: "聊天室与存在感" },
+    title: { en: "Rooms and presence", ko: "대화방과 존재감", ja: "ルームと存在感", zh: "聊天室与存在感" },
     items: [
       r("bmo-web", "The console: accounts, language packs and screens", "콘솔: 계정, 언어 팩, 화면", "コンソール：アカウント、言語パック、画面", "控制台：账号、语言包与界面"),
       r("bmo-telegram", "The Telegram chat provider", "Telegram 채팅 프로바이더", "Telegram チャットプロバイダー", "Telegram 聊天接入"),
@@ -43,7 +43,7 @@ export const REPOSITORY_GROUPS: RepositoryGroup[] = [
     title: { en: "Work", ko: "업무", ja: "仕事", zh: "工作" },
     items: [
       r("bmo-job", "Items, queues, leases and questions", "항목, 대기열, 임대, 질문", "項目、キュー、リース、質問", "工作项、队列、租约与提问"),
-      r("bmo-project", "The space one undertaking is carried on in: its links, goals, issues, workers, queue and room", "일 하나를 이어 가는 공간: 링크, 목표, 이슈, 워커, 대기열, 방", "ひとつの仕事を進めるための場所：リンク、目標、課題、ワーカー、キュー、ルーム", "推进一项事业的空间：链接、目标、议题、工作者、队列与房间"),
+      r("bmo-project", "The space one undertaking is carried on in: its links, goals, issues, workers, queue and room", "일 하나를 이어 가는 공간: 링크, 목표, 이슈, 워커, 대기열, 대화방", "ひとつの仕事を進めるための場所：リンク、目標、課題、ワーカー、キュー、ルーム", "推进一项事业的空间：链接、目标、议题、工作者、队列与房间"),
       r("bmo-testbed", "The build queue, checks, suite and deployment", "빌드 대기열, 검사, 테스트, 배포", "ビルドキュー、チェック、テスト、デプロイ", "构建队列、检查、测试与部署"),
       r("bmo-review", "Code review over registered checkouts", "등록된 체크아웃의 코드 리뷰", "登録済みチェックアウトのコードレビュー", "对已登记检出目录的代码评审"),
       r("bmo-research", "Research runs filed as documents", "문서로 남는 리서치", "ドキュメントとして残るリサーチ", "以文档形式存档的调研"),
@@ -79,7 +79,7 @@ export const REPOSITORY_GROUPS: RepositoryGroup[] = [
     title: { en: "Libraries", ko: "라이브러리", ja: "ライブラリ", zh: "基础库" },
     items: [
       r("bmo-chat", "The chat protocol between providers and the receiver", "프로바이더와 리시버 사이의 채팅 프로토콜", "プロバイダーとレシーバー間のチャットプロトコル", "接入端与接收端之间的聊天协议"),
-      r("bmo-text", "Markdown and text as rooms and the console read them", "방과 콘솔이 읽는 마크다운과 텍스트", "ルームとコンソールが読む Markdown とテキスト", "聊天室和控制台读取的 Markdown 与文本"),
+      r("bmo-text", "Markdown and text as rooms and the console read them", "대화방과 콘솔이 읽는 마크다운과 텍스트", "ルームとコンソールが読む Markdown とテキスト", "聊天室和控制台读取的 Markdown 与文本"),
       r("bmo-ui", "The console's Nuxt layer: tokens and components", "콘솔의 Nuxt 레이어: 토큰과 컴포넌트", "コンソールの Nuxt レイヤー：トークンとコンポーネント", "控制台的 Nuxt 层：设计令牌与组件"),
       r("bmo-site", "This website", "이 웹사이트", "この Web サイト", "本网站"),
     ],
