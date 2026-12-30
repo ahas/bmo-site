@@ -55,7 +55,7 @@ const cards = words.everyday.market.map((plugin, at) => ({
           <p class="mk-tabs"><span class="on">{market.company}</span><span>{market.public}</span></p>
           <p class="mk-search">
             <span class="ev-field"><Sym name="search" size={16} />{market.search}</span>
-            <span class="mk-share wide-only"><Sym name="add" size={16} />{market.share}</span>
+            <Sym name="add" size={16} class="cr wide-only" />
           </p>
           <p class="mk-doors">
             <span><Sym name="add-circle-outline" size={16} />{market.fromRepo}</span>

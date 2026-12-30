@@ -85,7 +85,7 @@ const open = mail.rows[0]!;
             <span class="ml-title ph-only"><Sym name="menu" size={16} />{ui.mail.inbox}</span>
             <span class="ev-field"><Sym name="search" size={16} />{ui.mail.search}</span>
           </div>
-          <p class="ml-tools wide-only"><Sym name="check-box-outline-blank" size={16} /><Sym name="arrow-drop-down" size={16} /><Sym name="refresh" size={16} /><Sym name="more-vert" size={16} /><span class="ml-compose"><Sym name="edit-square-outline" size={16} />{ui.mail.compose}</span></p>
+          <p class="ml-tools wide-only"><Sym name="check-box-outline-blank" size={16} /><Sym name="arrow-drop-down" size={16} /><Sym name="refresh" size={16} /><Sym name="more-vert" size={16} /><Sym name="add" size={16} class="cr" /></p>
           <div class="ml-rows">
             {
               [...arrivals, ...rows].map((letter) => (
@@ -108,7 +108,7 @@ const open = mail.rows[0]!;
               ))
             }
           </div>
-          <span class="dv-fab ph-only"><Sym name="edit-square-outline" size={24} /></span>
+          <span class="dv-fab ph-only"><Sym name="add" size={24} /></span>
         </div>
         <div class="ml-thread wide-only">
           <h3>{open.subject}</h3>

@@ -107,9 +107,9 @@ export interface ConsoleWords {
     duration: { s: string; ms: string };
     project: Record<"overview" | "notices" | "todo" | "items" | "mine", string>;
     note: Record<"search" | "bookmarks" | "mine" | "shared" | "trash" | "edited" | "saving" | "saved", string>;
-    mail: Record<"inbox" | "starred" | "sent" | "drafts" | "spam" | "trash" | "labels" | "search" | "compose", string>;
-    calendar: Record<"today" | "week" | "newEvent" | "allDay" | "mine" | "organization", string>;
-    market: Record<"company" | "public" | "search" | "share" | "fromRepo" | "fromRegistry" | "category" | "contents" | "scope" | "sort", string> & { kinds: Record<"app" | "skill" | "mcp" | "persona" | "memory" | "voice", string> };
+    mail: Record<"inbox" | "starred" | "sent" | "drafts" | "spam" | "trash" | "labels" | "search", string>;
+    calendar: Record<"today" | "week" | "allDay" | "mine" | "organization", string>;
+    market: Record<"company" | "public" | "search" | "fromRepo" | "fromRegistry" | "category" | "contents" | "scope" | "sort", string> & { kinds: Record<"app" | "skill" | "mcp" | "persona" | "memory" | "voice", string> };
   };
   owner: string;
   rooms: { family: string; study: string; folder: string };
@@ -231,14 +231,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         trash: "Trash",
         labels: "Labels",
         search: "Search mail",
-        compose: "Compose",
       },
-      calendar: { today: "Today", week: "Week", newEvent: "New event", allDay: "All day", mine: "My calendars", organization: "Organization" },
+      calendar: { today: "Today", week: "Week", allDay: "All day", mine: "My calendars", organization: "Organization" },
       market: {
         company: "Company",
         public: "Public",
         search: "Find a plugin",
-        share: "Share a plugin",
         fromRepo: "Install from a repository",
         fromRegistry: "Install from a registry",
         category: "All categories",
@@ -413,13 +411,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       duration: { s: "{s}초", ms: "{m}분 {s}초" },
       project: { overview: "개요", notices: "알림", todo: "TODO", items: "항목", mine: "내 프로젝트" },
       note: { search: "검색", bookmarks: "북마크", mine: "내 노트", shared: "공유받은 노트", trash: "휴지통", edited: "{time} 수정", saving: "저장 중…", saved: "저장됨" },
-      mail: { inbox: "받은편지함", starred: "별표", sent: "보낸편지함", drafts: "임시보관함", spam: "스팸", trash: "휴지통", labels: "라벨", search: "메일 검색", compose: "편지쓰기" },
-      calendar: { today: "오늘", week: "주", newEvent: "새 일정", allDay: "종일", mine: "내 일정", organization: "조직 일정" },
+      mail: { inbox: "받은편지함", starred: "별표", sent: "보낸편지함", drafts: "임시보관함", spam: "스팸", trash: "휴지통", labels: "라벨", search: "메일 검색" },
+      calendar: { today: "오늘", week: "주", allDay: "종일", mine: "내 일정", organization: "조직 일정" },
       market: {
         company: "회사",
         public: "공개",
         search: "플러그인 검색",
-        share: "플러그인 공유",
         fromRepo: "저장소에서 설치",
         fromRegistry: "레지스트리에서 설치",
         category: "모든 카테고리",
@@ -580,13 +577,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
       project: { overview: "Overview", notices: "Notices", todo: "TODO", items: "Items", mine: "My projects" },
       note: { search: "検索", bookmarks: "ブックマーク", mine: "マイノート", shared: "共有されたノート", trash: "ゴミ箱", edited: "{time} に編集", saving: "保存中…", saved: "保存済み" },
-      mail: { inbox: "受信トレイ", starred: "スター付き", sent: "送信済み", drafts: "下書き", spam: "迷惑メール", trash: "ゴミ箱", labels: "ラベル", search: "メールを検索", compose: "作成" },
-      calendar: { today: "今日", week: "週", newEvent: "新しい予定", allDay: "終日", mine: "マイ予定", organization: "組織の予定" },
+      mail: { inbox: "受信トレイ", starred: "スター付き", sent: "送信済み", drafts: "下書き", spam: "迷惑メール", trash: "ゴミ箱", labels: "ラベル", search: "メールを検索" },
+      calendar: { today: "今日", week: "週", allDay: "終日", mine: "マイ予定", organization: "組織の予定" },
       market: {
         company: "会社",
         public: "公開",
         search: "プラグインを探す",
-        share: "プラグインを共有",
         fromRepo: "リポジトリからインストール",
         fromRegistry: "レジストリからインストール",
         category: "すべてのカテゴリー",
@@ -747,13 +743,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
       project: { overview: "Overview", notices: "Notices", todo: "TODO", items: "Items", mine: "My projects" },
       note: { search: "搜索", bookmarks: "书签", mine: "我的笔记", shared: "分享给我的", trash: "回收站", edited: "编辑于 {time}", saving: "正在保存…", saved: "已保存" },
-      mail: { inbox: "收件箱", starred: "已加星标", sent: "已发送", drafts: "草稿箱", spam: "垃圾邮件", trash: "回收站", labels: "标签", search: "搜索邮件", compose: "写邮件" },
-      calendar: { today: "今天", week: "周", newEvent: "新建日程", allDay: "全天", mine: "我的日程", organization: "组织日程" },
+      mail: { inbox: "收件箱", starred: "已加星标", sent: "已发送", drafts: "草稿箱", spam: "垃圾邮件", trash: "回收站", labels: "标签", search: "搜索邮件" },
+      calendar: { today: "今天", week: "周", allDay: "全天", mine: "我的日程", organization: "组织日程" },
       market: {
         company: "公司",
         public: "公开",
         search: "查找插件",
-        share: "共享插件",
         fromRepo: "从仓库安装",
         fromRegistry: "从注册表安装",
         category: "所有类别",

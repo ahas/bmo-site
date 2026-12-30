@@ -63,7 +63,7 @@
   box-sizing: border-box;
 }
 
-.ui-console :is(p, h3, h4, ul, ol, table) {
+.ui-console :where(p, h3, h4, ul, ol, table) {
   margin: 0;
   padding: 0;
 }
@@ -3677,29 +3677,19 @@
   font-weight: 400;
 }
 
-.ml-compose,
-.mk-share,
-.cl-new {
-  display: inline-flex;
+/* A screen's create button on a wide screen: the add mark alone, a ghost cell of its row. */
+.cr {
   flex: none;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 6px;
-  background: var(--ui-bg-inverted);
-  color: var(--ui-text-inverted);
-  font-weight: 500;
+  margin: 0 6px;
+  color: var(--ui-text-muted);
 }
 
-.ml-compose .sym,
-.mk-share .sym,
-.cl-new .sym {
-  color: inherit;
-}
-
-.ml-compose {
+.ml-tools .cr {
   margin-left: auto;
+}
+
+.mk-search .cr {
+  align-self: center;
 }
 
 .ml-thread {
@@ -3834,7 +3824,7 @@
 .cl-heads .today b {
   border-radius: 14px;
   background: var(--ui-primary);
-  color: var(--ui-text-inverted);
+  color: var(--ui-bg);
 }
 
 .cl-row > .weekend {
@@ -3962,7 +3952,7 @@
 
 .mk-tabs .on {
   background: var(--ui-bg-inverted);
-  color: var(--ui-text-inverted);
+  color: var(--ui-bg);
 }
 
 .mk-search,
@@ -3975,7 +3965,6 @@
 .mk-doors span,
 .mk-selects span {
   display: inline-flex;
-  flex: 1;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -3987,6 +3976,16 @@
 
 .mk-selects span {
   justify-content: space-between;
+  width: 192px;
+}
+
+.mk-selects span:nth-child(2),
+.mk-selects span:nth-child(3) {
+  width: 160px;
+}
+
+.mk-selects span:last-child {
+  width: 144px;
 }
 
 .mk-cards {
@@ -4135,8 +4134,14 @@
     flex-wrap: wrap;
   }
 
-  .mk-selects span {
-    flex-basis: calc(50% - 4px);
+  .mk-doors span {
+    flex: 1;
+  }
+
+  .mk-selects span,
+  .mk-selects span:nth-child(n) {
+    width: auto;
+    flex: 1 1 calc(50% - 4px);
   }
 
   .mk-cards {

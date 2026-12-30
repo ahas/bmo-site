@@ -76,7 +76,7 @@ const calendarRows = calendars.map((name, at) => ({ name, color: COLORS[at]! }))
         <span class="wide-only">{ui.calendar.today}</span>
         <span class="cl-view">{ui.calendar.week}<Sym name="arrow-drop-down" size={16} /></span>
         <Sym name="refresh" size={16} />
-        <span class="cl-new wide-only"><Sym name="add" size={16} />{ui.calendar.newEvent}</span>
+        <Sym name="add" size={16} class="cr wide-only" />
       </div>
       <div class="cl">
         <div class="cl-side wide-only">
