@@ -30,7 +30,7 @@
             {
               "title": "에이전트와 공급",
               "items": [
-                "조직장은 새로 가입한 사람이 어떤 역할을 쓰고 각 역할의 에이전트가 어떤 프로바이더와 모델로 도는지를 가입 구성으로 정해 둡니다.",
+                "조직장은 「구성원 기본 에이전트」에서 구성원이 받는 에이전트의 역할과, 각각이 어떤 프로바이더와 모델로 도는지를 정해 둡니다. 바꾸면 그 조직 아래 모든 사람에게 적용됩니다.",
                 "사람은 조직이 내준 에이전트 위에 자기 변경을 얹을 수 있습니다. 에이전트 추가, 모델 선택, 받은 에이전트 끄기는 각각 위임 사슬의 허용을 따르며, 언제든 조직이 내준 상태로 되돌릴 수 있습니다.",
                 "공급은 실행 비용을 누가 내고 어떤 자격 증명으로 나가는지를 정합니다. 개인의 Claude 로그인이나 API 키, 조직 단위가 등록한 키와 계정(조직 공급)을 그 사람의 공급 순서대로 거치며, 조직 공급은 플랫폼이 회사에 열어 줄 때만 쓰입니다.",
                 "사람의 BMO는 그 사람의 PC가 아니라 서버에 있는 계정 전용 격리 노드에서 돕니다. 플랫폼 관리자의 계정도 같습니다. PC는 jake로 허브에 연결해 BMO가 쓰는 자원입니다. 모델과 브레인, 도구 호스트는 배포 쪽에서 제공되고, 연결에 SSH는 쓰지 않습니다."
@@ -111,7 +111,7 @@
             {
               "title": "세션, 수면, 휴식",
               "items": [
-                "콘솔의 대화방 메뉴, 내 에이전트, 에이전시 화면에서 감독관의 세션을 넘기거나 초기화합니다. 넘기기는 인계 메모를 남기고, 초기화는 아무것도 가져가지 않으며, 둘 다 대화 기록과 기억은 그대로 둡니다.",
+                "콘솔의 대화방 메뉴나 「플랫폼」 화면 「나」의 「에이전트」에 있는 감독관 줄에서 감독관의 세션을 넘기거나 초기화합니다. 넘기기는 인계 메모를 남기고, 초기화는 아무것도 가져가지 않으며, 둘 다 대화 기록과 기억은 그대로 둡니다.",
                 "세션을 넘기기 전에 BMO는 잠들어 기억을 정리하고, 대화방에는 채팅 서비스로 보내지 않는 시스템 줄 하나가 남습니다.",
                 "감독관은 하루에 한 번 대화방 밖에서 잠들어 남은 에피소드를 정리하고, 같은 기억을 합치고, 끝난 일을 닫습니다. 주인의 개인 대화방에 지난밤 수면 결과가 한 줄로 남고, 수면 여부와 시각은 감독관 설정에서 정합니다.",
                 "플랫폼의 Claude 로그인이 한도에 걸리면 배포가 휴식에 들어가 대화방에 언제까지 쉬는지 알리고, 그동안 받은 말은 휴식이 풀린 뒤 답합니다. 관리자는 휴식을 직접 끝낼 수 있습니다."
@@ -167,13 +167,13 @@
                 "The delegation chain is how a setting travels from the platform through the company and each organisation unit down to a person. At every link, a value is set together with whether the links below may change it: Sub-organizations may change, Sub-organizations may not change or Use parent setting.",
                 "A lock binds every link below it, yet the values set below are kept rather than erased and come back as they were once the lock is lifted. Within one link, separate rules can apply to a particular person, group or unit.",
                 "The Platform screen shows one node at a time, chosen on the bar at its head: Me, All for the platform administrator, or an organisation from its tree. Each setting of the chosen node shows where its value comes from (Use parent setting or Set here) and any lock above it, and each person sees only what they may change.",
-                "The Platform screen's pages are Org chart, Users, Positions & types, Invites, Agents, Repositories, Organization memory, Models & supply, Apps, tools & skills, Artifact storage, Mail, Authentication, Credentials, Agent policies, Use policies and Deploys and notices; each node shows the pages it holds. The default supervisor and the Supervisor settings permission are on Agent policies, permissions are a person's tab under Users, and Deploys and notices, like the Providers, Secret kinds and system mail tabs, opens only under All."
+                "The Platform screen's pages are Org chart, Users, Positions & types, Invites, Agents, Repositories, Organization memory, Models & supply, Apps, tools & skills, Artifact storage, Mail, Authentication, Credentials, Agent policies, Use policies and Deploys and notices; each node shows the pages it holds. The default supervisor and the Supervisor settings permission are on Agent policies, permissions are a person's tab under Users, and Deploys and notices, like the Providers, Secret kinds and System mail tabs, opens only under All."
               ]
             },
             {
               "title": "Agents and supply",
               "items": [
-                "Heads set a signup setup that decides which roles a new member uses and which provider and model each role's agents run on.",
+                "Heads set the agents their people are given (Agents given to people): which roles they are and which provider and model each one runs on. A change reaches everyone under the unit.",
                 "A person can lay their own changes over the agents their organisation supplies. Adding agents, choosing models and switching off a supplied agent each follow an Allow on the delegation chain, and the person can always go back to what the organisation supplied.",
                 "Supply decides who pays for a run and which credential it goes out on. A run walks the person's own Claude login or API key, then the keys and accounts their organisation units registered (organisation supply), in the person's supply order, and organisation supply is used only where the platform opens it to the company.",
                 "A person's BMO runs on the server, on an isolation node of their account, not on their PC; the platform administrators' accounts are no different. The PC, joined to the hub through jake, is a resource it works with. Models, the brain and the tool host are served by the deployment, and no SSH is involved."
@@ -254,7 +254,7 @@
             {
               "title": "Sessions, sleep and rest",
               "items": [
-                "A supervisor's session is handed over or reset from the room's menu, My agents or the agency screen. A handover leaves a handoff note, a reset carries nothing over, and both keep the conversation's record and the memories.",
+                "A supervisor's session is handed over or reset from the room's menu or from its row under Agents on the Platform screen (Me). A handover leaves a handoff note, a reset carries nothing over, and both keep the conversation's record and the memories.",
                 "Before its session is handed over BMO sleeps to tidy its memories, and the room keeps one system line that goes to no chat service.",
                 "Once a day each supervisor sleeps outside every room, consolidating its pending episodes, merging duplicate memories and closing what has ended. The night's sleep is told in one line in the owner's private room, and whether and when it sleeps is set in the supervisor's settings.",
                 "When the platform's Claude logins reach their limit the deployment rests, tells the rooms until when, and answers the words held meanwhile once the rest lifts. The administrator can end a rest by hand."
@@ -316,7 +316,7 @@
             {
               "title": "エージェントと供給",
               "items": [
-                "組織長は加入時の構成で、新しく加わった人がどのロールを使い、各ロールのエージェントがどのプロバイダーとモデルで動くかを決めておきます。",
+                "組織長は「メンバーに配るエージェント」で、メンバーが受け取るエージェントのロールと、それぞれがどのプロバイダーとモデルで動くかを決めておきます。変更は組織配下の全員に反映されます。",
                 "一人ひとりは、組織から与えられたエージェントの上に自分の変更を重ねられます。エージェントの追加、モデルの選択、与えられたエージェントの停止はそれぞれ委任チェーンの許可に従い、いつでも組織が与えた状態に戻せます。",
                 "供給は、実行の費用を誰が払い、どの認証情報で出ていくかを決めます。本人のClaudeログインやAPIキー、組織単位が登録したキーとアカウント（組織供給）を本人の供給順にたどり、組織供給はプラットフォームが会社に開いたときにだけ使われます。",
                 "一人ひとりのBMOは本人のPCではなく、サーバー上のアカウント専用の隔離ノードで動きます。プラットフォーム管理者のアカウントも同じです。PCはjakeでハブにつなぎ、BMOが使うリソースになります。モデルとブレイン、ツールホストはデプロイ側が提供し、接続にSSHは使いません。"
@@ -397,7 +397,7 @@
             {
               "title": "セッション、睡眠、休憩",
               "items": [
-                "コンソールのルームメニュー、マイエージェント、エージェンシー画面から監督者のセッションを引き継いだり初期化したりします。引き継ぎは引き継ぎメモを残し、初期化は何も持ち越さず、どちらも会話の記録と記憶はそのまま残します。",
+                "コンソールのルームメニュー、または「プラットフォーム」画面の「自分」にある「エージェント」の監督者の行から監督者のセッションを引き継いだり初期化したりします。引き継ぎは引き継ぎメモを残し、初期化は何も持ち越さず、どちらも会話の記録と記憶はそのまま残します。",
                 "セッションを引き継ぐ前に BMO は眠って記憶を整理し、ルームにはチャットサービスへ送らないシステム行が一つ残ります。",
                 "監督者は一日に一度ルームの外で眠り、残ったエピソードを整理し、同じ記憶をまとめ、終わったことを閉じます。オーナーの個人ルームに昨夜の睡眠の結果が一行で残り、眠るかどうかと時刻は監督者の設定で決めます。",
                 "プラットフォームの Claude ログインが上限に達するとデプロイ全体が休憩に入り、いつまで休むかをルームに知らせ、その間に受けた言葉は休憩が明けてから答えます。管理者は休憩を手動で終えられます。"
@@ -453,13 +453,13 @@
                 "委托链是设置从平台经由公司和各级组织单元传到个人的路径。每一环在设定值的同时，用「允许下级组织更改」「禁止下级组织更改」「使用上级设置」三者之一决定下级能否更改。",
                 "锁定会约束其下的所有环节，但下级原先设定的值不会被删除，而是保存起来，解除锁定后原样恢复。在同一环节内，还可以为特定的人、分组或单元单独设置规则。",
                 "「平台」页面一次显示一个节点，节点在顶部栏中选择：「我」、平台管理员的「全部」，或从组织树中选出的组织。所选节点的每项设置都会显示值的来源（「使用上级设置」或「单独设置」）以及上级施加的锁定，每个人只看到自己有权更改的内容。",
-                "「平台」页面的各页为组织架构图、用户、职务·类型、邀请、智能体、仓库、组织记忆、模型与供给、应用·工具·技能、制品存储、邮件、身份验证、凭据、代理策略、使用策略和部署与通知，每个节点只显示它拥有的页面。默认主管和主管设置权限位于「代理策略」，权限是在「用户」中按人打开的标签页。「部署与通知」页面以及供应商、密钥类型、系统邮件标签页只在「全部」下打开。"
+                "「平台」页面的各页为组织架构图、用户、职务·类型、邀请、智能体、仓库、组织记忆、模型与供给、应用·工具·技能、制品存储、邮件、身份验证、凭据、代理策略、使用策略和部署与通知，每个节点只显示它拥有的页面。默认主管和主管设置权限位于「代理策略」，权限是在「用户」中按人打开的标签页。「部署与通知」页面以及提供商、机密类型、系统邮件标签页只在「全部」下打开。"
               ]
             },
             {
               "title": "智能体与供给",
               "items": [
-                "负责人可以通过加入时配置，预先决定新成员使用哪些角色，以及各角色的智能体运行在哪个提供商和模型上。",
+                "负责人在「分配给成员的智能体」中预先决定成员获得哪些角色的智能体，以及各自运行在哪个提供商和模型上。更改会应用到该组织下的所有人。",
                 "个人可以在组织提供的智能体之上叠加自己的更改。添加智能体、选择模型、关闭组织提供的智能体，各自遵循委托链上的允许设置，并且随时可以恢复为组织提供的状态。",
                 "供给决定一次运行的费用由谁支付、使用哪个凭据发出。运行会依次经过本人的 Claude 登录或 API 密钥、所属组织单元登记的密钥和账号（组织供给），顺序以本人的供应顺序为准；组织供给只有在平台向该公司开放时才会使用。",
                 "每个人的 BMO 运行在服务器上该账号专属的隔离节点，而不是本人的 PC 上，平台管理员的账号也一样。PC 通过 jake 连接到中枢，是 BMO 使用的资源。模型、大脑和工具宿主由部署端提供，连接不使用 SSH。"
@@ -540,7 +540,7 @@
             {
               "title": "会话、睡眠与休息",
               "items": [
-                "可以在控制台的聊天室菜单、我的智能体和代理中心页面中交接或重置主管的会话。交接会留下交接备忘，重置不带走任何内容，两者都保留对话记录和记忆。",
+                "可以在控制台的聊天室菜单，或「平台」页面「我」下「智能体」中的主管行中交接或重置主管的会话。交接会留下交接备忘，重置不带走任何内容，两者都保留对话记录和记忆。",
                 "交接会话前 BMO 会先睡一觉整理记忆，聊天室里留下一条不发往聊天服务的系统消息。",
                 "主管每天在所有聊天室之外睡一次，整理待处理的事件记录、合并重复的记忆、关闭已结束的事项。昨夜睡眠的结果会以一行记录留在所有者的私人聊天室，是否睡眠及时间在主管设置中决定。",
                 "平台的 Claude 登录达到用量上限时，整个部署进入休息，告知各聊天室休息到何时，期间收到的消息在休息结束后再回答。管理员可以手动结束休息。"
