@@ -1,0 +1,130 @@
+---
+import Canvas from "./Canvas.astro";
+import Shell from "./Shell.astro";
+import Sym from "./Sym.astro";
+import TitleEnd from "./TitleEnd.astro";
+import { CONSOLE } from "../../i18n/console";
+import { rest, ticksAttr, timeline } from "../../lib/live";
+import { sidebarRooms, supervisorAgent } from "../../lib/scene";
+
+import type { Locale } from "../../i18n";
+
+// The mail screen: the accounts and folders, the list of conversations and the open one. While in view mail arrives
+// at the head of the list and a conversation is read, and the inbox's count follows.
+
+interface Props {
+  locale: Locale;
+  label: string;
+  class?: string;
+}
+
+const { locale, label, class: className } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const mail = words.everyday.mail;
+const line = timeline(3);
+const day = new Intl.DateTimeFormat(locale === "zh" ? "zh-Hans" : locale, { month: "short", day: "numeric", timeZone: "UTC" });
+const DATES = ["09:12", "08:47", ...[21, 20, 19, 18].map((date) => day.format(Date.UTC(2026, 11, date)))];
+const fills = ["teal", "red", "sky", "emerald", "violet", "orange"] as const;
+const arrivals = mail.arrivals.map((letter, at) => ({
+  ...letter,
+  date: at ? "09:58" : "09:44",
+  fill: at ? fills[0] : fills[5],
+  attrs: line.part({ s: { 0: 0, [at ? 3 : 1]: 1 }, o: { 0: at ? -2 : -1 } }, "ml-row unread rise mv").attrs,
+}));
+const rows = mail.rows.map((letter, at) => ({
+  ...letter,
+  date: DATES[at]!,
+  fill: fills[at]!,
+  attrs: line.part({ ...(at === 1 ? { a: { 0: "unread", 2: "read" } } : {}) }, `ml-row mv${at === 0 ? " on" : ""}`).attrs,
+}));
+const count = line.part({ t: { 0: "1", 1: "2", 2: "1", 3: "2" } }, "cnt neutral roll");
+const folders = [
+  { name: ui.mail.inbox, icon: "inbox-outline", on: true },
+  { name: ui.mail.starred, icon: "star-outline" },
+  { name: ui.mail.sent, icon: "send-outline" },
+  { name: ui.mail.drafts, icon: "drafts-outline" },
+  { name: ui.mail.spam, icon: "report-outline" },
+  { name: ui.mail.trash, icon: "delete-outline" },
+];
+const open = mail.rows[0]!;
+---
+
+<Canvas class={className} label={label} attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 3000, 6000, 9000]), "data-hold": "3000" }}>
+  <Shell locale={locale} on="mail" rooms={sidebarRooms(locale)} agents={[supervisorAgent({ "data-st": "off" })]} noPanel>
+    <Fragment slot="page">
+      <header class="tb">
+        <span class="ph-only"><Sym name="menu" /></span>
+        <Sym name="mail-outline" />
+        <span class="tb-name">{ui.appScreens.mail}</span>
+        <TitleEnd locale={locale} />
+      </header>
+      <div class="ml">
+        <div class="ml-nav wide-only">
+          <p class="nt-row"><Sym name="account-circle-outline" size={16} />{words.owner}</p>
+          <hr />
+          {
+            folders.map((folder) => (
+              <p class:list={["nt-row", folder.on && "on"]}>
+                <Sym name={folder.icon} size={16} />
+                {folder.name}
+                {folder.on && (
+                  <span class={count.attrs.class} {...rest(count.attrs)}>
+                    {count.text}
+                  </span>
+                )}
+              </p>
+            ))
+          }
+          <p class="nt-sec">{ui.mail.labels}</p>
+          {mail.labels.map((name) => <p class="nt-row"><Sym name="label" size={16} />{name}</p>)}
+          <p class="ml-foot"><Sym name="manage-accounts-outline" size={16} /><Sym name="settings-outline" size={16} /><Sym name="left-panel-close-outline" size={16} /></p>
+        </div>
+        <div class="ml-list">
+          <div class="ev-tools">
+            <span class="ml-title"><Sym name="menu" size={16} />{ui.mail.inbox}</span>
+            <span class="ev-field"><Sym name="search" size={16} />{ui.mail.search}</span>
+          </div>
+          <p class="ml-tools wide-only"><Sym name="check-box-outline-blank" size={16} /><Sym name="arrow-drop-down" size={16} /><Sym name="refresh" size={16} /><Sym name="more-vert" size={16} /></p>
+          <div class="ml-rows">
+            {
+              [...arrivals, ...rows].map((letter) => (
+                <div class={letter.attrs.class} {...rest(letter.attrs)}>
+                  <span class="ml-lead wide-only">
+                    <Sym name="check-box-outline-blank" size={16} />
+                    <Sym name="star-outline" size={16} />
+                  </span>
+                  <span class="ml-dot"></span>
+                  <span class="av av-32" style={`--av: var(--ui-avatar-${letter.fill})`}>
+                    {[...letter.from][0]}
+                  </span>
+                  <span class="ml-from">{letter.from}</span>
+                  <span class="ml-subject">
+                    <b>{letter.subject}</b>
+                    <span class="wide-only"> · {letter.snippet}</span>
+                  </span>
+                  <span class="ml-date">{letter.date}</span>
+                </div>
+              ))
+            }
+          </div>
+          <span class="ml-compose"><Sym name="edit-square-outline" size={16} />{ui.mail.compose}</span>
+        </div>
+        <div class="ml-thread wide-only">
+          <h3>{open.subject}</h3>
+          <div class="ml-card">
+            <p class="ml-sender">
+              <span class="av av-32" style="--av: var(--ui-avatar-teal)">{[...open.from][0]}</span>
+              <b>{open.from}</b>
+              <span>{DATES[0]}</span>
+              <Sym name="reply" size={16} />
+              <Sym name="more-vert" size={16} />
+            </p>
+            {mail.body.map((text) => <p>{text}</p>)}
+            <div class="ml-picture"><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </Fragment>
+  </Shell>
+</Canvas>

@@ -1,6 +1,10 @@
 ---
 import GithubMark from "./GithubMark.astro";
+import Calendar from "./console/Calendar.astro";
 import HeroConsole from "./console/HeroConsole.astro";
+import Mail from "./console/Mail.astro";
+import Note from "./console/Note.astro";
+import Project from "./console/Project.astro";
 import { messagesFor } from "../i18n";
 import { CATCHPHRASE_LINES, CATCHPHRASE_MARK } from "../i18n/catchphrase";
 import { currentRelease } from "../lib/release";
@@ -23,6 +27,9 @@ const titleLines = CATCHPHRASE_LINES.map((line) => {
   return { words: words(before), after };
 });
 let wordIndex = 0;
+// The first screen's turns, in the order they are shown; without the script the first stands alone.
+const { room, project, note, mail, calendar } = t.hero.screens;
+const names = [room, project, note, mail, calendar].map((screen) => screen.name);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -64,7 +71,14 @@ let wordIndex = 0;
   </div>
   <div class="hv cq">
     <div class="hv-in">
-      <HeroConsole locale={locale} label={t.hero.shotAlt} />
+      <HeroConsole locale={locale} label={room.alt} />
+      <Project locale={locale} label={project.alt} class="hv-3d" />
+      <Note locale={locale} label={note.alt} class="hv-3d" />
+      <Mail locale={locale} label={mail.alt} class="hv-3d" />
+      <Calendar locale={locale} label={calendar.alt} class="hv-3d" />
+    </div>
+    <div class="hv-tabs" role="group" aria-label={t.hero.screens.label}>
+      {names.map((name, at) => <button type="button" aria-pressed={at === 0 ? "true" : "false"}>{name}</button>)}
     </div>
   </div>
 </section>

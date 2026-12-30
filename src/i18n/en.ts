@@ -34,7 +34,14 @@ export const en = {
     sub: "The more you plug in, the bigger BMO gets. AI, voices, messengers, computers: use the ones you want. BMO gathers your scattered messengers in one place.",
     download: "Download the desktop app",
     source: "View the source",
-    shotAlt: "The BMO console's room screen. Alex asks BMO to fix the line breaks lost when pasting into notes; BMO files it as #1290 and a coder takes it, while the TODO panel moves earlier work on to deploy and done, and BMO says what went live.",
+    screens: {
+      label: "Screen shown in the console",
+      room: { name: "Room", alt: "The BMO console's room screen. Alex asks BMO to fix the line breaks lost when pasting into notes; BMO files it as #1290 and a coder takes it, while the TODO panel moves earlier work on to deploy and done, and BMO says what went live." },
+      project: { name: "Projects", alt: "The console's projects screen: a list of projects, the room of the home renovation project where Alex asks how the kitchen stands, and the TODO items under the project's goals." },
+      note: { name: "Notes", alt: "The console's notes screen: bookmarks, folders and shared notes beside an open note about a trip to the coast, its checklist being ticked off and saved." },
+      mail: { name: "Mail", alt: "The console's mail screen: folders and labels, a list of conversations where new mail arrives, and the open message with its picture." },
+      calendar: { name: "Calendar", alt: "The console's calendar screen: a week of personal, family and team events, with a new one added and another moved to a later hour." },
+    },
     checks: ["A brain that remembers", "An agent team with roles", "Nodes, laptops included", "Chat from anywhere"],
   },
   eyebrows: {
@@ -67,9 +74,9 @@ export const en = {
       { icon: "note", title: "Drive bookmarks", body: "Bookmark the folders and files you open often." },
     ] as IconItem[],
     screen: {
-      title: "Settings that flow down.",
-      caption: "A team under its company and division: the apps it switches on or off, and the one its division locked for it.",
-      alt: "The console's organisation screen on its apps tab: a team under its division and company, its apps switched on or off, and one app locked by the division above.",
+      title: "New things to plug in.",
+      caption: "The marketplace gathers the plugins your company shares: apps, skills, tools and voices to install.",
+      alt: "The console's marketplace screen: a search, two ways to install from outside, filters, and cards of plugins with their install counts.",
     },
   },
   how: {

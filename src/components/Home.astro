@@ -12,7 +12,7 @@ import Story from "./Story.astro";
 import Screen from "./console/Screen.astro";
 import type { ScreenKind } from "./console/Screen.astro";
 import Piece from "./console/Piece.astro";
-import Org from "./console/Org.astro";
+import Marketplace from "./console/Marketplace.astro";
 import { messagesFor } from "../i18n";
 
 import type { Locale } from "../i18n";
@@ -86,7 +86,7 @@ const features = [...t.features.items].sort((a, b) => BENTO.indexOf(a.icon) - BE
       }
     </ul>
     <figure class="drawn drawn-new cq" data-reveal>
-      <Org locale={locale} label={t.whatsNew.screen.alt} />
+      <Marketplace locale={locale} label={t.whatsNew.screen.alt} />
       <figcaption>
         <strong>{t.whatsNew.screen.title}</strong> {t.whatsNew.screen.caption}
       </figcaption>

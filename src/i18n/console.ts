@@ -7,6 +7,12 @@ import type { Locale } from "./index";
 // does as its documents describe. Item numbers, agent and node names, commands, hashes, units and commit subjects are
 // the same in every language, and what the brain stores is English, as the brain and git are.
 
+interface Letter {
+  from: string;
+  subject: string;
+  snippet: string;
+}
+
 export interface ConsoleWords {
   ui: {
     search: string;
@@ -99,6 +105,11 @@ export interface ConsoleWords {
     };
     artifact: { title: string; contents: string; refs: string; noRefs: string };
     duration: { s: string; ms: string };
+    project: Record<"overview" | "notices" | "todo" | "items" | "mine", string>;
+    note: Record<"search" | "bookmarks" | "mine" | "shared" | "trash" | "edited" | "saving" | "saved", string>;
+    mail: Record<"inbox" | "starred" | "sent" | "drafts" | "spam" | "trash" | "labels" | "search" | "compose", string>;
+    calendar: Record<"today" | "week" | "newEvent" | "allDay" | "mine" | "organization", string>;
+    market: Record<"company" | "public" | "search" | "share" | "fromRepo" | "fromRegistry" | "category" | "contents" | "scope" | "sort", string> & { kinds: Record<"app" | "skill" | "mcp" | "persona" | "memory" | "voice", string> };
   };
   owner: string;
   rooms: { family: string; study: string; folder: string };
@@ -144,6 +155,14 @@ export interface ConsoleWords {
   /** The run log of the screens section's job: what a coder did for #1290, call by call. */
   job: { describe: string[] };
   /** The org screen beside what's new: the team chosen and its apps, each switched on or off. */
+  /** What the everyday screens hold: projects, a note, mail, a week and the marketplace's plugins. */
+  everyday: {
+    project: { list: { name: string; line: string; next: string }[]; talk: string[]; goals: { title: string; items: string[] }[] };
+    note: { bookmark: string; folders: string[]; notes: string[]; shared: string; title: string; intro: string; heading: string; checks: string[]; after: string };
+    mail: { labels: string[]; rows: Letter[]; arrivals: Letter[]; body: string[] };
+    calendar: { calendars: string[]; organization: string; events: string[] };
+    market: { title: string; description: string; developer: string }[];
+  };
   org: { team: string };
   /** The small live parts of the feature cards. */
   fragments: { code: string; older: string; gpu: Record<"llm" | "brain" | "voice" | "eye", string> };
@@ -192,6 +211,42 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       },
       artifact: { title: "Artifacts", contents: "Contents", refs: "Referenced pages 0", noRefs: "No referenced pages" },
       duration: { s: "{s}s", ms: "{m}m {s}s" },
+      project: { overview: "Overview", notices: "Notices", todo: "TODO", items: "Items", mine: "My projects" },
+      note: {
+        search: "Search",
+        bookmarks: "Bookmarks",
+        mine: "My notes",
+        shared: "Shared with me",
+        trash: "Trash",
+        edited: "Edited {time}",
+        saving: "Saving…",
+        saved: "Saved",
+      },
+      mail: {
+        inbox: "Inbox",
+        starred: "Starred",
+        sent: "Sent",
+        drafts: "Drafts",
+        spam: "Spam",
+        trash: "Trash",
+        labels: "Labels",
+        search: "Search mail",
+        compose: "Compose",
+      },
+      calendar: { today: "Today", week: "Week", newEvent: "New event", allDay: "All day", mine: "My calendars", organization: "Organization" },
+      market: {
+        company: "Company",
+        public: "Public",
+        search: "Find a plugin",
+        share: "Share a plugin",
+        fromRepo: "Install from a repository",
+        fromRegistry: "Install from a registry",
+        category: "All categories",
+        contents: "All kinds",
+        scope: "All sharing",
+        sort: "Most installed",
+        kinds: { app: "App", skill: "Skill", mcp: "MCP", persona: "Persona", memory: "Memory pack", voice: "Voice" },
+      },
     },
     owner: "Alex",
     rooms: { family: "Family chat", study: "Study group", folder: "Work" },
@@ -252,6 +307,65 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     job: {
       describe: ["Keep a pasted block's line breaks", "Run the new browser test", "Run the checks the change reaches"],
     },
+    everyday: {
+      project: {
+        list: [
+          { name: "Home renovation", line: "Nova: I've put the tile colours side by side.", next: "Nova: The electrician can come on Thursday." },
+          { name: "Garden plan", line: "Pip: The seed list is ready.", next: "Pip: Added basil to the seed list." },
+          { name: "Family trip", line: "Jamie: Found a room near the beach.", next: "Nova: Saved the train times to the notes." },
+          { name: "Study group", line: "Pip: Next meeting is on Friday.", next: "Pip: Shared this week's reading." },
+        ],
+        talk: [
+          "Where are we with the kitchen?",
+          "The counter is measured. I'm comparing three tile colours now, and the electrician is next.",
+          "Good. Keep the morning free for him.",
+        ],
+        goals: [
+          { title: "Kitchen ready by spring", items: ["Measure the counter", "Compare three tile colours", "Book the electrician"] },
+          { title: "Tidy the hallway", items: ["Sketch the shoe shelf", "Pick up hooks"] },
+        ],
+      },
+      note: {
+        bookmark: "Packing list",
+        folders: ["Home", "Recipes", "Trips"],
+        notes: ["Packing list", "Tile colours", "Shelf sizes", "Soup ideas"],
+        shared: "Weekend errands",
+        title: "Trip to the coast",
+        intro: "Two nights by the sea. Leave on Friday after lunch and come back on Sunday evening.",
+        heading: "Before we leave",
+        checks: ["Book the train", "Ask the neighbour to water the plants", "Charge the camera", "Pack the rain jackets"],
+        after: "The boat ride leaves at ten on Saturday, so breakfast has to be early.",
+      },
+      mail: {
+        labels: ["Home", "Trips"],
+        rows: [
+          { from: "Jamie", subject: "Photos from Saturday", snippet: "The one by the pier came out best" },
+          { from: "Mom", subject: "Dinner on Sunday?", snippet: "Come at seven, I'm making stew" },
+          { from: "City library", subject: "Your book is ready", snippet: "It is held at the front desk" },
+          { from: "Harbor Ferries", subject: "Your tickets", snippet: "Two seats, Saturday at ten" },
+          { from: "Lee", subject: "Shelf measurements", snippet: "The wall is 92 centimetres wide" },
+          { from: "Garden club", subject: "Seed swap", snippet: "Bring what you have spare" },
+        ],
+        arrivals: [
+          { from: "Riverside Tiles", subject: "Your samples are on the way", snippet: "Three colours, arriving Thursday" },
+          { from: "Jamie", subject: "Re: Photos from Saturday", snippet: "Can you send the pier one too?" },
+        ],
+        body: ["Hi Alex,", "Here are the photos from Saturday. The one by the pier came out best, so I put it first.", "See you next week."],
+      },
+      calendar: {
+        calendars: ["Personal", "Family", "Garden"],
+        organization: "Team",
+        events: ["Dentist", "Swimming", "Lunch with Jamie", "Electrician", "Choir practice", "Library return", "Train to the coast", "Seed swap", "Team check-in"],
+      },
+      market: [
+        { title: "Recipe box", description: "Keeps your recipes and turns them into a shopping list.", developer: "Maple Studio" },
+        { title: "Trip planner", description: "Gathers bookings from mail into one timeline.", developer: "North Pier" },
+        { title: "Plant care", description: "Reminds you when each plant needs water.", developer: "Fern Works" },
+        { title: "Calm voice", description: "A slow, quiet voice for reading long texts.", developer: "Maple Studio" },
+        { title: "Receipt reader", description: "Reads a photo of a receipt into a table.", developer: "Paper Kite" },
+        { title: "Kind editor", description: "A persona that reviews your writing gently.", developer: "Fern Works" },
+      ],
+    },
     org: { team: "App team" },
     fragments: { code: "Run the tests the change reaches", older: "When asked to fix a bug, fix it right away in the room.", gpu: { llm: "Text", brain: "Brain", voice: "Voice", eye: "Vision" } },
   },
@@ -297,6 +411,23 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       },
       artifact: { title: "아티팩트", contents: "목차", refs: "참조 페이지 0", noRefs: "참조 페이지 없음" },
       duration: { s: "{s}초", ms: "{m}분 {s}초" },
+      project: { overview: "개요", notices: "알림", todo: "TODO", items: "항목", mine: "내 프로젝트" },
+      note: { search: "검색", bookmarks: "북마크", mine: "내 노트", shared: "공유받은 노트", trash: "휴지통", edited: "{time} 수정", saving: "저장 중…", saved: "저장됨" },
+      mail: { inbox: "받은편지함", starred: "별표", sent: "보낸편지함", drafts: "임시보관함", spam: "스팸", trash: "휴지통", labels: "라벨", search: "메일 검색", compose: "편지쓰기" },
+      calendar: { today: "오늘", week: "주", newEvent: "새 일정", allDay: "종일", mine: "내 일정", organization: "조직 일정" },
+      market: {
+        company: "회사",
+        public: "공개",
+        search: "플러그인 검색",
+        share: "플러그인 공유",
+        fromRepo: "저장소에서 설치",
+        fromRegistry: "레지스트리에서 설치",
+        category: "모든 카테고리",
+        contents: "모든 종류",
+        scope: "모든 공유 대상",
+        sort: "인기순",
+        kinds: { app: "앱", skill: "스킬", mcp: "MCP", persona: "페르소나", memory: "기억 묶음", voice: "음성" },
+      },
     },
     owner: "Alex",
     rooms: { family: "가족 단톡방", study: "스터디 모임", folder: "업무" },
@@ -357,6 +488,51 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     job: {
       describe: ["붙여넣은 블록의 줄바꿈 유지", "새 브라우저 테스트 실행", "바뀐 곳이 닿는 검사 실행"],
     },
+    everyday: {
+      project: {
+        list: [
+          { name: "집 수리", line: "노바: 타일 색 세 가지를 나란히 놓았어요.", next: "노바: 전기 기사님은 목요일에 오실 수 있대요." },
+          { name: "텃밭 계획", line: "보리: 씨앗 목록을 정리했어요.", next: "보리: 씨앗 목록에 바질을 넣었어요." },
+          { name: "가족 여행", line: "지민: 바닷가 근처에 방을 찾았어.", next: "노바: 기차 시간을 노트에 적어 뒀어요." },
+          { name: "스터디 모임", line: "보리: 다음 모임은 금요일이에요.", next: "보리: 이번 주 읽을거리를 공유했어요." },
+        ],
+        talk: ["부엌은 어디까지 됐어?", "조리대 치수는 쟀어요. 지금은 타일 색 세 가지를 비교 중이고, 다음은 전기 기사 예약이에요.", "좋아. 기사님 오는 날 오전은 비워 둘게."],
+        goals: [{ title: "봄까지 부엌 마치기", items: ["조리대 치수 재기", "타일 색 세 가지 비교", "전기 기사 예약"] }, { title: "현관 정리", items: ["신발 선반 도안", "걸이 사 오기"] }],
+      },
+      note: {
+        bookmark: "짐 목록",
+        folders: ["집", "요리법", "여행"],
+        notes: ["짐 목록", "타일 색", "선반 치수", "국 끓일 거리"],
+        shared: "주말에 할 일",
+        title: "바닷가 여행",
+        intro: "바닷가에서 이틀 밤. 금요일 점심 먹고 떠나서 일요일 저녁에 돌아온다.",
+        heading: "떠나기 전에",
+        checks: ["기차표 예매", "옆집에 화분 물 부탁", "카메라 충전", "비옷 챙기기"],
+        after: "토요일 뱃놀이가 10시에 출발하니 아침은 일찍 먹어야 한다.",
+      },
+      mail: {
+        labels: ["집", "여행"],
+        rows: [
+          { from: "지민", subject: "토요일 사진", snippet: "선착장에서 찍은 게 제일 잘 나왔어" },
+          { from: "엄마", subject: "일요일 저녁 먹을래?", snippet: "7시에 와, 찌개 끓일게" },
+          { from: "시립도서관", subject: "예약하신 책이 도착했습니다", snippet: "안내 데스크에 보관 중입니다" },
+          { from: "포구 여객선", subject: "승선권 안내", snippet: "토요일 10시, 좌석 두 개" },
+          { from: "민호", subject: "선반 치수", snippet: "벽 너비가 92센티야" },
+          { from: "텃밭 모임", subject: "씨앗 나눔", snippet: "남는 씨앗 가져오세요" },
+        ],
+        arrivals: [{ from: "강변타일", subject: "샘플을 보냈습니다", snippet: "색 세 가지, 목요일 도착" }, { from: "지민", subject: "Re: 토요일 사진", snippet: "선착장 사진도 보내 줄래?" }],
+        body: ["알렉스에게,", "토요일 사진 보내. 선착장에서 찍은 게 제일 잘 나와서 맨 앞에 뒀어.", "다음 주에 보자."],
+      },
+      calendar: { calendars: ["개인", "가족", "텃밭"], organization: "팀", events: ["치과", "수영", "지민과 점심", "전기 기사", "합창 연습", "도서 반납", "바닷가행 기차", "씨앗 나눔", "팀 점검"] },
+      market: [
+        { title: "요리 상자", description: "요리법을 모아 두고 장보기 목록을 만들어 줍니다.", developer: "단풍공방" },
+        { title: "여행 일정표", description: "메일의 예약 내역을 한 흐름으로 모읍니다.", developer: "북쪽부두" },
+        { title: "화분 돌보기", description: "화분마다 물 줄 때를 알려 줍니다.", developer: "고사리작업실" },
+        { title: "차분한 목소리", description: "긴 글을 느리고 조용하게 읽어 주는 음성입니다.", developer: "단풍공방" },
+        { title: "영수증 읽기", description: "영수증 사진을 표로 옮깁니다.", developer: "종이연" },
+        { title: "다정한 편집자", description: "글을 부드럽게 다듬어 주는 페르소나입니다.", developer: "고사리작업실" },
+      ],
+    },
     org: { team: "앱개발팀" },
     fragments: { code: "바뀐 곳이 닿는 테스트 실행", older: "버그를 고쳐 달라는 말을 들으면 대화방에서 바로 고친다.", gpu: { llm: "텍스트", brain: "브레인", voice: "음성", eye: "비전" } },
   },
@@ -402,6 +578,23 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       },
       artifact: { title: "アーティファクト", contents: "目次", refs: "参照ページ 0", noRefs: "参照ページなし" },
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
+      project: { overview: "Overview", notices: "Notices", todo: "TODO", items: "Items", mine: "My projects" },
+      note: { search: "検索", bookmarks: "ブックマーク", mine: "マイノート", shared: "共有されたノート", trash: "ゴミ箱", edited: "{time} に編集", saving: "保存中…", saved: "保存済み" },
+      mail: { inbox: "受信トレイ", starred: "スター付き", sent: "送信済み", drafts: "下書き", spam: "迷惑メール", trash: "ゴミ箱", labels: "ラベル", search: "メールを検索", compose: "作成" },
+      calendar: { today: "今日", week: "週", newEvent: "新しい予定", allDay: "終日", mine: "マイ予定", organization: "組織の予定" },
+      market: {
+        company: "会社",
+        public: "公開",
+        search: "プラグインを探す",
+        share: "プラグインを共有",
+        fromRepo: "リポジトリからインストール",
+        fromRegistry: "レジストリからインストール",
+        category: "すべてのカテゴリー",
+        contents: "すべての種類",
+        scope: "すべての共有先",
+        sort: "人気順",
+        kinds: { app: "アプリ", skill: "スキル", mcp: "MCP", persona: "ペルソナ", memory: "記憶パック", voice: "音声" },
+      },
     },
     owner: "Alex",
     rooms: { family: "家族のグループ", study: "勉強会", folder: "仕事" },
@@ -462,6 +655,51 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     job: {
       describe: ["貼り付けたブロックの改行を保つ", "新しいブラウザーテストを実行", "変更が届く範囲のチェックを実行"],
     },
+    everyday: {
+      project: {
+        list: [
+          { name: "家のリフォーム", line: "ソラ：タイルの色を三つ並べました。", next: "ソラ：電気工事は木曜日に来られるそうです。" },
+          { name: "菜園の計画", line: "モカ：種のリストができました。", next: "モカ：種のリストにバジルを足しました。" },
+          { name: "家族旅行", line: "はる：浜の近くに部屋が見つかったよ。", next: "ソラ：電車の時刻をノートに書きました。" },
+          { name: "勉強会", line: "モカ：次の集まりは金曜日です。", next: "モカ：今週の資料を共有しました。" },
+        ],
+        talk: ["台所はどこまで進んだ？", "調理台の寸法は測りました。今はタイルの色を三つ比べています。次は電気工事の予約です。", "いいね。その日の午前は空けておくよ。"],
+        goals: [{ title: "春までに台所を仕上げる", items: ["調理台の寸法を測る", "タイルの色を三つ比べる", "電気工事を予約する"] }, { title: "玄関の片づけ", items: ["靴棚の図を描く", "フックを買う"] }],
+      },
+      note: {
+        bookmark: "持ち物リスト",
+        folders: ["家", "レシピ", "旅行"],
+        notes: ["持ち物リスト", "タイルの色", "棚の寸法", "スープの案"],
+        shared: "週末の用事",
+        title: "海辺への旅行",
+        intro: "海のそばで二泊。金曜の昼食後に出て、日曜の夕方に帰る。",
+        heading: "出発の前に",
+        checks: ["電車の切符を取る", "隣の人に水やりを頼む", "カメラを充電する", "雨具を詰める"],
+        after: "土曜の船は十時発なので、朝食は早めに。",
+      },
+      mail: {
+        labels: ["家", "旅行"],
+        rows: [
+          { from: "はる", subject: "土曜の写真", snippet: "桟橋の一枚がいちばんよく撮れた" },
+          { from: "母", subject: "日曜の夕飯どう？", snippet: "七時においで、煮込みを作るから" },
+          { from: "市立図書館", subject: "予約の本が届きました", snippet: "受付でお預かりしています" },
+          { from: "港の連絡船", subject: "乗船券のご案内", snippet: "土曜十時、二席" },
+          { from: "りく", subject: "棚の寸法", snippet: "壁の幅は92センチ" },
+          { from: "菜園の会", subject: "種の交換会", snippet: "余った種をお持ちください" },
+        ],
+        arrivals: [{ from: "川辺タイル", subject: "見本を発送しました", snippet: "三色、木曜に届きます" }, { from: "はる", subject: "Re: 土曜の写真", snippet: "桟橋の写真も送ってくれる？" }],
+        body: ["アレックスへ、", "土曜の写真を送るね。桟橋の一枚がよく撮れていたので最初にしたよ。", "また来週。"],
+      },
+      calendar: { calendars: ["個人", "家族", "菜園"], organization: "チーム", events: ["歯医者", "水泳", "はるとランチ", "電気工事", "合唱の練習", "本の返却", "海辺行きの電車", "種の交換会", "チーム確認"] },
+      market: [
+        { title: "レシピ箱", description: "レシピをまとめて、買い物リストを作ります。", developer: "かえで工房" },
+        { title: "旅の予定表", description: "メールの予約を一つの流れに集めます。", developer: "北の桟橋" },
+        { title: "植物の世話", description: "鉢ごとに水やりの時期を知らせます。", developer: "しだ作業室" },
+        { title: "静かな声", description: "長い文章をゆっくり読み上げる音声です。", developer: "かえで工房" },
+        { title: "レシート読み取り", description: "レシートの写真を表にします。", developer: "紙の凧" },
+        { title: "やさしい編集者", description: "文章をおだやかに直すペルソナです。", developer: "しだ作業室" },
+      ],
+    },
     org: { team: "アプリ開発チーム" },
     fragments: { code: "変更が届く範囲のテストを実行", older: "バグを直してと言われたら、ルームですぐに直す。", gpu: { llm: "テキスト", brain: "ブレイン", voice: "音声", eye: "ビジョン" } },
   },
@@ -507,6 +745,23 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       },
       artifact: { title: "制品", contents: "目录", refs: "引用页面 0", noRefs: "没有引用页面" },
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
+      project: { overview: "Overview", notices: "Notices", todo: "TODO", items: "Items", mine: "My projects" },
+      note: { search: "搜索", bookmarks: "书签", mine: "我的笔记", shared: "分享给我的", trash: "回收站", edited: "编辑于 {time}", saving: "正在保存…", saved: "已保存" },
+      mail: { inbox: "收件箱", starred: "已加星标", sent: "已发送", drafts: "草稿箱", spam: "垃圾邮件", trash: "回收站", labels: "标签", search: "搜索邮件", compose: "写邮件" },
+      calendar: { today: "今天", week: "周", newEvent: "新建日程", allDay: "全天", mine: "我的日程", organization: "组织日程" },
+      market: {
+        company: "公司",
+        public: "公开",
+        search: "查找插件",
+        share: "共享插件",
+        fromRepo: "从仓库安装",
+        fromRegistry: "从注册表安装",
+        category: "所有类别",
+        contents: "所有类型",
+        scope: "所有共享对象",
+        sort: "按热度",
+        kinds: { app: "应用", skill: "技能", mcp: "MCP", persona: "角色设定", memory: "记忆包", voice: "语音" },
+      },
     },
     owner: "Alex",
     rooms: { family: "家庭群聊", study: "学习小组", folder: "工作" },
@@ -566,6 +821,51 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     },
     job: {
       describe: ["保留粘贴内容的换行", "运行新的浏览器测试", "运行改动涉及的检查"],
+    },
+    everyday: {
+      project: {
+        list: [
+          { name: "家里装修", line: "小满：三种瓷砖颜色已经摆在一起了。", next: "小满：电工周四可以来。" },
+          { name: "菜园计划", line: "阿诺：种子清单整理好了。", next: "阿诺：清单里加上了罗勒。" },
+          { name: "家庭旅行", line: "小林：在海边附近找到房间了。", next: "小满：火车时间记到笔记里了。" },
+          { name: "读书会", line: "阿诺：下次聚会是周五。", next: "阿诺：分享了本周的阅读材料。" },
+        ],
+        talk: ["厨房进行到哪一步了？", "台面尺寸量好了。现在在比较三种瓷砖颜色，接下来约电工。", "好，那天上午我空出来。"],
+        goals: [{ title: "开春前装好厨房", items: ["量台面尺寸", "比较三种瓷砖颜色", "约电工"] }, { title: "整理门厅", items: ["画鞋架草图", "买挂钩"] }],
+      },
+      note: {
+        bookmark: "行李清单",
+        folders: ["家", "菜谱", "旅行"],
+        notes: ["行李清单", "瓷砖颜色", "架子尺寸", "汤的点子"],
+        shared: "周末要办的事",
+        title: "海边之行",
+        intro: "在海边住两晚。周五午饭后出发，周日傍晚回来。",
+        heading: "出发之前",
+        checks: ["订火车票", "请邻居帮忙浇花", "给相机充电", "带上雨衣"],
+        after: "周六的游船十点开，早饭得早点吃。",
+      },
+      mail: {
+        labels: ["家", "旅行"],
+        rows: [
+          { from: "小林", subject: "周六的照片", snippet: "码头那张拍得最好" },
+          { from: "妈妈", subject: "周日来吃饭吗？", snippet: "七点到，我炖汤" },
+          { from: "市图书馆", subject: "您预约的书到了", snippet: "暂存在服务台" },
+          { from: "港口渡轮", subject: "船票信息", snippet: "周六十点，两个座位" },
+          { from: "阿远", subject: "架子尺寸", snippet: "墙宽92厘米" },
+          { from: "菜园小组", subject: "换种子", snippet: "把多余的种子带来" },
+        ],
+        arrivals: [{ from: "河畔瓷砖", subject: "样品已寄出", snippet: "三种颜色，周四送到" }, { from: "小林", subject: "回复：周六的照片", snippet: "码头那张也发我好吗？" }],
+        body: ["Alex：", "周六的照片发给你了。码头那张拍得最好，所以放在最前面。", "下周见。"],
+      },
+      calendar: { calendars: ["个人", "家庭", "菜园"], organization: "团队", events: ["看牙", "游泳", "和小林吃午饭", "电工上门", "合唱排练", "还书", "去海边的火车", "换种子", "团队碰头"] },
+      market: [
+        { title: "菜谱盒", description: "收好菜谱，并整理出购物清单。", developer: "枫叶工作室" },
+        { title: "行程表", description: "把邮件里的预订归到一条时间线上。", developer: "北码头" },
+        { title: "养花提醒", description: "按每盆花提醒浇水时间。", developer: "蕨草坊" },
+        { title: "安静的声音", description: "缓慢轻柔地朗读长文的语音。", developer: "枫叶工作室" },
+        { title: "小票识别", description: "把小票照片转成表格。", developer: "纸鸢" },
+        { title: "温和编辑", description: "用温和的语气帮你改文章的角色设定。", developer: "蕨草坊" },
+      ],
     },
     org: { team: "应用开发组" },
     fragments: { code: "运行改动涉及的测试", older: "听到要修 bug，就在聊天室里马上修。", gpu: { llm: "文本", brain: "大脑", voice: "语音", eye: "视觉" } },

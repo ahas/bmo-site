@@ -114,6 +114,50 @@
   perspective-origin: 50% 0;
 }
 
+.hv-in > .console:not(.is-on) {
+  display: none;
+}
+
+/* The names of the console's screens under the first one, there only where the script can turn them. */
+.hv-tabs {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.js .hv-tabs {
+  display: flex;
+}
+
+.hv-tabs button {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.hv-tabs button:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.hv-tabs button:active {
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.hv-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
 @property --boost {
   syntax: "<number>";
   inherits: true;
@@ -209,11 +253,9 @@
 }
 
 .reveal-ready .hv-in {
-  animation: hv-in 1.5s var(--ease) 0.2s both;
-}
-
-.reveal-ready .hv .hv-3d {
-  animation: boost 2s var(--ease) 0.2s both;
+  animation:
+    hv-in 1.5s var(--ease) 0.2s both,
+    boost 2s var(--ease) 0.2s both;
 }
 
 .reveal-ready .hv .hv-3d::after {

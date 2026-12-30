@@ -3,7 +3,7 @@
 // motion adds and what the story's stage needs, each live area a small module of its own:
 // - the header turns solid once the page has scrolled;
 // - a part marked `data-reveal` plays its entrance once it nears the window, and the difference's strikes draw;
-// - the hero's console straightens as the page scrolls;
+// - the hero's console straightens as the page scrolls, and turns through the console's screens;
 // - every drawn screen that lives (`data-live`) plays its timeline's tracks (`src/lib/live.ts`) while it is in view
 //   and the tab is shown, a tick at a time, rolling its digits and sliding what moves in its lists, then holds and
 //   either goes back to a tick of its loop or starts again; the hero's console moves its words on each turn;
@@ -346,6 +346,62 @@
         live.update();
       });
     });
+
+    // The first screen turns through the console's screens: only the one shown plays, it turns on while in view until
+    // the reader picks one, and under reduced motion it turns only by the reader's pick.
+    if (hero) {
+      var screens = Array.prototype.slice.call(hero.querySelectorAll(".hv-in > .console"));
+      var tabs = Array.prototype.slice.call(hero.querySelectorAll(".hv-tabs button"));
+      var shown = 0;
+      var picked = false;
+      var inView = false;
+      var paced = 0;
+      var pace = function () {
+        var want = motion && inView && !picked && document.visibilityState !== "hidden";
+        if (!want) {
+          clearTimeout(paced);
+          paced = 0;
+        } else if (!paced) {
+          paced = setTimeout(function () {
+            paced = 0;
+            show((shown + 1) % screens.length);
+            pace();
+          }, 12000);
+        }
+      };
+      var show = function (index) {
+        var from = find(screens[shown]);
+        var to = find(screens[index]);
+        screens[shown].classList.remove("is-on");
+        screens[index].classList.add("is-on");
+        tabs[shown].setAttribute("aria-pressed", "false");
+        tabs[index].setAttribute("aria-pressed", "true");
+        shown = index;
+        if (from === to) return;
+        to.seen = from.seen;
+        from.active = false;
+        to.active = true;
+        from.update();
+        to.update();
+      };
+      screens.forEach(function (screen, index) {
+        find(screen).active = index === 0;
+      });
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener("click", function () {
+          picked = true;
+          pace();
+          show(index);
+        });
+      });
+      if (watching) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[entries.length - 1].isIntersecting;
+          pace();
+        }).observe(hero);
+        document.addEventListener("visibilitychange", pace);
+      }
+    }
 
     // The story
     var story = document.getElementById("how");

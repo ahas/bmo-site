@@ -1,0 +1,105 @@
+---
+import Canvas from "./Canvas.astro";
+import Shell from "./Shell.astro";
+import Sym from "./Sym.astro";
+import TitleEnd from "./TitleEnd.astro";
+import { fill } from "../../i18n";
+import { CONSOLE } from "../../i18n/console";
+import { rest, ticksAttr, timeline } from "../../lib/live";
+import { sidebarRooms, supervisorAgent } from "../../lib/scene";
+
+import type { Locale } from "../../i18n";
+
+// The note screen: the navigator of bookmarks, folders and shared notes beside the open note. While in view the
+// note's list is ticked off, and the bar says it is saving and then saved.
+
+interface Props {
+  locale: Locale;
+  label: string;
+  class?: string;
+}
+
+const { locale, label, class: className } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const note = words.everyday.note;
+const line = timeline(3);
+const [busy, saved] = [ui.note.saving, ui.note.saved];
+const state = line.part({ t: { 0: saved, 1: busy, 2: saved, 3: busy } });
+const spin = line.part({ a: { 0: "ok", 1: "run", 2: "ok", 3: "run" } }, "nt-state");
+// Each item's state by tick: ticked from the start, at the first turn, at the last, or left open.
+const STATES: Record<number, string>[] = [{ 0: "done" }, { 0: "open", 1: "done" }, { 0: "open", 3: "done" }, { 0: "open" }];
+const checks = note.checks.map((text, at) => ({ text, attrs: line.part({ a: STATES[at]! }, "nt-check").attrs }));
+---
+
+<Canvas class={className} label={label} attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 3000, 6000, 9000]), "data-hold": "3000" }}>
+  <Shell locale={locale} on="note" rooms={sidebarRooms(locale)} agents={[supervisorAgent({ "data-st": "off" })]} noPanel>
+    <Fragment slot="page">
+      <header class="tb">
+        <span class="ph-only"><Sym name="menu" /></span>
+        <Sym name="edit-note-outline" />
+        <span class="tb-name">{ui.appScreens.note}</span>
+        <TitleEnd locale={locale} />
+      </header>
+      <div class="nt">
+        <div class="nt-nav wide-only">
+          <div class="ev-tools">
+            <span class="ev-field"><Sym name="search" size={16} />{ui.note.search}</span>
+            <Sym name="add" size={16} />
+            <Sym name="left-panel-close-outline" size={16} />
+          </div>
+          <p class="nt-sec">{ui.note.bookmarks}</p>
+          <p class="nt-row"><Sym name="description-outline" size={16} />{note.bookmark}</p>
+          <p class="nt-sec">{ui.note.mine}<Sym name="create-new-folder-outline" size={16} /></p>
+          {note.folders.map((folder) => <p class="nt-row"><Sym name="chevron-right" size={16} /><Sym name="folder" size={16} />{folder}</p>)}
+          {note.notes.map((name, at) => <p class:list={["nt-row", at === 1 && "indent"]}><Sym name="description-outline" size={16} />{name}</p>)}
+          <p class="nt-row on"><Sym name="description-outline" size={16} />{note.title}</p>
+          <p class="nt-sec">{ui.note.shared}</p>
+          <p class="nt-row"><Sym name="description-outline" size={16} />{note.shared}</p>
+          <p class="nt-row nt-foot"><Sym name="delete-outline" size={16} />{ui.note.trash}</p>
+        </div>
+        <div class="nt-main">
+          <p class="nt-bar">
+            <span class="ph-only"><Sym name="menu" size={16} /></span>
+            <span class="wide-only">{fill(ui.note.edited, { time: "09:40" })} ·</span>
+            <span class={spin.attrs.class} {...rest(spin.attrs)}>
+              <Sym name="progress-activity" size={16} class="spin" />
+              <Sym name="check" size={16} />
+              <span {...state.attrs}>{state.text}</span>
+            </span>
+            <span class="grow"></span>
+            <Sym name="bookmark-outline" size={16} />
+            <Sym name="share-outline" size={16} />
+            <Sym name="more-vert" size={16} />
+          </p>
+          <p class="nt-format">
+            <Sym name="auto-awesome-outline" size={16} />
+            <Sym name="text-fields" size={16} />
+            <Sym name="format-bold" size={16} />
+            <Sym name="format-italic" size={16} />
+            <Sym name="format-strikethrough" size={16} />
+            <Sym name="code" size={16} />
+            <Sym name="link" size={16} />
+            <Sym name="add-photo-alternate" size={16} />
+            <Sym name="grid-view" size={16} />
+          </p>
+          <div class="nt-doc">
+            <h3>{note.title}</h3>
+            <p>{note.intro}</p>
+            <h4>{note.heading}</h4>
+            {
+              checks.map((check) => (
+                <p class={check.attrs.class} {...rest(check.attrs)}>
+                  <Sym name="check-box-outline-blank" size={20} />
+                  <Sym name="check-box" size={20} />
+                  <span>{check.text}</span>
+                </p>
+              ))
+            }
+            <p>{note.after}</p>
+          </div>
+        </div>
+      </div>
+    </Fragment>
+  </Shell>
+</Canvas>

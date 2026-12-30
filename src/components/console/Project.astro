@@ -1,0 +1,138 @@
+---
+import Badge from "./Badge.astro";
+import Canvas from "./Canvas.astro";
+import Shell from "./Shell.astro";
+import Sym from "./Sym.astro";
+import TitleEnd from "./TitleEnd.astro";
+import { CONSOLE } from "../../i18n/console";
+import { rest, ticksAttr, timeline } from "../../lib/live";
+import { sidebarRooms, supervisorAgent } from "../../lib/scene";
+
+import type { Locale } from "../../i18n";
+
+// The project screen: the list of projects, the chosen project's room beside it and its TODO tab in the side panel,
+// under the project's goals. While in view another project gets a message and moves up, and an item is finished.
+
+interface Props {
+  locale: Locale;
+  label: string;
+  class?: string;
+}
+
+const { locale, label, class: className } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const { list, talk, goals } = words.everyday.project;
+const [supervisor] = words.supervisors;
+const line = timeline(3);
+const fills = ["sky", "emerald", "orange", "violet"] as const;
+const rows = list.map((project, at) => {
+  const speaks = at === 1 ? 1 : at === 2 ? 3 : 0;
+
+  return {
+    ...project,
+    fill: fills[at]!,
+    row: line.part({ o: at === 1 ? { 0: 1, 2: -1 } : { 0: at } }, `pj-row mv${at === 0 ? " on" : ""}`).attrs,
+    words: speaks ? line.part({ t: { 0: project.line, [speaks]: project.next } }, "pj-line") : undefined,
+    unread: at === 1 ? line.part({ s: { 0: 0, 1: 1 } }, "cnt").attrs : undefined,
+  };
+});
+const states = [
+  ["done", { 0: "done" }],
+  ["running", { 0: "running", 3: "done" }],
+  ["waiting", { 0: "waiting", 3: "running" }],
+  ["waiting", { 0: "waiting" }],
+  ["waiting", { 0: "waiting" }],
+] as const;
+let next = 0;
+const sections = goals.map((goal) => ({ title: goal.title, items: goal.items.map((title) => ({ title, badge: line.part({ a: states[next++]![1] }).attrs })) }));
+const tabs = [ui.project.overview, ui.project.notices, ui.project.todo, ui.project.items];
+---
+
+<Canvas class={className} label={label} attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 3000, 6000, 9000]), "data-hold": "3000" }}>
+  <Shell locale={locale} on="project" rooms={sidebarRooms(locale)} agents={[supervisorAgent({ "data-st": "off" })]}>
+    <Fragment slot="page">
+      <header class="tb">
+        <span class="ph-only"><Sym name="menu" /></span>
+        <Sym name="folder-managed-outline" />
+        <span class="tb-name">{ui.appScreens.project}</span>
+        <TitleEnd locale={locale} />
+      </header>
+      <div class="pj">
+        <div class="pj-list">
+          <div class="ev-tools">
+            <span class="ev-field"><Sym name="search" size={16} /></span>
+            <Sym name="sort" size={16} />
+            <Sym name="visibility-outline" size={16} />
+            <Sym name="tune" size={16} />
+          </div>
+          <p class="pj-group">{ui.project.mine}<Sym name="refresh" size={16} /><Sym name="add" size={16} /></p>
+          <div class="pj-rows">
+            {
+              rows.map((project) => (
+                <div class={project.row.class} {...rest(project.row)}>
+                  <span class="av av-32" style={`--av: var(--ui-avatar-${project.fill})`}>
+                    {[...project.name][0]}
+                  </span>
+                  <span class="pj-words">
+                    <b>{project.name}</b>
+                    {project.words ? <span {...project.words.attrs}>{project.words.text}</span> : <span class="pj-line">{project.line}</span>}
+                  </span>
+                  {project.unread && <span {...project.unread}>1</span>}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="pj-room">
+          <p class="pj-head">
+            <span class="av av-32" style="--av: var(--ui-avatar-sky)">{[...list[0]!.name][0]}</span>
+            <b>{list[0]!.name}</b>
+            <Sym name="more-vert" />
+          </p>
+          <div class="room-msgs">
+            <div class="room-col">
+              {
+                talk.map((text, at) => (
+                  <div class:list={["msg", at % 2 === 0 && "mine"]}>
+                    <span class="av av-32 face" style={`--av: var(--ui-avatar-${at % 2 ? "teal" : "red"})`}>
+                      {[...(at % 2 ? supervisor : words.owner)][0]}
+                    </span>
+                    <div class="bub">
+                      {at % 2 === 1 && <span class="who">{supervisor}</span>}
+                      <p class="words">
+                        <span>{text}</span>
+                      </p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div class="pj-say"><span>{ui.message}</span><Sym name="mic-none" /></div>
+        </div>
+      </div>
+    </Fragment>
+    <Fragment slot="panel">
+      <p class="tabs side-head">{tabs.map((tab, at) => <span class:list={["tab", at === 2 && "on"]}>{tab}</span>)}</p>
+      <div class="pj-todo">
+        {
+          sections.map((section) => (
+            <>
+              <p class="pj-goal">
+                <Sym name="flag-outline" size={16} />
+                {section.title}
+              </p>
+              {section.items.map((item) => (
+                <p class="pj-item">
+                  <span>{item.title}</span>
+                  <Badge locale={locale} attrs={item.badge} />
+                </p>
+              ))}
+            </>
+          ))
+        }
+      </div>
+    </Fragment>
+  </Shell>
+</Canvas>

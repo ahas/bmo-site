@@ -1,0 +1,128 @@
+---
+import Canvas from "./Canvas.astro";
+import Shell from "./Shell.astro";
+import Sym from "./Sym.astro";
+import TitleEnd from "./TitleEnd.astro";
+import { CONSOLE } from "../../i18n/console";
+import { rest, ticksAttr, timeline } from "../../lib/live";
+import { sidebarRooms, supervisorAgent } from "../../lib/scene";
+
+import type { Locale } from "../../i18n";
+
+// The calendar's week: the calendars at the side and seven days of events. While in view an event is added, another
+// moves to a later hour and a whole-day one appears.
+
+interface Props {
+  locale: Locale;
+  label: string;
+  class?: string;
+}
+
+const { locale, label, class: className } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const { calendars, organization, events } = words.everyday.calendar;
+const tag = locale === "zh" ? "zh-Hans" : locale;
+const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(tag, { ...options, timeZone: "UTC" });
+const days = Array.from({ length: 7 }, (_, at) => new Date(Date.UTC(2026, 11, 20 + at)));
+const title = format({ year: "numeric", month: "long" }).format(days[0]);
+const weekday = format({ weekday: "short" });
+const line = timeline(3);
+const FIRST = 8;
+const HOURS = 11;
+const COLORS = ["sky", "emerald", "orange", "violet"] as const;
+// Day, start hour, hours, calendar, and the ticks it stands through.
+const PLAN: [number, number, number, number, Record<number, 0 | 1>?][] = [
+  [1, 10, 1, 0],
+  [2, 16, 1.5, 1],
+  [2, 12, 1.5, 0],
+  [4, 9, 2, 0, { 0: 0, 1: 1 }],
+  [3, 17, 1.5, 1, { 0: 1, 2: 0 }],
+  [5, 11, 1, 2],
+  [6, 9, 2, 1],
+  [6, 14, 2, 2],
+  [1, 13.5, 1, 3],
+];
+const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, "0")}:${hour % 1 ? "30" : "00"}`;
+const block = (day: number, start: number, length: number, calendar: number, name: string, show?: Record<number, 0 | 1>) => ({
+  day,
+  name,
+  time: `${clock(start)}~${clock(start + length)}`,
+  color: COLORS[calendar]!,
+  place: `--top: ${(start - FIRST) / HOURS}; --len: ${length / HOURS}`,
+  attrs: line.part(show ? { s: show } : {}, "cl-event rise").attrs,
+});
+const blocks = [...PLAN.map(([day, start, length, calendar, show], at) => block(day, start, length, calendar, events[at]!, show)), block(3, 19, 1.5, 1, events[4]!, { 0: 0, 2: 1 })];
+const swap = line.part({ s: { 0: 0, 3: 1 } }, "cl-chip rise").attrs;
+const calendarRows = calendars.map((name, at) => ({ name, color: COLORS[at]! }));
+---
+
+<Canvas class={className} label={label} attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 3000, 6000, 9000]), "data-hold": "3000" }}>
+  <Shell locale={locale} on="calendar" rooms={sidebarRooms(locale)} agents={[supervisorAgent({ "data-st": "off" })]} noPanel>
+    <Fragment slot="page">
+      <header class="tb">
+        <span class="ph-only"><Sym name="menu" /></span>
+        <Sym name="calendar-month-outline" />
+        <span class="tb-name">{ui.appScreens.calendar}</span>
+        <TitleEnd locale={locale} />
+      </header>
+      <div class="ev-tools cl-tools">
+        <span class="ph-only"><Sym name="calendar-view-month-outline" size={16} /></span>
+        <Sym name="chevron-left" size={16} />
+        <Sym name="chevron-right" size={16} />
+        <b>{title}</b>
+        <span class="grow"></span>
+        <span class="wide-only">{ui.calendar.today}</span>
+        <span class="cl-view">{ui.calendar.week}<Sym name="arrow-drop-down" size={16} /></span>
+        <Sym name="refresh" size={16} />
+        <span class="cl-new"><Sym name="add" size={16} /><span class="wide-only">{ui.calendar.newEvent}</span></span>
+      </div>
+      <div class="cl">
+        <div class="cl-side wide-only">
+          <p class="nt-sec">{ui.calendar.mine}</p>
+          {calendarRows.map((row) => <p class="nt-row"><Sym name="check-box" size={16} class={`cl-${row.color}`} />{row.name}</p>)}
+          <p class="nt-sec">{ui.calendar.organization}</p>
+          <p class="nt-row"><Sym name="check-box" size={16} class="cl-violet" />{organization}</p>
+        </div>
+        <div class="cl-week">
+          <div class="cl-row cl-heads">
+            <span></span>
+            {days.map((date) => <p class:list={[date.getUTCDate() === 22 && "today"]}>{weekday.format(date)} <b>{date.getUTCDate()}</b></p>)}
+          </div>
+          <div class="cl-row cl-all">
+            <span>{ui.calendar.allDay}</span>
+            {
+              days.map((date) => (
+                <p>
+                  {date.getUTCDate() === 26 && (
+                    <span class={swap.class} {...rest(swap)}>
+                      {events[7]}
+                    </span>
+                  )}
+                </p>
+              ))
+            }
+          </div>
+          <div class="cl-row cl-hours">
+            <span class="cl-axis">{Array.from({ length: HOURS }, (_, at) => <i>{clock(FIRST + at)}</i>)}</span>
+            {
+              days.map((_, day) => (
+                <p>
+                  {blocks
+                    .filter((event) => event.day === day)
+                    .map((event) => (
+                      <span class={event.attrs.class} {...rest(event.attrs)} style={`${event.place}; --hue: var(--ui-avatar-${event.color})`}>
+                        <b>{event.name}</b>
+                        <span>{event.time}</span>
+                      </span>
+                    ))}
+                </p>
+              ))
+            }
+          </div>
+          <p class="cl-foot ph-only">{ui.calendar.today}</p>
+        </div>
+      </div>
+    </Fragment>
+  </Shell>
+</Canvas>
