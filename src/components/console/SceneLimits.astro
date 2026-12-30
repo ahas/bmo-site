@@ -13,7 +13,7 @@ import type { LogLine } from "./RunLog.astro";
 
 // The story's third scene: the agency's agents at two in the morning. The title bar's usage figures show the Claude
 // Code login in use running down to its limit, then the next login taking over and running down too; a login is used
-// to its end before the next. With every login spent, coder-02's job moves on its next turn to the first fallback set on
+// to its end before the next. With every login spent, coder-02's job moves on its next turn to the next road set on
 // the agent, for the clear reason of a limit, and its run log says so in a line; its next session opens on the handoff
 // of the one it left and goes on in the same checkout with the same item. The agent's own road stays its road.
 
@@ -26,7 +26,7 @@ const { locale, label } = Astro.props;
 const words = CONSOLE[locale];
 const ui = words.ui;
 const TIMES = [0, 900, 1500, 1900, 2100, 2900, 3400, 4200, 5200, 5800, 9800, 10800, 13800, 14800, 17800];
-// Built once the job has moved to its fallback and gone on from its handoff.
+// Built once the job has moved to its next road and gone on from its handoff.
 const line = timeline(9);
 const MOVED = 6;
 const tone = (share: number) => (share <= 10 ? "err" : share <= 40 ? "warn" : "ok");
