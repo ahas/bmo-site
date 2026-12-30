@@ -5,6 +5,7 @@ import Drive from "./Drive.astro";
 import Org from "./Org.astro";
 import Pipeline from "./Pipeline.astro";
 import Research from "./Research.astro";
+import ResearchDialog from "./ResearchDialog.astro";
 import Shell from "./Shell.astro";
 import Theater from "./Theater.astro";
 import { coderRun, sidebarRooms, supervisorAgent } from "../../lib/scene";
@@ -38,6 +39,9 @@ const agents = [supervisorAgent({ "data-st": "off" }), coderRun("bmo-web", { "da
           {kind === "drive" && <Drive locale={locale} />}
           {kind === "theater" && <Theater locale={locale} />}
           {kind === "memory" && <Brain locale={locale} />}
+        </Fragment>
+        <Fragment slot="overlay">
+          {kind === "research" && <ResearchDialog locale={locale} />}
         </Fragment>
       </Shell>
     </Canvas>

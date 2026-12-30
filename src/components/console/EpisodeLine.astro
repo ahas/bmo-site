@@ -1,0 +1,23 @@
+---
+import Sym from "./Sym.astro";
+
+// One episode in the theater's list beside the player: its poster, its code and name, its length and whether it is
+// watched.
+
+interface Props {
+  row: { name: string; code: string; length: string; watched: boolean; part: number; on: boolean };
+  index: number;
+  /** The word said of a watched episode. */
+  watched: string;
+}
+
+const { row, index, watched } = Astro.props;
+---
+
+<p class:list={["th-row", row.on && "on"]}>
+  <span class="th-poster" style={`--i: ${index}`}>{row.part > 0 && <i style={`width: ${row.part}%`} />}</span>
+  <span>
+    <span><span class="dim">{row.code}</span> {row.name}</span>
+    <span class="dim">{row.watched && <Sym name="check-circle" size={16} />}{row.length}{row.watched && ` · ${watched}`}</span>
+  </span>
+</p>

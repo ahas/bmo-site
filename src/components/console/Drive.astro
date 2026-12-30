@@ -3,7 +3,6 @@ import FileIcon from "./FileIcon.astro";
 import Sym from "./Sym.astro";
 import TitleEnd from "./TitleEnd.astro";
 import { CONSOLE } from "../../i18n/console";
-import { day } from "../../lib/scene";
 
 import type { Locale } from "../../i18n";
 
@@ -28,19 +27,19 @@ const tree = [
   { label: d.shared, icon: "folder-shared-outline", depth: 0 },
   { label: home, icon: "computer-outline", depth: 0 },
   { label: desktop, icon: "dns-outline", depth: 0, open: true },
-  { label: "C:", icon: "hard-drive-outline", depth: 1 },
-  { label: "D:", icon: "hard-drive-outline", depth: 1 },
+  { label: "Windows", icon: "hard-drive-outline", note: "C:", depth: 1 },
+  { label: "Data", icon: "hard-drive-outline", note: "D:", depth: 1 },
   { label: server, icon: "dns-outline", depth: 0 },
   { label: notebook, icon: "dns-outline", depth: 0 },
 ];
 const rows = [
-  { name: "..", file: "folder-base", date: "", size: "" },
-  { name: files.names[0]!, file: "folder-base", date: "2026-12-12", size: "" },
-  { name: files.names[1]!, file: "image", date: "2026-12-21", size: "2.4 MB", on: true },
-  { name: files.names[2]!, file: "video", date: "2026-12-21", size: "184 MB" },
-  { name: files.names[3]!, file: "pdf", date: "2026-12-18", size: "312 KB" },
-  { name: files.names[4]!, file: "table", date: "2026-12-15", size: "18 KB" },
-  { name: files.names[5]!, file: "document", date: "2026-12-09", size: "4 KB" },
+  { name: "..", file: "", date: "", size: "" },
+  { name: files.names[0]!, file: "folder-base", date: "2026-12-12 09:40", size: "" },
+  { name: files.names[1]!, file: "image", date: "2026-12-21 16:05", size: "2.4 MB", on: true },
+  { name: files.names[2]!, file: "video", date: "2026-12-21 16:12", size: "184 MB" },
+  { name: files.names[3]!, file: "pdf", date: "2026-12-18 21:30", size: "312 KB" },
+  { name: files.names[4]!, file: "table", date: "2026-12-15 08:14", size: "18 KB" },
+  { name: files.names[5]!, file: "document", date: "2026-12-09 19:52", size: "4 KB" },
 ];
 const chosen = rows.find((row) => row.on)!;
 const count = d.chosen.replace("{n}", "6").replace("{name}", chosen.name);
@@ -58,7 +57,8 @@ const count = d.chosen.replace("{n}", "6").replace("{name}", chosen.name);
   <Sym name="arrow-back" />
   <span class="dv-path wide-only">{d.space}<Sym name="chevron-right" size={16} />{files.folder}</span>
   <span class="grow"></span>
-  <span class="dv-group"><Sym name="content-cut" /><Sym name="content-copy-outline" /><Sym name="delete-outline" /></span>
+  <span class="dv-group wide-only"><Sym name="content-cut" /><Sym name="content-copy" /><Sym name="content-paste" /><Sym name="drive-file-rename-outline" /><Sym name="delete-outline" /><Sym name="share-outline" /><Sym name="link" /></span>
+  <Sym name="more-vert" class="ph-only" />
   <span class="dv-view"><Sym name="view-list-outline" size={16} /><span class="wide-only">{d.details}</span><Sym name="arrow-drop-down" size={16} /></span>
   <Sym name="refresh" />
   <Sym name="right-panel-close-outline" class="wide-only" />
@@ -81,14 +81,14 @@ const count = d.chosen.replace("{n}", "6").replace("{name}", chosen.name);
   <div class="dv-list">
     <p class="dv-row dv-head">
       <span>{d.name}<Sym name="arrow-upward" size={16} /></span>
-      <span class="wide-only">{d.modified}<Sym name="unfold-more" size={16} /></span>
+      <span>{d.modified}<Sym name="unfold-more" size={16} /></span>
       <span>{d.size}<Sym name="unfold-more" size={16} /></span>
     </p>
     {
       rows.map((row) => (
         <p class:list={["dv-row", row.on && "on"]}>
-          <span><FileIcon name={row.file} />{row.name}</span>
-          <span class="wide-only dim">{row.date && day(locale, row.date)}</span>
+          <span>{row.file ? <FileIcon name={row.file} /> : <Sym name="drive-folder-upload-outline" />}{row.name}</span>
+          <span class="dim">{row.date}</span>
           <span class="dim">{row.size}</span>
         </p>
       ))

@@ -15,7 +15,7 @@ export type PageKey = "chart" | "people" | "catalogue" | "invites" | "agents" | 
 
 interface Props {
   locale: Locale;
-  node: "me" | "all" | "org";
+  node: "me" | "org";
   page: PageKey;
   tabs?: { label: string; on?: boolean }[];
   usage?: Usage;
@@ -46,7 +46,6 @@ const PAGES: { id: PageKey; icon: string; group?: "organization" | "agents" | "s
 // The pages the console holds at each node, in the tree's order.
 const HELD: Record<Props["node"], PageKey[]> = {
   me: ["agents", "repositories", "supply", "apps", "credentials", "agentPolicies"],
-  all: ["repositories", "memory", "supply", "apps", "storage", "mail", "security", "agentPolicies", "usePolicies", "operations"],
   org: ["chart", "people", "catalogue", "invites", "repositories", "memory", "supply", "apps", "storage", "security", "credentials", "agentPolicies", "usePolicies"],
 };
 const GROUP_ICONS = { organization: "account-tree-outline", agents: "smart-toy-outline", services: "apps", policies: "policy-outline" };

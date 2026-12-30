@@ -42,7 +42,7 @@ export const en = {
     how: "What you plug in",
     features: "Features",
     new: "This release",
-    screens: "Screens",
+    screens: "Up close",
     compare: "Compared",
     faq: "FAQ",
     start: "Get started",

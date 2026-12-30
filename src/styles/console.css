@@ -617,6 +617,7 @@
 
 /* The TODO panel */
 
+.tabs.tall,
 .tabs.side-head {
   height: 48px;
 }
@@ -2600,9 +2601,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 1024px;
-  height: 480px;
-  transform: scale(0.8);
+  width: 664px;
+  height: 600px;
+  transform: scale(0.9);
   transform-origin: 0 0;
 }
 
@@ -2682,6 +2683,12 @@
   right: 16px;
   translate: 0 -50%;
   color: var(--ui-text-muted);
+}
+
+.pl-bar .grow,
+.dv-tools .grow,
+.th-tools .grow {
+  flex: 1;
 }
 
 /* The research presets and the preset's editor */
@@ -2961,7 +2968,7 @@
 
 .dv-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px 72px;
+  grid-template-columns: minmax(0, 1fr) 128px 64px;
   align-items: center;
   gap: 12px;
   height: 36px;
@@ -3245,12 +3252,10 @@
     transform-origin: 50% 0;
   }
 
-  .pl-graph {
-    transform: scale(0.9);
-  }
-
   .dv-row {
-    grid-template-columns: minmax(0, 1fr) 72px;
+    grid-template-columns: minmax(0, 1fr) 124px 56px;
+    gap: 8px;
+    padding: 0 12px;
   }
 
   .th {

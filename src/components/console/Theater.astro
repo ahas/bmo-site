@@ -1,4 +1,5 @@
 ---
+import EpisodeLine from "./EpisodeLine.astro";
 import Sym from "./Sym.astro";
 import TitleEnd from "./TitleEnd.astro";
 import { CONSOLE } from "../../i18n/console";
@@ -16,7 +17,8 @@ const { locale } = Astro.props;
 const words = CONSOLE[locale];
 const t = words.ui.theater;
 const show = words.theater;
-const rows = show.episodes.map((name, index) => ({ name, code: `E${index + 1}`, length: ["24:10", "22:45", "26:02", "23:31"][index]!, watched: index === 0, part: index === 1 ? 42 : 0, on: index === 1 }));
+const season = t.season.replace("{n}", "1");
+const rows = show.episodes.map((name, index) => ({ name, code: `S01E0${index + 1}`, length: ["24:10", "22:45", "26:02", "23:31"][index]!, watched: index === 0, part: index === 1 ? 42 : 0, on: index === 1 }));
 ---
 
 <header class="tb">
@@ -47,22 +49,14 @@ const rows = show.episodes.map((name, index) => ({ name, code: `E${index + 1}`, 
       </div>
     </div>
     <div class="th-head">
-      <b>{rows[1]!.code} · {rows[1]!.name}</b>
-      <span class="dim">{show.title} · {t.season}</span>
+      <b>{rows[1]!.code} {rows[1]!.name}</b>
+      <span class="dim">{show.title}</span>
     </div>
   </div>
   <div class="th-list">
-    <p class="th-section">{t.season}<span class="dim">2/{rows.length}</span></p>
-    {
-      rows.map((row, index) => (
-        <p class:list={["th-row", row.on && "on"]}>
-          <span class="th-poster" style={`--i: ${index}`}>{row.part > 0 && <i style={`width: ${row.part}%`} />}</span>
-          <span>
-            <span><span class="dim">{row.code}</span> {row.name}</span>
-            <span class="dim">{row.watched && <Sym name="check-circle" size={16} />}{row.length}</span>
-          </span>
-        </p>
-      ))
-    }
+    <p class="th-section">{t.nextEpisode}</p>
+    <EpisodeLine row={rows[2]!} index={2} watched={t.watched} />
+    <p class="th-section">{season}<span class="dim">2/{rows.length}</span></p>
+    {rows.map((row, index) => <EpisodeLine row={row} index={index} watched={t.watched} />)}
   </div>
 </div>

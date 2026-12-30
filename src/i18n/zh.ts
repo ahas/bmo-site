@@ -36,7 +36,7 @@ export const zh: Messages = {
     how: "想接什么就接什么",
     features: "功能",
     new: "本次发布",
-    screens: "界面",
+    screens: "一览",
     compare: "对比",
     faq: "FAQ",
     start: "开始使用",

@@ -36,7 +36,7 @@ export const ja: Messages = {
     how: "差し込んで使うもの",
     features: "機能",
     new: "今回のリリース",
-    screens: "画面",
+    screens: "見てみる",
     compare: "比較",
     faq: "FAQ",
     start: "はじめる",

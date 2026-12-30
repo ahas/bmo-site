@@ -44,7 +44,7 @@ export interface ConsoleWords {
       save: string;
     };
     drive: Record<"space" | "usage" | "bookmarks" | "shared" | "name" | "modified" | "size" | "details" | "chosen", string>;
-    theater: { season: string };
+    theater: Record<"season" | "nextEpisode" | "watched", string>;
     monitor: {
       title: string;
       tabs: Record<"devices" | "nodes" | "services" | "logs", string>;
@@ -58,7 +58,7 @@ export interface ConsoleWords {
       all: string;
       groups: Record<"organization" | "agents" | "services" | "policies", string>;
       pages: Record<"chart" | "people" | "catalogue" | "invites" | "operations" | "agents" | "repositories" | "memory" | "supply" | "apps" | "storage" | "mail" | "security" | "credentials" | "agentPolicies" | "usePolicies", string>;
-      tabs: Record<"agents" | "instructions" | "rest" | "supervisors" | "declarations" | "rules" | "roles" | "research" | "reviewer" | "base", string>;
+      tabs: Record<"agents" | "instructions" | "rest", string>;
     };
     apps: Record<"on" | "off" | "followAbove" | "followsOn" | "own" | "decided", string>;
     message: string;
@@ -162,9 +162,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       pipeline: { title: "Pipelines", tabs: { pipelines: "Pipelines", checks: "Checks" }, kinds: { work: "Agent", instruction: "Instruction", tool: "Tool call", review: "Supervisor review", check: "Check", join: "Join" }, ports: { pass: "Pass", fail: "Fail", sendBack: "Send back" }, wireMax: "{when} · up to {max}", version: "Version {version}", latest: "Version {version} (latest)", defaultBadge: "Default", sharedBadge: "Shared", addNode: "Add node" },
       research: { tabs: { queue: "Queue", topics: "Topics", sources: "Sources", presets: "Presets", settings: "Settings" }, editTitle: "Edit preset {name}", basic: "Basics", structure: "Structure", mindMap: "Mind map", addNode: "Add node", subject: "Subject", optional: "Optional node", linkLabel: "Relation", optionalHint: "Optional", remove: "Delete", cancel: "Cancel", save: "Save" },
       drive: { space: "BMO drive", usage: "{used} of {quota}", bookmarks: "Bookmarks", shared: "Shared with me", name: "Name", modified: "Date modified", size: "Size", details: "Details", chosen: "{n} items · {name} selected" },
-      theater: { season: "Season 1" },
+      theater: { season: "Season {n}", nextEpisode: "Next episode", watched: "Watched" },
       monitor: { title: "Monitor", tabs: { devices: "Devices", nodes: "Nodes", services: "Services", logs: "Logs" }, columns: { node: "Node", kind: "Connection", state: "State", ownership: "Ownership", account: "Owner account" }, kinds: { local: "Local", hub: "Jake", ssh: "SSH" }, states: { connected: "Connected", disconnected: "Disconnected" }, ownership: { all: "All", shared: "Shared", personal: "Personal" } },
-      platform: { me: "Me", all: "All", groups: { organization: "Organization", agents: "Agents", services: "Services", policies: "Policies" }, pages: { catalogue: "Positions & types", invites: "Invites", operations: "Deploys and notices", chart: "Org chart", people: "Users", agents: "Agents", repositories: "Repositories", memory: "Organization memory", supply: "Models & supply", apps: "Apps, tools & skills", storage: "Artifact storage", mail: "Mail", security: "Authentication", credentials: "Credentials", agentPolicies: "Agent policies", usePolicies: "Use policies" }, tabs: { agents: "Agents", instructions: "Instructions", rest: "Automatic rest hours", supervisors: "Supervisors", declarations: "People's agents", rules: "Instructions and permissions", roles: "Roles", research: "Research supervisor", reviewer: "Memory review", base: "Base prompts" } },
+      platform: { me: "Me", all: "All", groups: { organization: "Organization", agents: "Agents", services: "Services", policies: "Policies" }, pages: { catalogue: "Positions & types", invites: "Invites", operations: "Deploys and notices", chart: "Org chart", people: "Users", agents: "Agents", repositories: "Repositories", memory: "Organization memory", supply: "Models & supply", apps: "Apps, tools & skills", storage: "Artifact storage", mail: "Mail", security: "Authentication", credentials: "Credentials", agentPolicies: "Agent policies", usePolicies: "Use policies" }, tabs: { agents: "Agents", instructions: "Instructions", rest: "Automatic rest hours" } },
       apps: { on: "On", off: "Off", followAbove: "Use parent setting", followsOn: "Use parent setting · On", own: "Set here", decided: "Set by the organization" },
       message: "Message",
       typing: "Typing…",
@@ -267,9 +267,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       pipeline: { title: "파이프라인", tabs: { pipelines: "파이프라인", checks: "확인" }, kinds: { work: "에이전트", instruction: "지시", tool: "툴 호출", review: "감독관 검토", check: "검사", join: "합류" }, ports: { pass: "통과", fail: "실패", sendBack: "되돌리기" }, wireMax: "{when} · 최대 {max}회", version: "버전 {version}", latest: "버전 {version} (최신)", defaultBadge: "기본", sharedBadge: "공용", addNode: "노드 추가" },
       research: { tabs: { queue: "대기열", topics: "토픽", sources: "출처", presets: "프리셋", settings: "설정" }, editTitle: "{name} 프리셋 편집", basic: "기본", structure: "구조", mindMap: "마인드맵", addNode: "노드 추가", subject: "조사 대상", optional: "선택 노드", linkLabel: "관계", optionalHint: "선택", remove: "삭제", cancel: "취소", save: "저장" },
       drive: { space: "BMO 드라이브", usage: "{quota} 중 {used}", bookmarks: "북마크", shared: "공유받은 항목", name: "이름", modified: "수정한 날짜", size: "크기", details: "자세히", chosen: "{n}개 항목 · {name} 선택" },
-      theater: { season: "시즌 1" },
+      theater: { season: "시즌 {n}", nextEpisode: "다음 에피소드", watched: "다 봄" },
       monitor: { title: "모니터", tabs: { devices: "기기", nodes: "노드", services: "서비스", logs: "로그" }, columns: { node: "노드", kind: "연결 방식", state: "상태", ownership: "소유", account: "소유 계정" }, kinds: { local: "로컬", hub: "Jake", ssh: "SSH" }, states: { connected: "연결됨", disconnected: "연결 끊김" }, ownership: { all: "전체", shared: "공용", personal: "개인" } },
-      platform: { me: "나", all: "전체", groups: { organization: "조직", agents: "에이전트", services: "서비스", policies: "정책" }, pages: { catalogue: "직책·종류", invites: "초대", operations: "배포·알림", chart: "조직도", people: "사용자", agents: "에이전트", repositories: "저장소", memory: "조직 기억", supply: "모델·공급", apps: "앱·도구·스킬", storage: "아티팩트 저장", mail: "메일", security: "인증", credentials: "자격 증명", agentPolicies: "에이전트 정책", usePolicies: "사용 정책" }, tabs: { agents: "에이전트", instructions: "지침", rest: "자동 휴식 시간", supervisors: "감독관", declarations: "구성원 에이전트", rules: "지침·권한", roles: "역할", research: "리서치 감독관", reviewer: "기억 검수", base: "기본 프롬프트" } },
+      platform: { me: "나", all: "전체", groups: { organization: "조직", agents: "에이전트", services: "서비스", policies: "정책" }, pages: { catalogue: "직책·종류", invites: "초대", operations: "배포·알림", chart: "조직도", people: "사용자", agents: "에이전트", repositories: "저장소", memory: "조직 기억", supply: "모델·공급", apps: "앱·도구·스킬", storage: "아티팩트 저장", mail: "메일", security: "인증", credentials: "자격 증명", agentPolicies: "에이전트 정책", usePolicies: "사용 정책" }, tabs: { agents: "에이전트", instructions: "지침", rest: "자동 휴식 시간" } },
       apps: { on: "켬", off: "끔", followAbove: "상위 조직 설정 사용", followsOn: "상위 조직 설정 사용 · 켬", own: "개별 설정", decided: "조직에서 관리" },
       message: "메시지",
       typing: "입력 중…",
@@ -318,7 +318,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     messengers: { discord: ["게임 길드", "오픈소스 모임"], trip: "여행 준비", people: ["엄마", "지민"], group: ["내일 저녁 몇 시에 먹어?", "일곱 시요. 가족 캘린더에 넣어 뒀어요.", "내가 디저트 사 갈게.", "올 때 빵 좀 사 올 사람?", "빵은 가족 공유 노트에 적어 뒀어요."] },
     nodes: ["집 서버", "데스크톱", "빌린 서버", "노트북"],
     pipelineNodes: ["계획", "구현", "검사", "검토"],
-    researchMap: { nodes: ["바뀐 점", "올리는 방법", "알려진 문제", "영향 받는 사람", "수치"], link: "이어짐" },
+    researchMap: { nodes: ["바뀐 점", "업데이트 방법", "알려진 문제", "영향 받는 사람", "수치"], link: "이어짐" },
     drive: { folder: "가족 여행", other: "요리법", names: ["사진", "바닷가.jpg", "뱃놀이.mp4", "승차권.pdf", "짐 목록.csv", "일정.txt"] },
     theater: { title: "텃밭 일기", episodes: ["씨 뿌리는 날", "첫 새싹", "장마 주간", "수확"] },
     night: {
@@ -372,9 +372,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       pipeline: { title: "パイプライン", tabs: { pipelines: "パイプライン", checks: "チェック" }, kinds: { work: "エージェント", instruction: "指示", tool: "ツール呼び出し", review: "スーパーバイザーのレビュー", check: "チェック", join: "合流" }, ports: { pass: "合格", fail: "不合格", sendBack: "差し戻し" }, wireMax: "{when} · 最大 {max} 回", version: "バージョン {version}", latest: "バージョン {version}(最新)", defaultBadge: "既定", sharedBadge: "共用", addNode: "ノードを追加" },
       research: { tabs: { queue: "キュー", topics: "トピック", sources: "出典", presets: "プリセット", settings: "設定" }, editTitle: "プリセット {name} を編集", basic: "基本", structure: "構成", mindMap: "マインドマップ", addNode: "ノードを追加", subject: "調査対象", optional: "任意ノード", linkLabel: "関係", optionalHint: "任意", remove: "削除", cancel: "キャンセル", save: "保存" },
       drive: { space: "BMO ドライブ", usage: "{quota} 中 {used}", bookmarks: "ブックマーク", shared: "共有アイテム", name: "名前", modified: "更新日時", size: "サイズ", details: "詳細", chosen: "{n} 個の項目 · {name} を選択" },
-      theater: { season: "シーズン1" },
+      theater: { season: "シーズン {n}", nextEpisode: "次のエピソード", watched: "視聴済み" },
       monitor: { title: "モニター", tabs: { devices: "デバイス", nodes: "ノード", services: "サービス", logs: "ログ" }, columns: { node: "ノード", kind: "接続方式", state: "状態", ownership: "所有", account: "所有アカウント" }, kinds: { local: "ローカル", hub: "Jake", ssh: "SSH" }, states: { connected: "接続済み", disconnected: "切断" }, ownership: { all: "すべて", shared: "共用", personal: "個人" } },
-      platform: { me: "自分", all: "全体", groups: { organization: "組織", agents: "エージェント", services: "サービス", policies: "ポリシー" }, pages: { catalogue: "役職・種類", invites: "招待", operations: "デプロイ・通知", chart: "組織図", people: "ユーザー", agents: "エージェント", repositories: "リポジトリ", memory: "組織の記憶", supply: "モデル・供給", apps: "アプリ・ツール・スキル", storage: "アーティファクトの保存", mail: "メール", security: "認証", credentials: "認証情報", agentPolicies: "エージェントポリシー", usePolicies: "利用ポリシー" }, tabs: { agents: "エージェント", instructions: "指示", rest: "自動休憩時間", supervisors: "監督者", declarations: "メンバーのエージェント", rules: "指示・権限", roles: "ロール", research: "リサーチスーパーバイザー", reviewer: "記憶レビュー", base: "ベースプロンプト" } },
+      platform: { me: "自分", all: "全体", groups: { organization: "組織", agents: "エージェント", services: "サービス", policies: "ポリシー" }, pages: { catalogue: "役職・種類", invites: "招待", operations: "デプロイ・通知", chart: "組織図", people: "ユーザー", agents: "エージェント", repositories: "リポジトリ", memory: "組織の記憶", supply: "モデル・供給", apps: "アプリ・ツール・スキル", storage: "アーティファクトの保存", mail: "メール", security: "認証", credentials: "認証情報", agentPolicies: "エージェントポリシー", usePolicies: "利用ポリシー" }, tabs: { agents: "エージェント", instructions: "指示", rest: "自動休憩時間" } },
       apps: { on: "オン", off: "オフ", followAbove: "上位組織の設定を使用", followsOn: "上位組織の設定を使用 · オン", own: "個別に設定", decided: "組織が設定" },
       message: "メッセージ",
       typing: "入力中…",
@@ -477,9 +477,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       pipeline: { title: "流水线", tabs: { pipelines: "流水线", checks: "检查" }, kinds: { work: "智能体", instruction: "指令", tool: "工具调用", review: "监督者审查", check: "检查", join: "汇合" }, ports: { pass: "通过", fail: "未通过", sendBack: "退回" }, wireMax: "{when} · 最多 {max} 次", version: "版本 {version}", latest: "版本 {version}(最新)", defaultBadge: "默认", sharedBadge: "公用", addNode: "添加节点" },
       research: { tabs: { queue: "队列", topics: "主题", sources: "来源", presets: "预设", settings: "设置" }, editTitle: "编辑预设 {name}", basic: "基本", structure: "结构", mindMap: "思维导图", addNode: "添加节点", subject: "调查对象", optional: "可选节点", linkLabel: "关系", optionalHint: "可选", remove: "删除", cancel: "取消", save: "保存" },
       drive: { space: "BMO 云盘", usage: "已用 {used}，共 {quota}", bookmarks: "书签", shared: "与我共享", name: "名称", modified: "修改日期", size: "大小", details: "详细信息", chosen: "{n} 个项目 · 已选择 {name}" },
-      theater: { season: "第 1 季" },
+      theater: { season: "第 {n} 季", nextEpisode: "下一集", watched: "已看完" },
       monitor: { title: "监控", tabs: { devices: "设备", nodes: "节点", services: "服务", logs: "日志" }, columns: { node: "节点", kind: "连接方式", state: "状态", ownership: "归属", account: "所属账号" }, kinds: { local: "本地", hub: "Jake", ssh: "SSH" }, states: { connected: "已连接", disconnected: "已断开" }, ownership: { all: "全部", shared: "公用", personal: "个人" } },
-      platform: { me: "我", all: "全部", groups: { organization: "组织", agents: "智能体", services: "服务", policies: "策略" }, pages: { catalogue: "职务·类型", invites: "邀请", operations: "部署与通知", chart: "组织架构图", people: "用户", agents: "智能体", repositories: "仓库", memory: "组织记忆", supply: "模型与供给", apps: "应用·工具·技能", storage: "制品存储", mail: "邮件", security: "身份验证", credentials: "凭据", agentPolicies: "代理策略", usePolicies: "使用策略" }, tabs: { agents: "智能体", instructions: "指令", rest: "自动休息时间", supervisors: "监督者", declarations: "成员代理", rules: "指令与权限", roles: "角色", research: "研究主管", reviewer: "记忆审核", base: "基础提示词" } },
+      platform: { me: "我", all: "全部", groups: { organization: "组织", agents: "智能体", services: "服务", policies: "策略" }, pages: { catalogue: "职务·类型", invites: "邀请", operations: "部署与通知", chart: "组织架构图", people: "用户", agents: "智能体", repositories: "仓库", memory: "组织记忆", supply: "模型与供给", apps: "应用·工具·技能", storage: "制品存储", mail: "邮件", security: "身份验证", credentials: "凭据", agentPolicies: "代理策略", usePolicies: "使用策略" }, tabs: { agents: "智能体", instructions: "指令", rest: "自动休息时间" } },
       apps: { on: "开启", off: "关闭", followAbove: "使用上级设置", followsOn: "使用上级设置 · 开启", own: "单独设置", decided: "由组织设定" },
       message: "消息",
       typing: "正在输入…",

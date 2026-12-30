@@ -6,7 +6,7 @@ import { CONSOLE } from "../../i18n/console";
 import type { Locale } from "../../i18n";
 
 // The pipeline screen with the editor open and nothing selected: its tabs, the list of pipelines, the version row,
-// the palette and the graph, which runs off the canvas's right edge as a wide one does.
+// the palette and the graph, its cards set out step by step downwards.
 
 interface Props {
   locale: Locale;
@@ -29,10 +29,10 @@ const icon = Object.fromEntries(KINDS.map((one) => [one.kind, one.icon])) as Rec
 const WIDTH = 200;
 const HEIGHT = 72;
 const nodes = [
-  { id: "plan", kind: "work" as const, name: plan, x: 16, y: 140 },
-  { id: "build", kind: "work" as const, name: build, x: 272, y: 140 },
-  { id: "check", kind: "check" as const, name: check, x: 528, y: 260 },
-  { id: "review", kind: "review" as const, name: review, x: 800, y: 260 },
+  { id: "plan", kind: "work" as const, name: plan, x: 24, y: 70 },
+  { id: "build", kind: "work" as const, name: build, x: 170, y: 210 },
+  { id: "check", kind: "check" as const, name: check, x: 300, y: 360 },
+  { id: "review", kind: "review" as const, name: review, x: 440, y: 510 },
 ];
 const ports = (kind: string) => (kind === "check" || kind === "review" ? ["pass", "fail"] : ["always"]);
 const at = (id: string) => nodes.find((one) => one.id === id)!;
@@ -59,7 +59,7 @@ const marker = `pl-arrow-${locale}`;
   <span class="tb-name">{words.ui.screens.pipelines}</span>
   <TitleEnd locale={locale} />
 </header>
-<div class="tabs">
+<div class="tabs tall">
   <span class="tab on"><Sym name="account-tree-outline" size={16} />{p.tabs.pipelines}</span>
   <span class="tab"><Sym name="checklist" size={16} />{p.tabs.checks}</span>
 </div>
@@ -99,7 +99,7 @@ const marker = `pl-arrow-${locale}`;
       <div class="pl-stage">
         <span class="pl-add ph-only"><Sym name="add" size={16} />{p.addNode}</span>
         <div class="pl-graph">
-          <svg class="pl-wires" width="1024" height="480" viewBox="0 0 1024 480">
+          <svg class="pl-wires" width="664" height="600" viewBox="0 0 664 600">
             <defs>
               <marker id={marker} markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto">
                 <path d="M0 0 L8 4 L0 8 Z"></path>
