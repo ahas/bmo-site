@@ -44,7 +44,6 @@ export interface GuideWords {
   chapters: string;
   previous: string;
   next: string;
-  shotNote: string;
 }
 
 export interface ReleaseWords {
@@ -108,7 +107,6 @@ export const DOCS: Record<Locale, DocsWords> = {
       chapters: "Chapters",
       previous: "Previous",
       next: "Next",
-      shotNote: "Every picture shows demo data.",
     },
     releases: {
       title: "Release notes",
@@ -170,7 +168,6 @@ export const DOCS: Record<Locale, DocsWords> = {
       chapters: "목차",
       previous: "이전",
       next: "다음",
-      shotNote: "모든 그림은 데모 데이터입니다.",
     },
     releases: {
       title: "릴리즈 노트",
@@ -232,7 +229,6 @@ export const DOCS: Record<Locale, DocsWords> = {
       chapters: "目次",
       previous: "前へ",
       next: "次へ",
-      shotNote: "画像はすべてデモデータです。",
     },
     releases: {
       title: "リリースノート",
@@ -294,7 +290,6 @@ export const DOCS: Record<Locale, DocsWords> = {
       chapters: "目录",
       previous: "上一章",
       next: "下一章",
-      shotNote: "所有图片均为演示数据。",
     },
     releases: {
       title: "发布说明",

@@ -4,7 +4,7 @@ description: "What the platform administrator handles under \"All\" on the Platf
 order: 10
 shots:
   - name: agents
-    alt: "The Platform screen under Policies, Agent policies, on the Roles tab: a table of roles with each role's running agents"
+    alt: "The Platform screen under Policies, Agent policies, on the Roles tab: a table of roles with each role's run line and running agents"
   - name: cards
     alt: "The Services tab of the Monitor screen: memory use bars for each card of the GPU nodes, and each service's VRAM, kind and state"
 ---
