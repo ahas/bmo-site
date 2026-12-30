@@ -4,7 +4,7 @@ description: "The console's four languages and language packs, the language BMO 
 order: 8
 shots:
   - name: language
-    alt: "The theme section of settings: the language list open on 한국어, English, 日本語 and 简体中文, with display mode, auto-translate and the theme preview below"
+    alt: "The account section of settings: the language list open on 한국어, English, 日本語 and 简体中文, with auto-translate below"
 ---
 
 ## The console's four languages

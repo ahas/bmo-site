@@ -4,9 +4,9 @@ description: "How to write, find and share notes you write and edit yourself, an
 order: 6
 shots:
   - name: note
-    alt: "The notes screen: bookmarks, my note folders and notes shared with me on the left, and a meeting notes note with the formatting toolbar above it in the middle"
+    alt: "The notes screen in the console: bookmarks and note folders on the left, and a launch checklist note with the formatting toolbar above it in the middle"
   - name: archive-document
-    alt: "An artifact document: a research document's title and summary table, with its contents and referred pages on the right"
+    alt: "An artifact document in the console: a research document's title and summary table, with its contents on the right"
 ---
 
 ## How notes and artifacts differ

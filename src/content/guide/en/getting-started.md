@@ -2,7 +2,9 @@
 title: "Getting started"
 description: "Install the bmo package and set BMO up with its guided install, choose the right path among the three install kinds and the desktop apps, then make your supervisor on the first sign-in, or join by an invite link."
 order: 1
-shots: []
+shots:
+  - name: start-guide
+    alt: "The first step of the start guide: a name and a picture for the supervisor, with buttons to create with defaults or go on"
 ---
 
 ## How BMO is installed

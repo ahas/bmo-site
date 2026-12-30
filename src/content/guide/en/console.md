@@ -4,9 +4,9 @@ description: "A walk through the screens you meet first in the web console: the 
 order: 2
 shots:
   - name: console-room
-    alt: "BMO's room in the console: the room list in the left sidebar, a conversation with BMO in the middle and the TODO panel on the right"
+    alt: "BMO's room in the console: the services, applications and pinned room in the left sidebar, a conversation with BMO in the middle and the TODO tab of the side panel on the right"
   - name: console-room-phone
-    alt: "BMO's room at phone width: chat bubbles and the Talk to BMO input box at the bottom"
+    alt: "BMO's room at phone width: chat bubbles and the message input box at the bottom"
 ---
 
 ## The console has three columns

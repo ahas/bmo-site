@@ -4,9 +4,9 @@ description: "依次看看第一次见到的页面：网页控制台的侧边栏
 order: 2
 shots:
   - name: console-room
-    alt: "控制台的 BMO 房间：左侧边栏是房间列表，中间是与 BMO 的对话，右侧是 TODO 面板"
+    alt: "控制台的 BMO 房间：左侧边栏是系统服务、应用和固定房间，中间是与 BMO 的对话，右侧面板打开在 TODO 标签页"
   - name: console-room-phone
-    alt: "手机宽度下的 BMO 房间：显示对话气泡和下方对 BMO 说话的输入框"
+    alt: "手机宽度下的 BMO 房间：显示对话气泡和下方的消息输入框"
 ---
 
 ## 控制台分为三栏

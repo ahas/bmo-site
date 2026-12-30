@@ -3,8 +3,8 @@ title: "Organisations and the delegation chain"
 description: "How settings come down from the platform through the company and its organisations to each person, what \"Use parent setting\" and locks mean, and the order in which supply is decided."
 order: 4
 shots:
-  - name: org
-    alt: "The agents tab of the organisation screen: a choice of the BMO personalisation right for the team and each person, the organisation instructions with how many come from above, and choices to follow the parent or allow sub-organisations"
+  - name: delegation
+    alt: "Agent policies of a team on the Platform screen, on the instructions and permissions tab: the organisation instructions with how many come from above, and choices for what sub-organisations and each person may change"
 ---
 
 ## What the delegation chain is

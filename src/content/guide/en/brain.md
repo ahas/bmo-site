@@ -4,7 +4,7 @@ description: "What BMO remembers and how, the three layers of your BMO, your org
 order: 7
 shots:
   - name: brain
-    alt: "The brain screen: people and rooms by subject on the left, a table of memories and a person's profile in the middle, and on the right the selected memory with Correct, Done, Not correct and Retract buttons"
+    alt: "The brain screen in the console: people and rooms by subject on the left, a person's profile and memories in the middle, and on the right the selected memory with Correct, Done, Not correct and Retract buttons"
 ---
 
 ## The brain is BMO's long-term memory

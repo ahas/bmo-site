@@ -4,7 +4,7 @@ description: "The \"Platform\" screen's scope bar (\"Me\", \"All\", \"Organizati
 order: 3
 shots:
   - name: org
-    alt: "The organisation screen: the tree of a company and its sub-organisations on the left, and on the right the agents tab with the BMO personalisation right, organisation instructions and persona settings"
+    alt: "The Platform screen with a company chosen: the pages in a list on the left, and on the right the org chart with the company and its sub-organisations"
 ---
 
 ## Who opens the Platform screen

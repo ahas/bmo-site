@@ -4,9 +4,9 @@ description: "The personal apps BMO makes for you, skills and MCP servers, the m
 order: 5
 shots:
   - name: catalogue
-    alt: "The marketplace: plugin search and the share button at the top with the category, contents, sharing scope and sort choices, and below them a card for each plugin with its icon, name, one-line description, what it holds and its install count"
+    alt: "The marketplace: the Company and Public switch, plugin search, install buttons and filters at the top, a sharing notice, and below them a card for each plugin with its name, description, contents and install count"
   - name: personal-apps
-    alt: "My personal apps in settings: each app with its description, update time, version, the network addresses and secret names it uses, and buttons to share, go back a version or delete"
+    alt: "My personal apps in settings: a table of apps with name, version and permissions, and buttons to share, go back a version or delete"
 ---
 
 ## What an app is
