@@ -82,7 +82,7 @@ For a supervisor that keeps a session per room, the target is that room's sessio
 - **Only one request waits per session.** If a request is already waiting, a new one counts as the same request, and a reset request turns the waiting request into a reset.
 - **The old session isn't deleted.** The old session's record and conversation turns are kept as they were, and the new session starts after the last message received, without sending the earlier conversation again.
 
-When you change and save a supervisor's generation parameters, you are told before saving that "{n} room sessions will start fresh from the next message."
+When you change and save a supervisor's generation parameters, you are told before saving that "n room sessions will start fresh from the next message."
 
 ### The line left in the room
 
@@ -117,7 +117,7 @@ Open a supervisor's settings from its row on the "Agents" page under "Me", and u
 When all of the platform's own Claude sign-ins hit their usage limits, or a provider has an outage, the whole deployment goes into **rest**.
 
 - **Agents that rest:** only supervisors and role agents running on the platform's supply rest. Agents running on other supply, such as your own Claude sign-in or key, keep answering.
-- **What rooms are told:** an agent that falls silent says so in each platform administrator's private room: "The usage limit was reached. Answers pause until {until}." If the end isn't known, it says "The usage limit was reached. Answers pause for a while." Other rooms left unanswered are told only where that is turned on.
+- **What rooms are told:** an agent that falls silent says so in each platform administrator's private room: "The usage limit was reached. Answers pause until 15:00." If the end isn't known, it says "The usage limit was reached. Answers pause for a while." Other rooms left unanswered are told only where that is turned on.
 - **Words received while resting:** they aren't dropped; they are gathered and answered in order once the rest lifts.
 - **On screen:** resting agents are marked "Resting · until 15:00" where agents' states are shown. A banner reading "Usage limit" or "Provider outage" stands on the "Deploys and notices" page of the "Platform" screen under "All".
 - **Ending the rest:** the platform administrator can end the rest at once with "End rest" on that banner. Confirm "End the rest?" and the platform's sign-ins answer again straight away; if a sign-in is still at its limit, it rests again at the next usage check.

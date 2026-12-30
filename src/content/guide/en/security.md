@@ -39,7 +39,7 @@ Click "Forgot your password?" on the sign-in screen, write your "ID or email", a
 
 ## Sign-in protection
 
-- **Repeated failures mean waiting.** From the third failure with the same ID within 15 minutes, you have to wait a growing time before the next try, such as 2, 4 or 8 seconds, and at the tenth failure the account is locked for 15 minutes. The screen shows "Too many failed sign-ins. Try again in {seconds} seconds." or "After repeated failed sign-ins the account is locked for a while. Try again in {minutes} minutes." Many failures piling up from the same address are blocked the same way.
+- **Repeated failures mean waiting.** From the third failure with the same ID within 15 minutes, you have to wait a growing time before the next try, such as 2, 4 or 8 seconds, and at the tenth failure the account is locked for 15 minutes. The screen shows "Too many failed sign-ins. Try again in 8 seconds." or "After repeated failed sign-ins the account is locked for a while. Try again in 15 minutes." Many failures piling up from the same address are blocked the same way.
 - **You are told by mail.** When the account is locked, and when you sign in from a new browser that has never signed in before, a notice goes to your verified email.
 - **Nothing leaks.** A nonexistent ID and a wrong password get the same answer, so the sign-in screen can't be used to find out whether an account exists.
 - Sign-in attempts are kept for 90 days, and you see your own in "Sign-in history".

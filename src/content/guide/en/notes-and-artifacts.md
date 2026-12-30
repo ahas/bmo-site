@@ -87,7 +87,7 @@ Open a document to see its body, "Contents", "Referred pages" and attachments. D
 
 - At first a document is read by its owner only. Even a head of the same organisation can't read it until it is shared. The platform administrator can read every document but doesn't change other people's documents.
 - "Share" offers three ways: a link (with a set period or none), people in the same company, and "Share with units", for an organisation and everyone under it. Sharing with company people and organisations is read-only.
-- In the list, documents with an open link show "Public" or "Public · until a date", and the rest "Private".
+- In the list, documents with an open link show "Public" or "Public until" a date, and the rest "Private".
 
 Where document files are kept is decided by the "Artifact storage" page of the "Platform" screen.
 

@@ -70,7 +70,7 @@ Network and secret use stay off until the platform allows them for the company. 
 
 You share the apps, skills and MCP servers you made as a **plugin**. One plugin holds as many of them as you like: skills and MCP servers alone, or an app along with them. Click "Share a plugin" in the marketplace, or "Share" in "My personal apps" or "My skills" (that item comes already picked), and the "Share plugin" window opens. It has three tabs.
 
-- **"Contents":** pick from one list of your apps, MCP servers and skills. A copy installed from the marketplace can't be shared again.
+- **"Contents":** pick from one list of your apps, MCP servers, skills, ready voices and your supervisors' personas. You can edit a persona's words before they go, so that no personal information is left in them. A copy installed from the marketplace can't be shared again.
 - **"Listing":** write its "Key", "Name", "Category", "One-line description", "Description" and "Icon", and links to documentation, support, a website and a privacy policy. Links must be `https://` addresses, and the icon an SVG of at most 64 KB. The "Key" is used in the address and set only on the first share.
 - **"Shared with":** choose "Team", "Heads above" or "Whole company". You can only choose as far as your organisation allows.
 
