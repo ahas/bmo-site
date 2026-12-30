@@ -21,10 +21,10 @@
               "items": [
                 "회사를 맨 위에 두고 그 아래에 조직 단위를 깊이 제한 없이 둡니다. 데이터는 회사별로 격리되어, 한 회사의 것은 다른 회사에서 보이지 않습니다.",
                 "사람마다 소속 단위가 하나 있고 같은 회사의 다른 단위에 겸직할 수 있습니다. 조직장과 대행은 자기 단위와 그 아래 모든 단위에 같은 권한을 가지며, 단위마다 사람을 묶은 그룹을 둘 수 있습니다.",
-                "위임 사슬은 설정이 플랫폼에서 회사와 각 조직 단위를 거쳐 사람에게 내려가는 길입니다. 고리마다 값과 함께 아래 고리가 바꿀 수 있는지를 허용, 잠금, 위를 따름 가운데 하나로 정합니다.",
+                "위임 사슬은 설정이 플랫폼에서 회사와 각 조직 단위를 거쳐 사람에게 내려가는 길입니다. 고리마다 값과 함께 아래 고리가 바꿀 수 있는지를 「하위 조직 변경 허용」, 「하위 조직 변경 금지」, 「상위 조직 설정 사용」 가운데 하나로 정합니다.",
                 "잠금은 그 아래 모든 고리를 묶되, 아래에서 정해 둔 값은 지우지 않고 보관했다가 잠금이 풀리면 그대로 되살립니다. 한 고리 안에서도 특정한 사람, 그룹, 단위에 따로 적용할 규칙을 둘 수 있습니다.",
-                "조직 화면은 조직 트리 하나로 이루어지며, 고른 노드의 설정마다 값이 어디서 왔는지(위를 따름 또는 직접 정함)와 위에서 건 잠금을 함께 보여 줍니다. 각 사람에게는 자신이 바꿀 수 있는 고리만 나타납니다.",
-                "조직 화면의 탭은 조직도, 사용자, 직책·종류, 초대, 에이전트, 앱·도구·스킬, 아티팩트 저장, 메일 서버, 비밀 보관함, 조직 기억, 권한, 공급, 보안입니다. 기본 BMO와 BMO 설정 권한은 에이전트 탭에, 플랜과 조직 공급 키는 공급 탭에 모였고, 「나」와 「플랫폼 전체」도 같은 탭으로 다룹니다."
+                "「플랫폼」 화면은 위쪽 줄에서 고른 노드를 하나씩 보여 줍니다. 「나」, 플랫폼 관리자의 「전체」, 조직 트리에서 고른 조직 가운데 하나입니다. 고른 노드의 설정마다 값이 어디서 왔는지(「상위 조직 설정 사용」 또는 「개별 설정」)와 위에서 건 잠금을 함께 보여 주며, 각 사람에게는 자신이 바꿀 수 있는 것만 나타납니다.",
+                "「플랫폼」 화면의 페이지는 조직도, 사용자, 직책·종류, 초대, 에이전트, 저장소, 조직 기억, 모델·공급, 앱·도구·스킬, 아티팩트 저장, 메일, 인증, 자격 증명, 에이전트 정책, 사용 정책, 배포·알림이며, 노드마다 해당하는 페이지만 보입니다. 기본 감독관과 감독관 설정 권한은 「에이전트 정책」에 있고, 권한은 「사용자」에서 사람마다 여는 탭입니다. 「배포·알림」 페이지와 공급자, 비밀 종류, 시스템 메일 탭은 「전체」에서만 열립니다."
               ]
             },
             {
@@ -32,26 +32,26 @@
               "items": [
                 "조직장은 새로 가입한 사람이 어떤 역할을 쓰고 각 역할의 에이전트가 어떤 프로바이더와 모델로 도는지를 가입 구성으로 정해 둡니다.",
                 "사람은 조직이 내준 에이전트 위에 자기 변경을 얹을 수 있습니다. 에이전트 추가, 모델 선택, 받은 에이전트 끄기는 각각 위임 사슬의 허용을 따르며, 언제든 조직이 내준 상태로 되돌릴 수 있습니다.",
-                "공급은 실행 비용을 누가 내고 어떤 자격 증명으로 나가는지를 정합니다. 개인의 Claude 로그인이나 API 키, 조직 단위가 등록한 키와 계정, 플랫폼의 공급을 이 순서로 거치며, 조직 공급은 플랫폼이 회사에 열어 줄 때만 쓰입니다.",
-                "사람의 BMO는 jake로 허브에 연결된 그 사람의 PC에서 돕니다. 모델과 브레인, 도구 호스트는 배포 쪽에서 제공되고, 연결에 SSH는 쓰지 않습니다."
+                "공급은 실행 비용을 누가 내고 어떤 자격 증명으로 나가는지를 정합니다. 개인의 Claude 로그인이나 API 키, 조직 단위가 등록한 키와 계정(조직 공급)을 그 사람의 공급 순서대로 거치며, 조직 공급은 플랫폼이 회사에 열어 줄 때만 쓰입니다.",
+                "사람의 BMO는 그 사람의 PC가 아니라 서버에 있는 계정 전용 격리 노드에서 돕니다. 플랫폼 관리자의 계정도 같습니다. PC는 jake로 허브에 연결해 BMO가 쓰는 자원입니다. 모델과 브레인, 도구 호스트는 배포 쪽에서 제공되고, 연결에 SSH는 쓰지 않습니다."
               ]
             },
             {
-              "title": "앱과 개인 도구, 스토어",
+              "title": "앱과 개인 도구, 마켓플레이스",
               "items": [
                 "앱은 같은 키를 나누는 화면과 도구의 묶음이며, 제공과 켜짐 두 설정으로 플랫폼, 회사, 단위, 사람마다 켜고 끕니다. 조직장은 자기 단위 아래를 잠글 수 있고, 플랫폼 관리자는 앱을 한 번에 회수할 수 있습니다.",
                 "사람이 부탁하면 그 사람의 BMO가 PC에서 개인 앱을 만들고 빌드해 버전으로 보관합니다. 다음 턴부터 그 사람의 세션에서 바로 쓸 수 있고, 이전 버전 세 개를 남겨 되돌릴 수 있으며, 콘솔에 자기만의 화면을 붙일 수도 있습니다.",
                 "개인 도구는 bubblewrap 격리 안에서만 실행됩니다. 시스템 파일은 읽기 전용, 자기 데이터 폴더만 쓰기 가능하며, 홈 폴더와 토큰, 다른 도구의 폴더는 보이지 않습니다. bubblewrap이 없는 기기에서는 실행을 거부합니다.",
                 "네트워크와 비밀은 매니페스트의 permissions에 선언한 것만 받습니다. 주소는 IP가 아닌 호스트 이름으로만 적고 호출마다 열리는 프록시를 거쳐서만 나가며, 비밀은 그 호출 동안 격리 공간의 메모리에만 놓이고 출력에서는 가려집니다. 두 권한은 플랫폼이 회사별로 켜기 전까지 꺼져 있습니다.",
-                "만든 앱은 자기 팀, 자기 라인의 조직장, 회사 전체와 나눌 수 있습니다. 회사 스토어에는 빌드가 아닌 소스가 보관되어 받는 사람의 PC가 해시를 확인한 뒤 직접 빌드하고, 버전마다 자동 검토 보고서가 붙으며, 회사가 원하면 조직장 승인을 거쳐야 설치됩니다.",
-                "사이드바 시스템 서비스의 「스토어」에서 회사 사람들이 공유한 앱, 스킬, MCP 서버를 찾아 설치합니다. 스킬과 MCP 서버는 내가 붙인 에이전트만 쓰고, 이름과 설명, 검토 보고서는 읽는 사람의 언어로 번역해 보여 줍니다."
+                "만든 앱은 자기 팀, 자기 라인의 조직장, 회사 전체와 나눌 수 있습니다. 마켓플레이스의 회사 플러그인에는 빌드가 아닌 소스가 보관되어 받는 사람의 PC가 해시를 확인한 뒤 직접 빌드하고, 버전마다 자동 검토 보고서가 붙으며, 회사가 원하면 조직장 승인을 거쳐야 설치됩니다.",
+                "사이드바 시스템 서비스의 「마켓플레이스」에서 회사 사람들이 공유한 앱, 스킬, MCP 서버를 찾아 설치합니다. 스킬과 MCP 서버는 내가 붙인 에이전트만 쓰고, 이름과 설명, 검토 보고서는 읽는 사람의 언어로 번역해 보여 줍니다."
               ]
             },
             {
               "title": "프롬프트 레이어",
               "items": [
-                "감독자의 시스템 프롬프트는 하네스, 플랫폼 규칙, 조직 지시, 역할, 개인 지시, 페르소나의 여섯 레이어가 이 순서로 통째로 쌓여 만들어지며, 할 말이 없는 레이어는 빠집니다.",
-                "플랫폼 운영 규칙은 플랫폼 관리자의 감독자에게만 주어지고, 다른 조직의 에이전트가 받는 글에는 플랫폼 내부의 유닛, 경로, 토큰, 머신이 적히지 않습니다. 시스템 자체를 파괴하지 않는다는 규칙은 모든 역할에 들어갑니다.",
+                "감독자의 시스템 프롬프트는 하네스, 플랫폼 규칙, 조직 지시, 역할, 개인 지시, 프로젝트 지침, 페르소나의 일곱 레이어가 통째로 쌓여 만들어집니다(일부 세션은 페르소나를 하네스 바로 뒤에 둡니다). 할 말이 없는 레이어는 빠집니다.",
+                "플랫폼 운영 규칙은 계정이 없는 감독자와 플랫폼 일을 하는 감독자에게만 주어지고, 그 밖의 에이전트가 받는 글에는 플랫폼 내부의 유닛, 경로, 토큰, 머신이 적히지 않습니다. 시스템 자체를 파괴하지 않는다는 규칙은 모든 역할에 들어갑니다.",
                 "조직 지시는 플랫폼 관리자와 각 조직장이 위임 사슬에 적고, 바깥 고리부터 차례로 모두 쌓입니다. 아래 고리는 위의 지시를 지울 수 없고, 잠금이 걸리면 그 아래에서는 지시를 더할 수 없습니다.",
                 "사람은 자기 에이전트 전체에 줄 지시와 에이전트별 지시를 따로 적을 수 있습니다. 개인 지시는 조직 지시와 역할 뒤에 놓여 그 범위 안에서만 효력이 있고, 지시를 쓸 수 있는지는 조직이 정합니다.",
                 "페르소나는 쓸지 뺄지 고를 수 있고, 회사가 없음으로 잠그면 그 아래 모든 사람의 에이전트가 말투나 성격 지시 없이 답합니다."
@@ -121,7 +121,7 @@
               "title": "계정 보안",
               "items": [
                 "로그인 화면의 비밀번호 찾기로 인증된 이메일에 30분짜리 일회용 재설정 링크를 받습니다. 관리자와 조직장은 비밀번호를 보지 않고 재설정 링크를 만들어 줍니다.",
-                "인증 앱의 2단계 인증과 복구 코드, 30일 기기 기억을 지원하고, 조직은 보안 탭에서 2단계 인증을 요구할 수 있습니다.",
+                "인증 앱의 2단계 인증과 복구 코드, 30일 기기 기억을 지원하고, 조직은 「플랫폼」 화면의 「인증」 페이지에서 2단계 인증을 요구할 수 있습니다.",
                 "로그인한 기기와 로그인 기록을 보고 다른 기기를 로그아웃합니다. 실패가 이어지면 기다림과 잠금이 걸리고, 계정 잠금과 새 브라우저 로그인은 메일로 알립니다.",
                 "플랫폼은 관리자가 고른 메일 서버로 시스템 메일을 보내며, 서버 비밀번호는 비밀 보관함의 이름으로만 건넵니다."
               ]
@@ -130,14 +130,14 @@
               "title": "처음 시작",
               "items": [
                 "처음 로그인하면 시작 안내가 공급, 연결 시험, 기기 연결을 거쳐 BMO와의 첫 대화까지 한 단계씩 안내합니다. 플랫폼 관리자는 공급원이 없을 때 서버의 Claude 로그인, API 키, 로컬 AI 주소 가운데 하나로 시작합니다.",
-                "초대 링크의 가입 페이지는 「데스크탑 앱으로 시작」과 「jake 명령으로 시작」 두 탭으로 PC를 연결합니다.",
+                "초대 링크의 가입 페이지는 「데스크탑 앱으로 시작」과 「명령으로 시작」 두 탭으로 PC를 연결합니다.",
                 "대화방 정보에서 호출 권한 탭이 빠졌습니다. 구성원이면 누구나 자기 BMO를 부르고, 채팅 서비스는 대화방을 추가할 때 정해지며, 지원하는 대화방에서는 아바타 모드를 켭니다."
               ]
             },
             {
               "title": "보안",
               "items": [
-                "플랫폼 관리자가 아닌 계정은 자기 PC나 그 계정 전용 격리 노드에서만 돕니다. 격리 노드는 계정 전용 시스템 사용자로 샌드박스 안에서 실행되어 파일 시스템은 읽기 전용이고 다른 홈은 숨겨지며, 이 머신에는 도구 호스트와 모델 게이트웨이 포트로만 닿습니다.",
+                "플랫폼 관리자를 포함한 모든 계정은 서버에 있는 계정 전용 격리 노드에서만 돕니다. 개인 PC는 jake로 연결해 쓰는 자원이며 세션을 두지 않습니다. 머신 전체를 쓰는 것은 배포 자체의 실행과 플랫폼 일을 하는 감독자뿐입니다. 격리 노드는 계정 전용 시스템 사용자로 샌드박스 안에서 실행되어 파일 시스템은 읽기 전용이고 다른 홈은 숨겨지며, 이 머신에는 도구 호스트와 모델 게이트웨이 포트로만 닿습니다.",
                 "비밀 보관함의 값은 어떤 경로로도 다시 읽혀 나오지 않습니다. 에이전트와 설정에는 이름만 건네고, 에이전트에게 비밀이 필요하면 콘솔 입력 폼을 여는 링크로 요청하므로 값이 대화나 로그를 거치지 않으며, 각 사람의 공간은 관리자도 목록조차 볼 수 없습니다.",
                 "대화방에 붙여 넣은 비밀 모양의 문자열은 저장되거나 전달되기 전에 표시로 바뀌어, 기록과 다른 채팅 서비스, 에이전트의 턴 어디에도 원문이 남지 않습니다.",
                 "공유 앱, 조직 브레인, 문서와 노트의 공유는 모두 한 회사 안에서만 이루어지며, 다른 회사의 공유 앱은 목록에도 나타나지 않습니다.",
@@ -164,10 +164,10 @@
               "items": [
                 "A company stands at the top, with organisation units under it to any depth. Data is isolated per company, so nothing of one company is seen from another.",
                 "Each person has one home unit and may hold concurrent posts in other units of the same company. Heads and acting heads hold the same authority over their own unit and every unit below it, and each unit can keep named groups of people.",
-                "The delegation chain is how a setting travels from the platform through the company and each organisation unit down to a person. At every link, a value is set together with whether the links below may change it: Allow, Lock or Follow parent.",
+                "The delegation chain is how a setting travels from the platform through the company and each organisation unit down to a person. At every link, a value is set together with whether the links below may change it: Sub-organizations may change, Sub-organizations may not change or Use parent setting.",
                 "A lock binds every link below it, yet the values set below are kept rather than erased and come back as they were once the lock is lifted. Within one link, separate rules can apply to a particular person, group or unit.",
-                "The organisation screen is a single organisation tree; for the node chosen it shows where each setting's value comes from (Follow parent or Set by you) and any lock above it. Each person sees only the links they may change.",
-                "The organisation screen's tabs are Organisation chart, Users, Roles & kinds, Invites, Agents, Apps, tools & skills, Artifact storage, Mail servers, Secret store, Org memory, Permissions, Supply and Security. The default BMO and the BMO personalisation right sit on Agents, plans and organisation supply keys on Supply, and Me and the whole platform are set on the same tabs."
+                "The Platform screen shows one node at a time, chosen on the bar at its head: Me, All for the platform administrator, or an organisation from its tree. Each setting of the chosen node shows where its value comes from (Use parent setting or Set here) and any lock above it, and each person sees only what they may change.",
+                "The Platform screen's pages are Org chart, Users, Positions & types, Invites, Agents, Repositories, Organization memory, Models & supply, Apps, tools & skills, Artifact storage, Mail, Authentication, Credentials, Agent policies, Use policies and Deploys and notices; each node shows the pages it holds. The default supervisor and the Supervisor settings permission are on Agent policies, permissions are a person's tab under Users, and Deploys and notices, like the Providers, Secret kinds and system mail tabs, opens only under All."
               ]
             },
             {
@@ -175,26 +175,26 @@
               "items": [
                 "Heads set a signup setup that decides which roles a new member uses and which provider and model each role's agents run on.",
                 "A person can lay their own changes over the agents their organisation supplies. Adding agents, choosing models and switching off a supplied agent each follow an Allow on the delegation chain, and the person can always go back to what the organisation supplied.",
-                "Supply decides who pays for a run and which credential it goes out on. A run walks the person's own Claude login or API key, the keys and accounts their organisation unit registered, then the platform's supply, in that order, and organisation supply is used only where the platform opens it to the company.",
-                "A person's BMO runs on their own PC, joined to the hub through jake. Models, the brain and the tool host are served by the deployment, and no SSH is involved."
+                "Supply decides who pays for a run and which credential it goes out on. A run walks the person's own Claude login or API key, then the keys and accounts their organisation units registered (organisation supply), in the person's supply order, and organisation supply is used only where the platform opens it to the company.",
+                "A person's BMO runs on the server, on an isolation node of their account, not on their PC; the platform administrators' accounts are no different. The PC, joined to the hub through jake, is a resource it works with. Models, the brain and the tool host are served by the deployment, and no SSH is involved."
               ]
             },
             {
-              "title": "Apps, personal tools and the store",
+              "title": "Apps, personal tools and the marketplace",
               "items": [
                 "An app is a screen and the tools sharing one key, switched on and off for the platform, a company, a unit or a person by two settings, Offer and on. Heads can lock an app for everything under their unit, and the platform administrator can recall an app in one step.",
                 "When a person asks, their BMO builds a personal app on their PC and keeps it in versions. It is usable in that person's sessions from their next turn, three earlier versions are kept for going back, and it can carry a console screen of its own.",
                 "Personal tools run only inside a bubblewrap confinement. System files are read-only, the tool's own data folder is the only place it writes, and the home folder, tokens and other tools' folders are not visible at all. On a machine without bubblewrap, the call is refused.",
                 "A tool gets only the network access and secrets its manifest declares under permissions. Addresses are written as host names, never IP addresses, and reached only through a proxy opened for each call; secrets live in the confinement's memory for that call alone and are masked in its output. Both stay off until the platform turns them on for a company.",
-                "A person can share an app with their team, the heads of their line or the whole company. The company store keeps the source rather than a build, so each receiver's PC checks its hash and builds it itself; every version carries an automatic review report, and where the company asks for it a head must approve a version before anyone installs it.",
-                "The Store in the sidebar's system services finds and installs the apps, skills and MCP servers people of the company share. A skill or an MCP server reaches only the agents a person attaches it to, and names, descriptions and review reports are shown translated into the reader's language."
+                "A person can share an app with their team, the heads of their line or the whole company. The Marketplace's company plugins keep the source rather than a build, so each receiver's PC checks its hash and builds it itself; every version carries an automatic review report, and where the company asks for it a head must approve a version before anyone installs it.",
+                "The Marketplace in the sidebar's system services finds and installs the apps, skills and MCP servers people of the company share. A skill or an MCP server reaches only the agents a person attaches it to, and names, descriptions and review reports are shown translated into the reader's language."
               ]
             },
             {
               "title": "Prompt layers",
               "items": [
-                "A supervisor's system prompt is built from six layers, each whole and in this order: the harness, the platform's rules, the organisation's instructions, the role, the person's instructions and the persona. A layer with nothing to say is left out.",
-                "The platform's operating rules reach only the platform administrator's supervisors, and what any other organisation's agent is told names none of the platform's internal units, paths, tokens or machines. The rule against destroying the system itself is part of every role.",
+                "A supervisor's system prompt is built from seven layers, each whole: the harness, the platform's rules, the organisation's instructions, the role, the person's instructions, the project's instructions and the persona, which some sessions place right after the harness. A layer with nothing to say is left out.",
+                "The platform's operating rules reach only supervisors with no account and those serving the platform, and what any other agent is told names none of the platform's internal units, paths, tokens or machines. The rule against destroying the system itself is part of every role.",
                 "The platform administrator and each head write organisation instructions on the delegation chain, and all of them stack from the outermost link inward. A lower link cannot remove what a higher one says, and a lock stops links below it from adding instructions of their own.",
                 "A person can write instructions for all of their agents and for each agent separately. These stand after the organisation's instructions and the role and hold only within them, and the organisation decides whether a person may write them.",
                 "A persona can be kept or left out, and when a company locks it to none, every agent under it answers without any tone or character instructions."
@@ -264,7 +264,7 @@
               "title": "Account security",
               "items": [
                 "Forgot your password? on the sign-in screen mails a one-use reset link, good for 30 minutes, to a verified email. The administrator and a person's heads make a reset link without ever seeing the password.",
-                "Two-step verification with an authenticator app, recovery codes and a device remembered for 30 days; an organisation can require it on its Security tab.",
+                "Two-step verification with an authenticator app, recovery codes and a device remembered for 30 days; an organisation can require it on the Platform screen's Authentication page.",
                 "Signed-in devices and the sign-in history are listed, and other devices are signed out from there. Repeated failures bring waits and a lock, and a locked account or a new browser is told by mail.",
                 "The platform sends system mail through the mail server the administrator chooses, the server's password handed over only by its name in the secret store."
               ]
@@ -273,14 +273,14 @@
               "title": "Getting started",
               "items": [
                 "At the first sign-in, Getting started leads step by step through supply, a connection test and connecting the PC to the first words with BMO. With no supply source the administrator starts from a Claude login on the server, an API key or a local AI address.",
-                "The join page of an invitation connects the PC through two tabs, Start with the desktop app and Start with the jake command.",
+                "The join page of an invitation connects the PC through two tabs, Start with the desktop app and Start with a command.",
                 "Room information no longer has a callers tab: every member of a room calls their own BMO, a room's chat service is fixed as it is added, and avatar mode is switched on where the service offers it."
               ]
             },
             {
               "title": "Security",
               "items": [
-                "Every account other than the platform administrator's runs only on its own PC or on an isolation node of its own. An isolation node runs as a dedicated system user inside a sandbox: the file system is read-only, other homes are hidden, and the only parts of the machine it reaches are the tool host's and the model gateway's ports.",
+                "Every account, the platform administrator's included, runs only on an isolation node of its own on the server; a person's PC is a resource reached through jake and holds none of its sessions. Only the deployment's own runs and the supervisors serving the platform have the whole machine. An isolation node runs as a dedicated system user inside a sandbox: the file system is read-only, other homes are hidden, and the only parts of the machine it reaches are the tool host's and the model gateway's ports.",
                 "No route ever reads a value back out of the secret store. Agents and settings are handed names alone, and when an agent needs a secret it asks with a link that opens the console's form, so the value never passes through a conversation or a log; nobody, the administrator included, can even list another person's secrets.",
                 "Secret-shaped strings pasted into a room are replaced with a marker before anything stores or forwards them, so the original survives nowhere: not in the record, not on other chat services and not in an agent's turn.",
                 "Shared apps, org brains and the sharing of documents and notes all stay within one company, and another company's shared apps do not even appear in a list.",
@@ -307,10 +307,10 @@
               "items": [
                 "会社を最上位に置き、その下に組織単位を深さの制限なく置けます。データは会社ごとに分離され、ある会社のものが別の会社から見えることはありません。",
                 "一人ひとりに所属単位が一つあり、同じ会社の別の単位を兼務できます。組織長と代行は自分の単位とその下のすべての単位に同じ権限を持ち、単位ごとに人をまとめたグループを置けます。",
-                "委任チェーンは、設定がプラットフォームから会社、各組織単位を経て一人ひとりへ届く道筋です。リンクごとに値と、下のリンクが変更できるかどうかを、許可、ロック、上位に従うのいずれかで決めます。",
+                "委任チェーンは、設定がプラットフォームから会社、各組織単位を経て一人ひとりへ届く道筋です。リンクごとに値と、下のリンクが変更できるかどうかを、「下位組織の変更を許可」「下位組織の変更を禁止」「上位組織の設定を使用」のいずれかで決めます。",
                 "ロックはその下のすべてのリンクを縛りますが、下で決めていた値は消さずに保管し、ロックが外れるとそのまま元に戻します。一つのリンクの中でも、特定の人、グループ、単位にだけ適用するルールを置けます。",
-                "組織画面は一つの組織ツリーでできており、選んだノードの設定ごとに値の出どころ（上位に従うか自分で設定か）と上でかかったロックを合わせて示します。各人には自分が変更できるリンクだけが表示されます。",
-                "組織画面のタブは組織図、ユーザー、役職・種類、招待、エージェント、アプリ・ツール・スキル、アーティファクト保存、メールサーバー、シークレット保管庫、組織の記憶、権限、供給、セキュリティです。既定の BMO と BMO 設定権限はエージェントタブに、プランと組織供給キーは供給タブにまとまり、「自分」と「プラットフォーム全体」も同じタブで設定します。"
+                "「プラットフォーム」画面は、上部のバーで選んだノードを一つずつ表示します。「自分」、プラットフォーム管理者の「全体」、組織ツリーから選んだ組織のいずれかです。選んだノードの設定ごとに値の出どころ（「上位組織の設定を使用」か「個別に設定」）と上でかかったロックを合わせて示し、各人には自分が変更できるものだけが表示されます。",
+                "「プラットフォーム」画面のページは組織図、ユーザー、役職・種類、招待、エージェント、リポジトリ、組織の記憶、モデル・供給、アプリ・ツール・スキル、アーティファクトの保存、メール、認証、認証情報、エージェントポリシー、利用ポリシー、デプロイ・通知で、ノードごとに該当するページだけが表示されます。標準スーパーバイザーとスーパーバイザー設定権限は「エージェントポリシー」にあり、権限は「ユーザー」で人ごとに開くタブです。「デプロイ・通知」ページと、プロバイダー、シークレットの種類、システムメールのタブは「全体」でのみ開きます。"
               ]
             },
             {
@@ -318,26 +318,26 @@
               "items": [
                 "組織長は加入時の構成で、新しく加わった人がどのロールを使い、各ロールのエージェントがどのプロバイダーとモデルで動くかを決めておきます。",
                 "一人ひとりは、組織から与えられたエージェントの上に自分の変更を重ねられます。エージェントの追加、モデルの選択、与えられたエージェントの停止はそれぞれ委任チェーンの許可に従い、いつでも組織が与えた状態に戻せます。",
-                "供給は、実行の費用を誰が払い、どの認証情報で出ていくかを決めます。本人のClaudeログインやAPIキー、組織単位が登録したキーとアカウント、プラットフォームの供給の順にたどり、組織供給はプラットフォームが会社に開いたときにだけ使われます。",
-                "一人ひとりのBMOは、jakeでハブにつながったその人のPCで動きます。モデルとブレイン、ツールホストはデプロイ側が提供し、接続にSSHは使いません。"
+                "供給は、実行の費用を誰が払い、どの認証情報で出ていくかを決めます。本人のClaudeログインやAPIキー、組織単位が登録したキーとアカウント（組織供給）を本人の供給順にたどり、組織供給はプラットフォームが会社に開いたときにだけ使われます。",
+                "一人ひとりのBMOは本人のPCではなく、サーバー上のアカウント専用の隔離ノードで動きます。プラットフォーム管理者のアカウントも同じです。PCはjakeでハブにつなぎ、BMOが使うリソースになります。モデルとブレイン、ツールホストはデプロイ側が提供し、接続にSSHは使いません。"
               ]
             },
             {
-              "title": "アプリと個人ツール、ストア",
+              "title": "アプリと個人ツール、マーケットプレイス",
               "items": [
                 "アプリは同じキーを共有する画面とツールのまとまりで、提供とオンの二つの設定により、プラットフォーム、会社、単位、個人ごとにオンとオフを切り替えます。組織長は自分の単位の下をロックでき、プラットフォーム管理者はアプリを一度に回収できます。",
                 "頼まれると、その人のBMOがPC上で個人アプリを作ってビルドし、バージョンとして保管します。次のターンからその人のセッションですぐに使え、以前のバージョンを三つ残して戻すことができ、コンソールに専用の画面を付けることもできます。",
                 "個人ツールはbubblewrapの隔離の中でしか実行されません。システムファイルは読み取り専用、書き込めるのは自分のデータフォルダーだけで、ホームフォルダーやトークン、ほかのツールのフォルダーは見えません。bubblewrapのない機器では実行を拒否します。",
                 "ネットワークとシークレットは、マニフェストのpermissionsで宣言したものだけを受け取ります。アドレスはIPではなくホスト名だけで書き、呼び出しごとに開くプロキシを通してのみ外へ出ます。シークレットはその呼び出しの間だけ隔離空間のメモリーに置かれ、出力では伏せられます。どちらの権限も、プラットフォームが会社ごとにオンにするまではオフです。",
-                "作ったアプリは自分のチーム、自分のラインの組織長、会社全体と共有できます。会社のストアにはビルドではなくソースが保管され、受け取る側のPCがハッシュを確かめてから自分でビルドします。バージョンごとに自動レビューの報告が付き、会社が望めば組織長の承認を経てからインストールされます。",
-                "サイドバーのシステムサービスにある「ストア」で、会社の人が共有したアプリ、スキル、MCP サーバーを探してインストールします。スキルと MCP サーバーは自分が付けたエージェントだけが使い、名前と説明、レビュー報告は読む人の言語に翻訳して表示します。"
+                "作ったアプリは自分のチーム、自分のラインの組織長、会社全体と共有できます。マーケットプレイスの会社プラグインにはビルドではなくソースが保管され、受け取る側のPCがハッシュを確かめてから自分でビルドします。バージョンごとに自動レビューの報告が付き、会社が望めば組織長の承認を経てからインストールされます。",
+                "サイドバーのシステムサービスにある「マーケットプレイス」で、会社の人が共有したアプリ、スキル、MCP サーバーを探してインストールします。スキルと MCP サーバーは自分が付けたエージェントだけが使い、名前と説明、レビュー報告は読む人の言語に翻訳して表示します。"
               ]
             },
             {
               "title": "プロンプトレイヤー",
               "items": [
-                "監督者のシステムプロンプトは、ハーネス、プラットフォームの規則、組織の指示、ロール、個人の指示、ペルソナの六つのレイヤーをこの順にまるごと重ねて作られ、言うことのないレイヤーは省かれます。",
-                "プラットフォームの運用規則はプラットフォーム管理者の監督者にだけ渡され、ほかの組織のエージェントが受け取る文面にはプラットフォーム内部のユニット、パス、トークン、マシンが書かれません。システムそのものを壊さないという規則は、すべてのロールに含まれます。",
+                "監督者のシステムプロンプトは、ハーネス、プラットフォームの規則、組織の指示、ロール、個人の指示、プロジェクトの指示、ペルソナの七つのレイヤーをまるごと重ねて作られます（一部のセッションはペルソナをハーネスの直後に置きます）。言うことのないレイヤーは省かれます。",
+                "プラットフォームの運用規則はアカウントのない監督者とプラットフォームの仕事をする監督者にだけ渡され、それ以外のエージェントが受け取る文面にはプラットフォーム内部のユニット、パス、トークン、マシンが書かれません。システムそのものを壊さないという規則は、すべてのロールに含まれます。",
                 "組織の指示はプラットフォーム管理者と各組織長が委任チェーンに書き、外側のリンクから順にすべて積み重なります。下のリンクは上の指示を消せず、ロックがかかるとその下では指示を加えられません。",
                 "一人ひとりは、自分のエージェント全体への指示とエージェントごとの指示を別々に書けます。個人の指示は組織の指示とロールの後ろに置かれてその範囲の中でのみ効力を持ち、指示を書けるかどうかは組織が決めます。",
                 "ペルソナは使うか外すかを選べ、会社がなしでロックすると、その下のすべての人のエージェントが口調や性格の指示なしで答えます。"
@@ -407,7 +407,7 @@
               "title": "アカウントのセキュリティ",
               "items": [
                 "ログイン画面の「パスワードをお忘れですか?」から、認証済みのメールに30分有効の使い切りリセットリンクが届きます。管理者と組織長はパスワードを見ることなくリセットリンクを作れます。",
-                "認証アプリによる2段階認証、リカバリーコード、30日間の端末記憶に対応し、組織はセキュリティタブで2段階認証を必須にできます。",
+                "認証アプリによる2段階認証、リカバリーコード、30日間の端末記憶に対応し、組織は「プラットフォーム」画面の「認証」ページで2段階認証を必須にできます。",
                 "ログイン中の端末とログイン履歴を確認し、ほかの端末をログアウトできます。失敗が続くと待ち時間とロックがかかり、アカウントのロックと新しいブラウザーからのログインはメールで知らせます。",
                 "プラットフォームは管理者が選んだメールサーバーでシステムメールを送り、サーバーのパスワードはシークレット保管庫の名前でだけ渡します。"
               ]
@@ -416,14 +416,14 @@
               "title": "はじめに",
               "items": [
                 "初めてログインすると「はじめに」が供給、接続テスト、PC の接続を経て BMO との最初の会話まで一歩ずつ案内します。供給元がない場合、プラットフォーム管理者はサーバーの Claude ログイン、API キー、ローカル AI のアドレスのいずれかから始めます。",
-                "招待リンクの参加ページは「デスクトップアプリで始める」と「jake コマンドで始める」の二つのタブで PC を接続します。",
+                "招待リンクの参加ページは「デスクトップアプリで始める」と「コマンドで始める」の二つのタブで PC を接続します。",
                 "ルーム情報から呼び出し権限のタブがなくなりました。ルームのメンバーなら誰でも自分の BMO を呼べ、チャットサービスはルームを追加するときに決まり、対応するルームではアバターモードを有効にできます。"
               ]
             },
             {
               "title": "セキュリティ",
               "items": [
-                "プラットフォーム管理者以外のアカウントは、自分のPCかそのアカウント専用の隔離ノードでしか動きません。隔離ノードは専用のシステムユーザーとしてサンドボックスの中で実行され、ファイルシステムは読み取り専用、ほかのホームは隠され、このマシンにはツールホストとモデルゲートウェイのポートにしか届きません。",
+                "プラットフォーム管理者を含むすべてのアカウントは、サーバー上のアカウント専用の隔離ノードでしか動きません。個人のPCはjakeでつないで使うリソースで、セッションは置きません。マシン全体を使えるのは、デプロイ自体の実行とプラットフォームの仕事をする監督者だけです。隔離ノードは専用のシステムユーザーとしてサンドボックスの中で実行され、ファイルシステムは読み取り専用、ほかのホームは隠され、このマシンにはツールホストとモデルゲートウェイのポートにしか届きません。",
                 "シークレット保管庫の値は、どの経路からも読み戻されることはありません。エージェントや設定には名前だけを渡し、エージェントがシークレットを必要とするときはコンソールの入力フォームを開くリンクで頼むため、値が会話やログを通ることはなく、管理者であってもほかの人のシークレットは一覧すら見られません。",
                 "ルームに貼り付けられたシークレットらしい文字列は、保存や転送の前に目印に置き換えられ、記録にもほかのチャットサービスにもエージェントのターンにも原文は残りません。",
                 "共有アプリ、組織ブレイン、文書とノートの共有はすべて一つの会社の中だけで行われ、ほかの会社の共有アプリは一覧にも現れません。",
@@ -450,10 +450,10 @@
               "items": [
                 "公司位于最顶层，其下可以设置任意层级的组织单元。数据按公司隔离，一家公司的内容不会被另一家公司看到。",
                 "每个人有一个所属单元，并可在同一公司的其他单元兼职。负责人及其代理对自己的单元和其下所有单元拥有相同的权限，每个单元还可以建立人员分组。",
-                "委托链是设置从平台经由公司和各级组织单元传到个人的路径。每一环在设定值的同时，用允许、锁定或沿用上级三者之一决定下级能否更改。",
+                "委托链是设置从平台经由公司和各级组织单元传到个人的路径。每一环在设定值的同时，用「允许下级组织更改」「禁止下级组织更改」「使用上级设置」三者之一决定下级能否更改。",
                 "锁定会约束其下的所有环节，但下级原先设定的值不会被删除，而是保存起来，解除锁定后原样恢复。在同一环节内，还可以为特定的人、分组或单元单独设置规则。",
-                "组织页面由一棵组织树构成，对选中的节点逐项显示每个设置的值来自哪里（沿用上级或自己设定）以及上级施加的锁定。每个人只能看到自己有权更改的环节。",
-                "组织页面的标签页为组织架构、用户、职务·类型、邀请、智能体、应用·工具·技能、制品存储、邮件服务器、机密库、组织记忆、权限、供给和安全。默认 BMO 与 BMO 设置权限归入智能体标签页，套餐与组织供给密钥归入供给标签页，「我」和「整个平台」也在同样的标签页中设置。"
+                "「平台」页面一次显示一个节点，节点在顶部栏中选择：「我」、平台管理员的「全部」，或从组织树中选出的组织。所选节点的每项设置都会显示值的来源（「使用上级设置」或「单独设置」）以及上级施加的锁定，每个人只看到自己有权更改的内容。",
+                "「平台」页面的各页为组织架构图、用户、职务·类型、邀请、智能体、仓库、组织记忆、模型与供给、应用·工具·技能、制品存储、邮件、身份验证、凭据、代理策略、使用策略和部署与通知，每个节点只显示它拥有的页面。默认主管和主管设置权限位于「代理策略」，权限是在「用户」中按人打开的标签页。「部署与通知」页面以及供应商、密钥类型、系统邮件标签页只在「全部」下打开。"
               ]
             },
             {
@@ -461,26 +461,26 @@
               "items": [
                 "负责人可以通过加入时配置，预先决定新成员使用哪些角色，以及各角色的智能体运行在哪个提供商和模型上。",
                 "个人可以在组织提供的智能体之上叠加自己的更改。添加智能体、选择模型、关闭组织提供的智能体，各自遵循委托链上的允许设置，并且随时可以恢复为组织提供的状态。",
-                "供给决定一次运行的费用由谁支付、使用哪个凭据发出。运行会依次经过本人的 Claude 登录或 API 密钥、所属组织单元登记的密钥和账号、平台的供给；组织供给只有在平台向该公司开放时才会使用。",
-                "每个人的 BMO 运行在本人的 PC 上，这台 PC 通过 jake 连接到中枢。模型、大脑和工具宿主由部署端提供，连接不使用 SSH。"
+                "供给决定一次运行的费用由谁支付、使用哪个凭据发出。运行会依次经过本人的 Claude 登录或 API 密钥、所属组织单元登记的密钥和账号（组织供给），顺序以本人的供应顺序为准；组织供给只有在平台向该公司开放时才会使用。",
+                "每个人的 BMO 运行在服务器上该账号专属的隔离节点，而不是本人的 PC 上，平台管理员的账号也一样。PC 通过 jake 连接到中枢，是 BMO 使用的资源。模型、大脑和工具宿主由部署端提供，连接不使用 SSH。"
               ]
             },
             {
-              "title": "应用、个人工具与应用商店",
+              "title": "应用、个人工具与插件市场",
               "items": [
                 "应用是共享同一个键的页面与工具的组合，通过提供和开启两项设置，可以按平台、公司、单元和个人分别开关。负责人可以锁定自己单元以下的设置，平台管理员可以一次性收回应用。",
                 "只要提出请求，个人的 BMO 就会在其 PC 上制作并构建个人应用，按版本保存。从下一轮起即可在本人的会话中使用，保留三个旧版本以便回退，还可以在控制台中附上专属页面。",
                 "个人工具只在 bubblewrap 隔离环境中运行。系统文件只读，只有自己的数据文件夹可写，主目录、令牌和其他工具的文件夹都不可见。没有 bubblewrap 的设备会拒绝运行。",
                 "网络和密钥只按清单 permissions 中声明的内容提供。地址只能写主机名而不能写 IP，并且只能经由每次调用单独开启的代理访问外部；密钥仅在该次调用期间存放于隔离环境的内存中，并在输出中被遮蔽。这两项权限在平台按公司开启之前一直处于关闭状态。",
-                "做好的应用可以分享给自己的团队、自己所在线上的负责人或整个公司。公司应用商店保存的是源码而不是构建产物，接收方的 PC 先校验哈希再自行构建；每个版本都附有自动审查报告，公司需要时还须经负责人批准后才能安装。",
-                "侧边栏系统服务中的「应用商店」用于查找并安装公司成员分享的应用、技能和 MCP 服务器。技能和 MCP 服务器只供自己挂载的智能体使用，名称、说明和审查报告会翻译成读者的语言显示。"
+                "做好的应用可以分享给自己的团队、自己所在线上的负责人或整个公司。插件市场中的公司插件保存的是源码而不是构建产物，接收方的 PC 先校验哈希再自行构建；每个版本都附有自动审查报告，公司需要时还须经负责人批准后才能安装。",
+                "侧边栏系统服务中的「插件市场」用于查找并安装公司成员分享的应用、技能和 MCP 服务器。技能和 MCP 服务器只供自己挂载的智能体使用，名称、说明和审查报告会翻译成读者的语言显示。"
               ]
             },
             {
               "title": "提示词层",
               "items": [
-                "监督者的系统提示词由框架、平台规则、组织指示、角色、个人指示、人设这六层按此顺序整体叠加而成，没有内容的层会被省略。",
-                "平台运维规则只交给平台管理员的监督者，其他组织的智能体收到的文本中不会写出平台内部的单元、路径、令牌或机器。不得破坏系统本身的规则包含在每一个角色中。",
+                "监督者的系统提示词由框架、平台规则、组织指示、角色、个人指示、项目指示、人设这七层整体叠加而成（部分会话把人设紧接在框架之后），没有内容的层会被省略。",
+                "平台运维规则只交给没有账号的监督者和承担平台工作的监督者，其他智能体收到的文本中不会写出平台内部的单元、路径、令牌或机器。不得破坏系统本身的规则包含在每一个角色中。",
                 "组织指示由平台管理员和各级负责人写在委托链上，从最外层开始依次全部叠加。下级不能删除上级的指示，一旦锁定，其下便不能再添加指示。",
                 "个人可以分别为自己的全部智能体和单个智能体编写指示。个人指示排在组织指示和角色之后，只在其范围内生效，能否编写由组织决定。",
                 "人设可以选择保留或去掉；公司若锁定为无，其下所有人的智能体都会在没有语气或性格指示的情况下作答。"
@@ -550,7 +550,7 @@
               "title": "账号安全",
               "items": [
                 "在登录页面点击「忘记密码？」，可向已验证的邮箱收到 30 分钟内有效的一次性重置链接。管理员和负责人可以在看不到密码的情况下生成重置链接。",
-                "支持验证器应用的两步验证、恢复码和 30 天记住设备，组织可以在安全标签页中要求两步验证。",
+                "支持验证器应用的两步验证、恢复码和 30 天记住设备，组织可以在「平台」页面的「身份验证」页中要求两步验证。",
                 "可以查看已登录设备和登录记录，并从中退出其他设备。连续失败会触发等待和锁定，账号被锁定或在新浏览器登录时会邮件通知。",
                 "平台通过管理员选定的邮件服务器发送系统邮件，服务器密码只以机密库中的名称传递。"
               ]
@@ -559,14 +559,14 @@
               "title": "入门",
               "items": [
                 "首次登录时，「入门指南」会依次引导完成供给、连接测试和电脑连接，直到与 BMO 的第一次对话。没有可用供给时，平台管理员可从服务器上的 Claude 登录、API 密钥或本地 AI 地址之一开始。",
-                "邀请链接的加入页面通过「使用桌面应用开始」和「使用 jake 命令开始」两个标签页连接电脑。",
+                "邀请链接的加入页面通过「使用桌面应用开始」和「使用命令开始」两个标签页连接电脑。",
                 "聊天室信息中去掉了呼叫权限标签页：聊天室成员都可以呼叫自己的 BMO，聊天服务在添加聊天室时确定，支持的聊天室可以开启代答模式。"
               ]
             },
             {
               "title": "安全",
               "items": [
-                "平台管理员以外的账号只在自己的 PC 或该账号专属的隔离节点上运行。隔离节点以专用系统用户身份在沙箱中运行，文件系统只读，其他用户的主目录被隐藏，对本机只能访问工具宿主和模型网关的端口。",
+                "包括平台管理员在内的所有账号都只在服务器上该账号专属的隔离节点上运行。个人 PC 是通过 jake 连接使用的资源，不存放任何会话。只有部署自身的运行和承担平台工作的监督者可以使用整台机器。隔离节点以专用系统用户身份在沙箱中运行，文件系统只读，其他用户的主目录被隐藏，对本机只能访问工具宿主和模型网关的端口。",
                 "密钥保管库中的值不会通过任何途径被读出。智能体和设置只拿到名称；智能体需要密钥时，会用一个打开控制台输入表单的链接来请求，因此值不会经过对话或日志，即使是管理员也看不到他人密钥的列表。",
                 "粘贴到房间里的疑似密钥的字符串，会在保存或转发之前被替换为标记，因此无论在记录中、其他聊天服务上还是智能体的对话轮次里，都不会留下原文。",
                 "共享应用、组织大脑以及文档和笔记的分享都只在同一家公司内部进行，其他公司的共享应用连列表中都不会出现。",
