@@ -91,7 +91,7 @@ Your BMO is a row on the "Agents" page under "Me" on the "Platform" screen. The 
 
 ## Good to know
 
-- If you have never picked a display mode, the console opens in dark mode.
+- If you have never picked a display mode, the console opens light or dark as your device is set.
 - Members see only their own rooms and the screens they are allowed to read. Other people's rooms and agents don't appear in any list.
 - Whether you can write in a room depends on your account's permissions. People allowed only to read have no input box.
 - Changes in the "Settings" window apply straight away, with no save button. Only forms you open separately, such as the password form, have their own "Save" button.
