@@ -12,9 +12,9 @@ import { PERSON, brainAnswer, brainWords } from "./brain-shot";
 import { APP_SCREENS } from "./console-apps-shot";
 import { CONSOLE_SCREENS } from "./console-screens-shot";
 import { OUT, demoContext, faultsOf, open, pageWords, signedIn, swapTexts } from "./console";
-import { MESSAGES, TITLES } from "./demo";
+import { MESSAGES, ROOM_TITLES, TITLES } from "./demo";
 import { LOCALES, THEMES, localeOf, packName } from "./locale";
-import { OPEN_NOTE, noteAnswer, noteWords } from "./note-shot";
+import { NOTE_FOLDERS, OPEN_NOTE, noteAnswer, noteWords } from "./note-shot";
 import { answerUnit, bringUnits, unitWords } from "./units";
 
 import type { Screen } from "./console";
@@ -33,7 +33,7 @@ const guide = (locale: Locale) => ({
 const room = (name: string, over: Partial<Screen> = {}): Screen => ({
   name,
   path: "/rooms/42",
-  words: (locale) => [MESSAGES[locale].at(-1)!.text.slice(0, 6), ...(name === "console-room" ? [TITLES[locale][1288]] : [])],
+  words: (locale) => [ROOM_TITLES[locale]["42"]!, MESSAGES[locale].at(-1)!.text.slice(0, 6), ...(name === "console-room" ? [TITLES[locale][1288]] : [])],
   ...over,
 });
 
@@ -55,6 +55,16 @@ const SCREENS: Screen[] = [
     name: "note",
     path: `/note/${OPEN_NOTE}`,
     prepare: (context, locale) => answerUnit(context, "note", noteAnswer(locale)),
+    // The folders the open note stands in are unfolded, and the pointer taken off the list so no hover title stands.
+    act: async (page) => {
+      for (const id of NOTE_FOLDERS) {
+        const row = page.locator(`[data-folder="${id}"] button[aria-expanded="false"]`).first();
+
+        await page.locator(`[data-folder="${id}"]`).first().waitFor();
+        if ((await row.count()) > 0) await row.click();
+      }
+      await page.mouse.move(1200, 850);
+    },
     words: noteWords,
   },
   {

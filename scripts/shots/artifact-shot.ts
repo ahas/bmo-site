@@ -145,7 +145,8 @@ Start with **Model A** for recall, and keep Model B as the fallback when the car
 };
 
 /** The words the capture waits for. */
-export const artifactWords = (locale: Locale): string[] => [RESEARCH[locale].title, RESEARCH[locale].description];
+// The quoted line under the title is the body as drawn.
+export const artifactWords = (locale: Locale): string[] => [RESEARCH[locale].title, RESEARCH[locale].content.split("\n")[2]!.slice(2)];
 
 export function artifactAnswer(locale: Locale): UnitAnswer {
   const shown = RESEARCH[locale];

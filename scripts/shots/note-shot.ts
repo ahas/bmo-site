@@ -49,8 +49,9 @@ const DEMOS: Record<Locale, Demo> = {
   },
 };
 
-/** The note the capture opens. */
+/** The note the capture opens, and the folders it stands in from the top. */
 export const OPEN_NOTE = "launch";
+export const NOTE_FOLDERS = ["projects", "app-launch"] as const;
 
 /** The words the capture waits for. */
 export const noteWords = (locale: Locale): string[] => [DEMOS[locale].launch[0], DEMOS[locale].launch[1].split("\n")[0]!, DEMOS[locale].folders.appLaunch];

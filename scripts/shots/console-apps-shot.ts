@@ -139,6 +139,12 @@ async function answerOrganization(context: BrowserContext, words: Words): Promis
     instructions: { own: words.instructions, above: words.above, delegation: "allow", writable: true, lockedBy: null },
     persona: chain(null, "own"),
     repositories: chain(true, true, "allow"),
+    ownAgents: chain(true, true, "allow"),
+    roadChoice: chain(true, true, "allow"),
+    personalInstructions: chain(true, true, "allow"),
+    agentExtensions: chain(null, true),
+    personalize: null,
+    signupSupervisor: chain(null, true),
   };
   const supply = {
     unit: TEAM,
@@ -275,13 +281,13 @@ export const APP_SCREENS: Screen[] = [
   },
   {
     name: "personal-apps",
-    path: "/?settings=personal-apps",
+    path: "/rooms/42?settings=personal-apps",
     prepare: (context, locale) => context.route(/\/api\/account\/personal-apps$/, (route) => route.fulfill({ json: personalAppsOf(WORDS[locale]) })),
     words: (locale) => [WORDS[locale].apps.receipts[0], WORDS[locale].apps.rates[0]],
   },
   {
     name: "language",
-    path: "/?settings=account",
+    path: "/rooms/42?settings=account",
     act: (page) => page.locator("[data-language-choice]").first().click(),
     words: () => ["English", "한국어", "日本語", "简体中文"],
   },

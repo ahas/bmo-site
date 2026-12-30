@@ -141,7 +141,7 @@ function listed(query: URLSearchParams) {
 export const PERSON = "Alex";
 
 /** The words the capture waits for. */
-export const brainWords = (locale: Locale): string[] => [WORDS[locale].memories[OPEN], WORDS[locale].layers.people];
+export const brainWords = (locale: Locale): string[] => [WORDS[locale].memories[OPEN], WORDS[locale].memories[42]];
 
 export function brainAnswer(locale: Locale): UnitAnswer {
   const W = WORDS[locale];

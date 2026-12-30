@@ -60,8 +60,8 @@ export function unitWords(folder: string, pack: string): any {
 function units(): (Manifest & { dir: string })[] {
   return REPOSITORY_GROUPS.flatMap((group) => group.items).flatMap(({ name }) => {
     const folder = name.replace(/^bmo-/, "");
-    const file = `${CHECKOUTS}${folder}/src/console.json`;
-    const manifest = WRITTEN[folder] ?? (existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Manifest) : null);
+    const file = ["src", "crates/server/src"].map((source) => `${CHECKOUTS}${folder}/${source}/console.json`).find((path) => existsSync(path));
+    const manifest = WRITTEN[folder] ?? (file ? (JSON.parse(readFileSync(file, "utf8")) as Manifest) : null);
     const dir = manifest && builtOf(folder);
 
     if (!manifest || !dir || (manifest.entry === false && !manifest.panels?.some((panel) => PANELS.includes(panel.place)))) return [];

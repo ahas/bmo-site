@@ -4,7 +4,7 @@
 // error, and the made-up words the screen is there to show.
 import { homedir, hostname, userInfo } from "node:os";
 
-import { MESSAGES, ROOM_TITLES, TEXT_SWAPS, doneOf, queueOf, roomsOf } from "./demo";
+import { MESSAGES, TEXT_SWAPS, doneOf, queueOf, roomsOf } from "./demo";
 import { browserLocale, packName } from "./locale";
 
 import type { Browser, BrowserContext, Page } from "playwright-core";
@@ -101,8 +101,8 @@ export async function demoContext(browser: Browser, session: { name: string; val
 
 /**
  * Opens a screen from BMO's room through the console's own router. The first page is drawn by the console's server,
- * out of reach of what the context answers, so the room list and the units' screens are read again by the browser
- * before the screen is gone to.
+ * with its own list of unit screens out of reach of what the context answers, so the browser is made to read that list
+ * again before the screen is gone to.
  */
 export async function open(context: BrowserContext, path: string, locale: Locale): Promise<Page> {
   const page = await context.newPage();
@@ -114,11 +114,10 @@ export async function open(context: BrowserContext, path: string, locale: Locale
   await page.goto(`${ORIGIN}/rooms/42`);
   await page.getByText(MESSAGES[locale].at(-1)!.text.slice(0, 6)).first().waitFor({ state: "visible" });
 
-  const rooms = page.waitForResponse((response) => new URL(response.url()).pathname === `${BASE}/api/rooms`);
   const screens = page.waitForResponse((response) => new URL(response.url()).pathname === `${BASE}/api/console-bundles`);
 
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-  await Promise.all([rooms, screens]);
+  await screens;
   await page.waitForTimeout(1500);
   if (path !== "/rooms/42") {
     await page.evaluate((to) => (document.querySelector("#__nuxt") as any).__vue_app__.config.globalProperties.$router.push(to), path);
@@ -165,12 +164,12 @@ export async function faultsOf(page: Page, screen: Screen, locale: Locale): Prom
   const pack = (await import(`../../../web/client/apps/web/i18n/locales/${packName(locale)}.yaml`)).default;
   const words = await pageWords(page);
   const faults = FORBIDDEN.filter((name) => name.test(words)).map((name) => `shows ${words.match(name)![0]}`);
-  // An error stands as an alert or as a toast; the console's demo screens have neither.
-  const errors = await page.locator('[role="alert"], ol[tabindex="-1"] > li').evaluateAll((all) => all.filter((one) => one.checkVisibility()).map((one) => (one as HTMLElement).innerText.trim()).filter(Boolean));
+  // An error stands as an alert line or on the console's notice island; a demo screen has neither.
+  const errors = await page.locator('[role="alert"], .bmo-island').evaluateAll((all) => all.filter((one) => one.checkVisibility()).map((one) => (one as HTMLElement).innerText.trim()).filter(Boolean));
 
   faults.push(...errors.map((text) => `shows an error: ${text.slice(0, 200)}`));
   if (words.includes(pack.control.error.unreachable)) faults.push("says the bot cannot be reached");
-  faults.push(...[ROOM_TITLES[locale]["42"]!, ...screen.words(locale)].filter((text) => !words.includes(text)).map((text) => `lacks ${text}`));
+  faults.push(...screen.words(locale).filter((text) => !words.includes(text)).map((text) => `lacks ${text}`));
 
   return faults;
 }
