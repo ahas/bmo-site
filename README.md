@@ -3,7 +3,7 @@
 # bmo-site
 
 The BMO project's website, served at https://bmo.ahas.io: one landing page in English at `/`, Korean at `/ko/`,
-Japanese at `/ja/` and Simplified Chinese at `/zh/`, with what an agent harness still leaves undone, the four things only BMO's running system gives (a team that doesn't stop, memory that builds up, subscriptions used to the end, deploys that don't break things), the console's screens drawn in the page and playing while they are in view, how BMO compares with the agent products that also carry work from a chat toward a result,
+Japanese at `/ja/` and Simplified Chinese at `/zh/`, with how BMO grows with whatever is plugged into it (AI models, voice services, messengers, computers), what it holds, the console's screens drawn in the page and playing while they are in view, how BMO compares with the agent products that also carry work from a chat toward a result,
 what the release adds, the two desktop apps' downloads, how a unit is added, the list of public repositories and the questions people ask. The pages stand dark, and light where the reader's
 system asks for light. It is a static site built with [Astro](https://astro.build); nothing runs on a server and the pages
 ship no framework to the browser. The faces (Mona Sans, JetBrains Mono, Noto Sans for Korean, Japanese and Chinese,
@@ -24,7 +24,7 @@ bun run dev        # the development server with reload
 
 The download section offers the two desktop apps, the Remote Controller, which opens a BMO server the person already runs, and the All-in-One, which installs and runs BMO itself on their PC. Both are read at build time from the `release.json` of jake's latest GitHub release, the address `src/lib/release.ts` names: the Remote Controller's files under `files`, the All-in-One's under `allInOne.files`, and the builds ahead of the release, where one is published, under `preview`, the newest alpha, beta or release candidate, and `nightly`, the newest nightly, each listed under the release's files with its own version. The Remote Controller asks for the person's own BMO server's address on its first run, so the same installers serve every deployment. Until a release is published the address answers 404, and the section says no release is available yet and links to the release documentation. The testbed deploys the site (「Deploying」 below).
 
-The what's-new section states in plain words what the release adds, each item backed by the public repositories, with the organisation's settings drawn beside it; its words stand in `src/i18n/` under `whatsNew`.
+The what's-new section states in plain words what the release adds, each item backed by the public repositories, with the console's marketplace drawn under it; its words stand in `src/i18n/` under `whatsNew`.
 
 The get-started section shows the four commands that install the `bmo` package on a 64-bit Debian or Ubuntu machine with systemd and start its guided install, what the first sign-in to the console asks for, the three kinds of install, and the two other ways in: the line a coding agent is handed, and the All-in-One desktop app. `/install.md` serves that runbook, the index's `INSTALL.md`, read at build time from the index's main branch, the address `src/lib/runbook.ts` names; where the build is offline or the index cannot be read, it serves a short pointer to the runbook instead. The section's words in each language stand in `src/i18n/start.ts`.
 
@@ -68,8 +68,8 @@ the host serves.
 |---|---|
 | `src/pages/` | The localized pages under `[...locale]/` (the home page, the guidebook, the API reference and the release notes), the not-found page, the sitemap, the API search index and `/install.md` |
 | `src/components/Home.astro` | The landing page in one language: its sections in order, with the features, what's new, the console's screens and the closing words |
-| `src/components/Hero.astro`, `Difference.astro`, `Story.astro`, `Compare.astro`, `GetStarted.astro`, `Download.astro`, `Repositories.astro`, `Faq.astro` | The landing page's sections of their own: the hero, the struck-through difference, the four steps with their scenes, the comparison, get started, the downloads, the repositories and the questions people ask |
-| `src/components/LiveScript.astro` | The home page's motion script: reveals, the hero's tilt, the drawn screens' timelines and the story's stage |
+| `src/components/Hero.astro`, `Difference.astro`, `Story.astro`, `Compare.astro`, `GetStarted.astro`, `Download.astro`, `Repositories.astro`, `Faq.astro` | The landing page's sections of their own: the hero, the struck-through difference, the four things that plug in with their scenes, the comparison, get started, the downloads, the repositories and the questions people ask |
+| `src/components/LiveScript.astro` | The home page's motion script: reveals, the hero's tilt and its turns through screens, the drawn screens' timelines and the story's stage |
 | `src/components/FirstLanguage.astro` | The script of `/` that takes a reader of another language to that language's page |
 | `src/components/console/` | The console's shell, parts and screens the home page draws, one component a screen |
 | `src/layouts/Layout.astro` | The document head, the navigation and the footer |
@@ -84,9 +84,10 @@ the host serves.
 
 ## Screens on the home page
 
-The home page shows no screenshot. Every screen it shows, the console's room and TODO panel in the hero, the four
-scenes of the story, the organisation beside what's new, and the agency, a job's run, the brain and a research
-document in the screens section, is drawn in the page by a component under `src/components/console/`, in the
+The home page shows no screenshot. Every screen it shows is drawn: the room with its TODO panel, projects, notes,
+mail and the calendar, which the first screen turns through; the four scenes of the story (a run that moves to another
+AI, a live talk, the rooms of several messengers and the computers joined as nodes); the marketplace under what's new;
+and pipelines, research, the drive, the theater, the brain and the organisation in the screens section. It is in the page by a component under `src/components/console/`, in the
 console's own composition and tokens (the `.ui-console` scope) and with the console's own labels, held with the rest
 of their words in `src/i18n/console.ts`. A screen is laid out on a canvas of the console's size and scaled to its
 place, so its sidebar, bars and panels keep their measures, and the canvas answers to its own width as the console

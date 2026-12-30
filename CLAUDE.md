@@ -1,7 +1,7 @@
 # Conventions of bmo-site
 
 - **A static site.** Astro builds every page into `dist/`; no server code, no client framework. Script stays optional
-  and inline, one small module per live area (the hero's console, the story's stage, each live fragment, the header):
+  and inline, one small module per live area (the first screen, the story's stage, each live fragment, the header):
   the page reads fully without it, and each module only adds motion, plays the drawn screens' live parts while they
   are in view, and lifts the story's scenes into its sticky stage. The one exception is language: the English home page's head moves
   a reader of another language on, and a picked language is kept in the browser.
@@ -17,7 +17,10 @@
   composition and tokens (the `.ui-console` scope: the console's teal and zinc theme, Pretendard, Material Symbols,
   its radii, bar heights and motion) with the console's own labels from `src/i18n/`, so it stands in the page's own
   language and colour scheme at every width, and it is one picture to a screen reader, read by its words. One
-  component draws each console screen, whichever section shows it. A guidebook chapter names its screenshots in its front matter,
+  component draws each console screen, whichever section shows it. The first screen turns
+  through the room, projects, notes, mail and the calendar; the story shows what plugs in (AI, voice, messengers,
+  computers); what's new stands over the marketplace; the screens section holds pipelines, research, the drive, the
+  theater, the brain and the organisation. A guidebook chapter names its screenshots in its front matter,
   the same screens in every language, and each page shows them captured in its own language: a screen not yet
   captured in a language is captured, never swapped for another. Every capture is taken dark and light, a source's
   name ends in `-<en|ko|ja|zh>-<dark|light>`, the page shows the capture of the scheme it stands in, and the tests
