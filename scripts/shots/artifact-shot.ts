@@ -1,22 +1,9 @@
-// An archive document on bmo-artifact's own browser host (its tests/browser/screen.ts), answered with a demo
-// document in the locale given, the page's words switched to that locale's pack: the bundle's own, which the host
-// holds in Korean and English alone, and the console's `common` words.
-// Usage: `bun scripts/shots/artifact-shot.ts <en|ko|ja|zh>`.
-import { readFileSync } from "node:fs";
-
-import { standScreen } from "../../../artifact/client/tests/browser/screen.ts";
-import type { Route } from "playwright-core";
-
-import { REMOUNT_ROUTE, SWITCH_LOCALE, THEMES, browserLocale, commonWords, localeOf, packName } from "./locale";
+// An archive document as the console shows it: a fictional comparison of models, in the language given.
+import { page, silent, unanswered } from "./units";
 
 import type { Locale } from "./locale";
+import type { UnitAnswer } from "./units";
 
-const locale = localeOf(process.argv[2]);
-const pack = packName(locale);
-const BUNDLE_WORDS = JSON.parse(readFileSync(new URL(`../../../artifact/client/i18n/${pack}.json`, import.meta.url), "utf8")) as Record<string, unknown>;
-
-const OUT = new URL("../../shots-out/", import.meta.url).pathname;
-const RELAY = "/relay/artifact";
 const KINDS = [
   { name: "search", description: "", hosted: false, contentsDepth: 2, icon: "travel-explore" },
   { name: "record", description: "", hosted: false, contentsDepth: 2, icon: "description-outline" },
@@ -24,7 +11,7 @@ const KINDS = [
   { name: "import", description: "", hosted: false, contentsDepth: 3, icon: "public" },
   { name: "page", description: "", hosted: true, contentsDepth: 0, icon: "web" }
 ];
-const NOW = Date.now(), HOUR = 3600_000;
+const HOUR = 3600_000;
 const DOCS = [
   { id: 31, kind: "search", title: "Small embedding models compared", hours: 1, d: "Three sub-1B embedding models measured on a week of real recall misses." },
   { id: 30, kind: "record", title: "Release 0.4 deploy summary", hours: 3, d: "What went live, what each check said and what is left for the next batch." },
@@ -157,49 +144,32 @@ Start with **Model A** for recall, and keep Model B as the fallback when the car
   },
 };
 
-const SHOWN = RESEARCH[locale];
-const doc = (x: (typeof DOCS)[number]) => ({ id: x.id, kind: x.kind, title: x.id === 31 ? SHOWN.title : x.title, scope: null, actorName: "bmo", owner: null, labels: x.category ? { category: x.category } : {}, description: x.id === 31 ? SHOWN.description : x.d, attachmentCount: 0, hasPicture: false, createdAt: NOW - x.hours * HOUR, changedAt: NOW - x.hours * HOUR });
-const json = (r: Route, b: unknown, s = 200) => r.fulfill({ status: s, contentType: "application/json", body: JSON.stringify(b) });
-async function answer(route: Route) {
-  const url = new URL(route.request().url());
-  const path = url.pathname.slice(RELAY.length);
-  const q = url.searchParams;
-  if (path === "/document-kinds") return json(route, { items: KINDS, more: false });
-  if (path === "/documents") { const k = q.get("kind"); const f = DOCS.filter((x) => !k || x.kind === k); return json(route, { items: f.map(doc), more: false }); }
-  if (path === "/document-reads") return json(route, { items: [DOCS[0]!, DOCS[1]!, DOCS[2]!].map((x, i) => ({ document: doc(x), reads: 5 - i })), more: false });
-  if (path === "/shares" || path === "/label-values") return json(route, { items: [], more: false });
-  const one = /^\/documents\/(\d+)(\/.*)?$/.exec(path);
-  if (one) {
-    const x = DOCS.find((d) => d.id === Number(one[1]));
-    const rest = one[2] ?? "";
-    if (!x) return json(route, { code: "not-found" }, 404);
-    if (rest === "/reads") return route.fulfill({ status: 204 });
-    if (rest === "/content") return route.fulfill({ contentType: "text/markdown", body: x.id === 31 ? SHOWN.content : `# ${x.title}\n\n${x.d}` });
-    if (rest === "/attachments" || rest === "/references") return json(route, { items: [], more: false });
-    if (rest === "") return json(route, doc(x));
-  }
-  return json(route, { code: "not-found" }, 404);
-}
+/** The words the capture waits for. */
+export const artifactWords = (locale: Locale): string[] => [RESEARCH[locale].title, RESEARCH[locale].description];
 
-const words = { ...BUNDLE_WORDS, common: await commonWords(locale) };
-const screen = await standScreen();
-try {
-  for (const theme of THEMES) for (const [name, path, options] of [
-    ["archive-doc", "/artifact/31", { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }],
-  ] as const) {
-    const context = await screen.browser.newContext({ ...options, locale: browserLocale(locale), colorScheme: theme, reducedMotion: "reduce" });
-    await context.addCookies([{ name: "nuxt-color-mode", value: theme, url: screen.origin }]);
-    const page = await context.newPage();
-    await page.route((u) => u.pathname.startsWith(`${RELAY}/`), answer);
-    await page.goto(`${screen.origin}${path}`, { waitUntil: "load", timeout: 180_000 });
-    // The dev server may still be building the page on a busy machine: the words are switched once its app stands.
-    await page.waitForFunction(SWITCH_LOCALE, { selector: "#__nuxt", locale: pack, words }, { timeout: 180_000 });
-    if (!(await page.evaluate(REMOUNT_ROUTE, { selector: "#__nuxt", away: "/artifact" }))) throw new Error("the page's router was not found");
-    await page.waitForTimeout(3000);
-    await page.screenshot({ path: `${OUT}${name}.${locale}.${theme}.png` });
-    console.log("saved", `${name}.${locale}.${theme}`);
-    await context.close();
-  }
-} finally {
-  await screen.close();
+export function artifactAnswer(locale: Locale): UnitAnswer {
+  const shown = RESEARCH[locale];
+  const now = Date.now();
+  const doc = (x: (typeof DOCS)[number]) => ({ id: x.id, kind: x.kind, title: x.id === 31 ? shown.title : x.title, scope: null, actorName: "bmo", owner: null, labels: x.category ? { category: x.category } : {}, description: x.id === 31 ? shown.description : x.d, attachmentCount: 0, hasPicture: false, createdAt: now - x.hours * HOUR, changedAt: now - x.hours * HOUR });
+
+  return (route, path, query) => {
+    const json = (body: unknown) => route.fulfill({ json: body });
+    const one = /^\/documents\/(\d+)(\/.*)?$/.exec(path);
+    const held = one ? DOCS.find((x) => x.id === Number(one[1])) : undefined;
+    const rest = one?.[2] ?? "";
+
+    if (path === "/events") return silent(route);
+    if (path === "/office/formats") return json({ edit: [], view: [] });
+    if (path === "/document-kinds") return page(route, KINDS);
+    if (path === "/documents") return page(route, DOCS.filter((x) => !query.get("kind") || x.kind === query.get("kind")).map(doc));
+    if (path === "/document-reads") return page(route, DOCS.slice(0, 3).map((x, index) => ({ document: doc(x), reads: 5 - index })));
+    if (path === "/shares" || path === "/label-values") return page(route, []);
+    if (held && rest === "/events") return silent(route);
+    if (held && rest === "/reads") return route.fulfill({ status: 204 });
+    if (held && rest === "/content") return route.fulfill({ contentType: "text/markdown", body: held.id === 31 ? shown.content : `# ${held.title}\n\n${held.d}` });
+    if (held && (rest === "/attachments" || rest === "/references")) return page(route, []);
+    if (held && rest === "") return json(doc(held));
+
+    return unanswered(route, path);
+  };
 }

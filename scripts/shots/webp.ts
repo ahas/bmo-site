@@ -10,32 +10,21 @@ import { LOCALES, THEMES } from "./locale";
 // chapter to its own language's screens in both schemes. Every screen is captured in every language the site is read in.
 const from = new URL("../../shots-out/", import.meta.url).pathname;
 const to = new URL("../../src/assets/shots/", import.meta.url).pathname;
-// Each capture by the name of the source it becomes.
-const NAMES: [string, string][] = [
-  ["room", "console-room"],
-  ["room-phone", "console-room-phone"],
-  ["archive-doc", "archive-document"],
-  ["note", "note"],
-  ["brain", "brain"],
-  ["agents", "agents"],
-  ["cards", "cards"],
-  ["org", "org"],
-  ["catalogue", "catalogue"],
-  ["personal-apps", "personal-apps"],
-  ["language", "language"],
+const NAMES = [
+  "console-room", "console-room-phone", "archive-document", "note", "brain", "agents", "cards", "org", "delegation", "catalogue", "personal-apps", "language", "start-guide",
 ];
 
 mkdirSync(to, { recursive: true });
-for (const [png, webp] of NAMES) {
+for (const name of NAMES) {
   for (const locale of LOCALES) {
     for (const theme of THEMES) {
-      const source = `${from}${png}.${locale}.${theme}.png`;
+      const source = `${from}${name}.${locale}.${theme}.png`;
 
       if (!existsSync(source)) continue;
 
-      const written = await sharp(source).webp({ quality: 92 }).toFile(`${to}${webp}-${locale}-${theme}.webp`);
+      const written = await sharp(source).webp({ quality: 92 }).toFile(`${to}${name}-${locale}-${theme}.webp`);
 
-      console.log(`${webp}-${locale}-${theme}`, written.width, written.height, written.size);
+      console.log(`${name}-${locale}-${theme}`, written.width, written.height, written.size);
     }
   }
 }

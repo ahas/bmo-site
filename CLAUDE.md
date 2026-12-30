@@ -44,8 +44,8 @@
   public is never named or linked anywhere on the site.
 - **Invented, harmless data in pictures, never called a demo.** A drawn screen holds invented, harmless data (no real
   person, room, message or company), every state and event it shows is one BMO's documents describe, and no shown
-  word, caption or alternative text calls it a demo, a sample or an illustration. Screenshots come from the units'
-  browser-test harnesses with demo answers (`scripts/shots/`), are checked by eye for people, rooms, messages, company
+  word, caption or alternative text calls it a demo, a sample or an illustration. Screenshots are taken on the console bmo-web
+  stands up for its browser tests, with demo answers (`scripts/shots/`), are checked by eye for people, rooms, messages, company
   names and personal data, and are committed as WebP under `src/assets/shots/`; the build makes the AVIF and WebP
   sizes.
 - **Describe only what the public repositories contain.** No claim the code does not back. The comparison

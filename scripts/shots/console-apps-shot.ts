@@ -1,16 +1,11 @@
-// The console's organisation and app screens on the console bmo-web stands up for its browser tests (its
-// tests/support/browser-console.ts), in the language given and in both colour schemes, each answered with a demo
-// company: the organisation screen's agents tab for a team three links down the delegation chain, the company's
-// marketplace, the reader's own personal apps in the settings, and the language picker of the display settings. Usage:
-// `bun scripts/shots/console-apps-shot.ts <en|ko|ja|zh> [org|catalogue|personal-apps|language ...]`, every screen where
-// none is named.
-import { chromium } from "playwright-core";
+// The console's Platform, marketplace and settings screens, each answered with a demo company: the organisation chart,
+// the instructions and permissions of a team under it, the company's marketplace, the reader's own personal apps and
+// the account's language picker.
+import { NOW } from "./demo";
+import { packName } from "./locale";
 
-import { OUT, ORIGIN, demoContext, shown, signedIn, swapTexts } from "./console";
-import { NOW, ROOM_TITLES } from "./demo";
-import { THEMES, localeOf, packName } from "./locale";
-
-import type { BrowserContext, Page } from "playwright-core";
+import type { BrowserContext } from "playwright-core";
+import type { Screen } from "./console";
 import type { Locale } from "./locale";
 
 const DAY = 86_400;
@@ -150,7 +145,6 @@ async function answerOrganization(context: BrowserContext, words: Words): Promis
     sources: [
       { source: "personal", stands: true, closedHere: false, delegation: "inherit", writable: true, lockedBy: null },
       { source: "organisation", stands: true, closedHere: false, delegation: "allow", writable: true, lockedBy: null },
-      { source: "platform", stands: false, closedHere: true, delegation: "lock", writable: true, lockedBy: null },
     ],
     companyOpened: null,
     items: [{ id: "team-key-1", road: "claude-code", secret: "team-claude-account", enabled: true, refused: false }],
@@ -175,6 +169,10 @@ async function answerOrganization(context: BrowserContext, words: Words): Promis
   ];
   const listed = units.map((unit) => ({ id: unit.id, name: unit.name, parent: unit.parent ?? null, company, policy: true, plan: true, head: true }));
 
+  // The chart: the company, its two divisions of staff and the team under the first.
+  const tree = units.map((unit) => ({ id: unit.id, name: unit.name, parent: unit.parent ?? null, kind: "team", treeEditing: false, may: {} }));
+
+  await context.route(/\/api\/organization\/companies\/\d+\/unit-tree$/, (route) => route.fulfill({ json: tree }));
   await context.route(/\/api\/organization\/people\/companies$/, (route) => route.fulfill({ json: [company] }));
   await context.route(/\/api\/organization\/units(\?|$)/, (route) => (route.request().method() === "GET" ? route.fulfill({ json: units }) : route.continue()));
   await context.route(/\/api\/(supply|invites)\/units$/, (route) => route.fulfill({ json: listed }));
@@ -256,77 +254,35 @@ function personalAppsOf(words: Words) {
   };
 }
 
-// --- Driving ---
-
-async function settle(page: Page, text: string, locale: Locale): Promise<void> {
-  await shown(page, text);
-  await swapTexts(page, locale);
-  await page.waitForTimeout(500);
-}
-
-const SCREENS: Record<string, (context: BrowserContext, locale: Locale) => Promise<Page>> = {
-  async org(context, locale) {
-    await answerOrganization(context, WORDS[locale]);
-
-    const page = await context.newPage();
-
-    await page.goto(`${ORIGIN}/organization?company=1&unit=${TEAM}&tab=agents`);
-    await settle(page, WORDS[locale].instructions, locale);
-
-    return page;
+export const APP_SCREENS: Screen[] = [
+  {
+    name: "org",
+    path: "/organization?company=1&unit=1&tab=unit-tree",
+    prepare: (context, locale) => answerOrganization(context, WORDS[locale]),
+    words: (locale) => [WORDS[locale].company, ...WORDS[locale].units],
   },
-  async catalogue(context, locale) {
-    await context.route(/\/api\/account\/app-catalogue(\?|$)/, (route) => route.fulfill({ json: catalogueOf(WORDS[locale], packName(locale)) }));
-
-    const page = await context.newPage();
-
-    await page.goto(`${ORIGIN}/marketplace`);
-    await settle(page, WORDS[locale].apps.weekly[0], locale);
-
-    return page;
+  {
+    name: "delegation",
+    path: `/organization?company=1&unit=${TEAM}&tab=agent-rules`,
+    prepare: (context, locale) => answerOrganization(context, WORDS[locale]),
+    words: (locale) => [WORDS[locale].units[1], WORDS[locale].instructions],
   },
-  async "personal-apps"(context, locale) {
-    await context.route(/\/api\/account\/personal-apps$/, (route) => route.fulfill({ json: personalAppsOf(WORDS[locale]) }));
-
-    const page = await context.newPage();
-
-    await page.goto(`${ORIGIN}/?settings=personal-apps`);
-    await settle(page, WORDS[locale].apps.receipts[0], locale);
-
-    return page;
+  {
+    name: "catalogue",
+    path: "/marketplace",
+    prepare: (context, locale) => context.route(/\/api\/account\/app-catalogue(\?|$)/, (route) => route.fulfill({ json: catalogueOf(WORDS[locale], packName(locale)) })),
+    words: (locale) => [WORDS[locale].apps.weekly[0], WORDS[locale].apps.receipts[0]],
   },
-  async language(context, locale) {
-    const page = await context.newPage();
-
-    await page.goto(`${ORIGIN}/?settings=theme`);
-    await shown(page, ROOM_TITLES[locale]["43"]!, 6000);
-    await page.locator("[data-language-choice]").first().click();
-    await settle(page, "English", locale);
-
-    return page;
+  {
+    name: "personal-apps",
+    path: "/?settings=personal-apps",
+    prepare: (context, locale) => context.route(/\/api\/account\/personal-apps$/, (route) => route.fulfill({ json: personalAppsOf(WORDS[locale]) })),
+    words: (locale) => [WORDS[locale].apps.receipts[0], WORDS[locale].apps.rates[0]],
   },
-};
-
-const [language, ...asked] = process.argv.slice(2);
-const locale = localeOf(language);
-const session = await signedIn();
-const browser = await chromium.launch();
-
-try {
-  for (const name of asked.length > 0 ? asked : Object.keys(SCREENS)) {
-    const screen = SCREENS[name];
-
-    if (!screen) throw new Error(`no console screen named ${name}`);
-
-    for (const theme of THEMES) {
-      const context = await demoContext(browser, session, theme, locale);
-      const page = await screen(context, locale);
-
-      await page.screenshot({ path: `${OUT}${name}.${locale}.${theme}.png` });
-      console.log("saved", `${name}.${locale}.${theme}`);
-      await context.close();
-    }
-  }
-} finally {
-  await browser.close();
-}
+  {
+    name: "language",
+    path: "/?settings=account",
+    act: (page) => page.locator("[data-language-choice]").first().click(),
+    words: () => ["English", "한국어", "日本語", "简体中文"],
+  },
+];

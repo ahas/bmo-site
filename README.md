@@ -35,8 +35,8 @@ bun run check      # astro check: types of the pages and scripts
 bun run build && bun run test
 ```
 
-`bun run check` leaves out the capture scripts under `scripts/shots/`, which import the browser harnesses of the
-units checked out beside this one (「Screenshots」) and so type-check only in that workspace. A test holds every file
+`bun run check` leaves out the capture scripts under `scripts/shots/`, which read the language packs and manifests
+of the units checked out beside this one (「Screenshots」) and so type-check only in that workspace. A test holds every file
 the check does read to imports inside this repository.
 
 `bun run test` serves the built `dist/` as a static host does and opens the four home pages in Chromium at 1440,
@@ -109,26 +109,26 @@ with no capture of a screen yet is captured, never shown another screen in its p
 Every screen is captured at one size: a desktop screen at 1440 by 900 CSS pixels and a phone at 390 by 844,
 both at twice the pixels.
 
-The screenshots show demo data only. They are taken from the browser-test harnesses of the units whose screens
-they show, with demo answers in place of the harnesses' own, each in the language given (`en`, `ko`, `ja` or `zh`)
-and in both schemes:
+The screenshots show demo data only. Every screen is taken on one console, the one `bmo-web` stands up for its
+browser tests (`client/tests/support/browser-console.ts`), with the other units' screens inside it and demo answers in
+place of what stands behind them:
 
-- `scripts/shots/console-shot.ts <language> <name> <path> [width] [height]`: the console room and its TODO panel,
-  against the console `bmo-web` stands up for its browser tests (`client/tests/support/browser-console.ts`, address
-  in `BMO_CONSOLE_TEST_URL`); `room /rooms/42` and, with `SKIP=3`, `room-phone /rooms/42 390 844`.
-- `scripts/shots/console-screens-shot.ts <language> [agents|cards]`: on the same console, the agency's roles and the
-  GPU cards of the monitor's services tab.
-- `scripts/shots/console-apps-shot.ts <language> [org|catalogue|personal-apps|language]`: on the same console, with
-  a demo company, the organisation screen's agents tab for a team, the marketplace, the reader's personal apps and
-  the language menu of the display settings.
-- `scripts/shots/brain-shot.ts <language>`: a person's memories and sheet on `bmo-brain`'s browser host.
-- `scripts/shots/artifact-shot.ts <language>`: an archive document, on `bmo-artifact`'s browser host.
-- `scripts/shots/note-shot.ts [language ...]`: a note, its notes filed in folders and bookmarked, on `bmo-note`'s
-  browser stack, in every language where none is named.
-- `scripts/shots/webp.ts`: turns the captures in `shots-out/` into the sources under `src/assets/shots/`.
+```sh
+BMO_CONSOLE_TEST_URL=<the console's address> bun scripts/shots/capture.ts <en|ko|ja|zh|all> [screen ...]
+bun scripts/shots/webp.ts
+```
 
-They expect the units checked out beside this one, as the `bmo` folder places them. Every new image is checked by
-eye for personal data before it is committed.
+`capture.ts` takes each screen in both colour schemes into `shots-out/`, every screen where none is named:
+`console-room`, `console-room-phone`, `agents`, `cards`, `org`, `delegation`, `catalogue`, `personal-apps`,
+`language`, `brain`, `note`, `archive-document` and `start-guide`. Before a page is saved, what it shows is checked:
+a test name of the console's stand-ins, this machine's name, login or home folder, an error, or a missing demo word
+fails the capture and the run, and the demo answer is what is mended. `webp.ts` turns the captures into the sources
+under `src/assets/shots/`.
+
+A unit's screen is its built bundle, with its place in the sidebar read off its manifest. The bundles are read from
+the folder `BMO_SHOTS_BUNDLES` names, one `bmo-<unit>/deploy/` folder a unit, else from the builds in the units'
+checkouts beside this one, as the `bmo` folder places them. Every new image is checked by eye for personal data
+before it is committed.
 
 ## The comparison
 

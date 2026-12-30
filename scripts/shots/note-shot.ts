@@ -1,21 +1,8 @@
-// A note open in the notes screen on bmo-note's own browser stack (its tests/browser/stack.ts: a throwaway note
-// service and the bundle's dev host), with the same demo notes, folders and bookmarks in each language, each
-// language's written as a reader of its own and read in that language.
-// Usage: `bun scripts/shots/note-shot.ts [en|ko|ja|zh ...]`, every language where none is named.
-import { chromium } from "playwright-core";
+// A note as the console shows it, with the demo notes filed in folders and bookmarked, in the language given.
+import { page, silent, unanswered } from "./units";
 
-import { seeded } from "../../../note/client/tests/browser/fixture.ts";
-import { stoodUp } from "../../../note/client/tests/browser/stack.ts";
-
-import { LOCALES, THEMES, browserLocale, localeOf, packName } from "./locale";
-
-import type { Locale, Theme } from "./locale";
-
-import type { FixtureNote } from "../../../note/client/tests/browser/fixture.ts";
-import type { Browser, Page } from "playwright-core";
-
-const OUT = new URL("../../shots-out/", import.meta.url).pathname;
-const WAIT_MS = 300_000;
+import type { Locale } from "./locale";
+import type { UnitAnswer } from "./units";
 
 /** One language's demo: the notes' titles and lines, and the folders' names. The note open in the shot is the first. */
 interface Demo {
@@ -62,166 +49,49 @@ const DEMOS: Record<Locale, Demo> = {
   },
 };
 
-// The reader each language's notes are written and read as, so the languages' notes stand apart in the one service.
-const READERS: Record<Locale, string> = { en: "1", ko: "3", ja: "4", zh: "5" };
+/** The note the capture opens. */
+export const OPEN_NOTE = "launch";
 
-/** One language's notes, each with an id of its language: the one open in the shot first, the one pinned second. */
-function notesOf(locale: Locale): FixtureNote[] {
+/** The words the capture waits for. */
+export const noteWords = (locale: Locale): string[] => [DEMOS[locale].launch[0], DEMOS[locale].launch[1].split("\n")[0]!, DEMOS[locale].folders.appLaunch];
+
+export function noteAnswer(locale: Locale): UnitAnswer {
   const demo = DEMOS[locale];
-  const note = (name: string, icon: string, [title, text]: [string, string]): FixtureNote => ({ id: `${locale}-${name}`, icon, title, text });
-
-  return [
-    note("launch", "\u{1f680}", demo.launch),
-    note("weekly", "\u{1f4dd}", demo.weekly),
-    note("reading", "\u{1f4da}", demo.reading),
-    note("trip", "\u2708\ufe0f", demo.trip),
-    note("idea", "", demo.idea),
-  ];
-}
-
-// The folders each language's notes stand in, the notes each holds by id, and the notes bookmarked.
-interface Folders {
-  folders: { id: string; name: string; parent: string | null; notes: string[] }[];
-  bookmarked: string[];
-}
-
-function foldersOf(locale: Locale): Folders {
-  const { folders } = DEMOS[locale];
-  const id = (name: string) => `${locale}-${name}`;
-
-  return {
-    folders: [
-      { id: id("projects"), name: folders.projects, parent: null, notes: [] },
-      { id: id("app-launch"), name: folders.appLaunch, parent: id("projects"), notes: [id("launch"), id("weekly")] },
-      { id: id("personal"), name: folders.personal, parent: null, notes: [id("trip")] },
-    ],
-    bookmarked: [id("launch"), id("reading")],
-  };
-}
-
-const asked = process.argv.slice(2).map(localeOf);
-const locales: readonly Locale[] = asked.length > 0 ? asked : LOCALES;
-
-/** Makes the folders through the relay, moves their notes into them and bookmarks the notes named. */
-async function placed(page: Page, folders: Folders): Promise<void> {
-  await page.evaluate(async (folders) => {
-    const call = async (method: string, path: string, body: unknown): Promise<void> => {
-      const answer = await fetch(`/proxy/note${path}`, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-
-      if (!answer.ok) throw new Error(`${method} ${path}: ${answer.status} ${await answer.text()}`);
-    };
-
-    for (const folder of folders.folders) {
-      await call("POST", "/folders", { id: folder.id, name: folder.name, ...(folder.parent === null ? {} : { parent: folder.parent }) });
-      for (const note of folder.notes) await call("PUT", `/notes/${note}/folder`, { folder: folder.id });
-    }
-    for (const note of folders.bookmarked) await call("POST", "/bookmarks", { kind: "note", noteId: note });
-  }, folders);
-}
-
-async function opened(browser: Browser, host: string, locale: Locale, path: string, theme: Theme = "dark"): Promise<Page> {
-  const context = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
-    deviceScaleFactor: 2,
-    colorScheme: theme,
-    locale: browserLocale(locale),
-    reducedMotion: "reduce",
+  const now = Date.now();
+  const HOUR = 3600_000;
+  const meta = (id: keyof Omit<Demo, "folders">, icon: string, folder: string | null, age: number) => ({
+    id, owner: "1", title: demo[id][0], version: 3, createdAt: now - 90 * HOUR, changedAt: now - age * HOUR, size: 900, deletedAt: null, access: "owner", icon, folder,
   });
+  const notes = [
+    meta("launch", "\u{1f680}", "app-launch", 1),
+    meta("weekly", "\u{1f4dd}", "app-launch", 3),
+    meta("reading", "\u{1f4da}", null, 26),
+    meta("trip", "\u2708\ufe0f", "personal", 50),
+    meta("idea", "", null, 74),
+  ];
+  const folder = (id: string, name: string, parent: string | null) => ({ id, name, parent, createdAt: now - 99 * HOUR });
+  const folders = [folder("projects", demo.folders.projects, null), folder("app-launch", demo.folders.appLaunch, "projects"), folder("personal", demo.folders.personal, null)];
+  const bookmarks = [notes[0]!, notes[2]!].map((note) => ({ id: `bookmark-${note.id}`, kind: "note", createdAt: now, folder: null, note, block: null, quote: null, anchored: true }));
+  const text = (words: string) => (words === "" ? undefined : [{ type: "text", text: words }]);
+  // A note's document is its title and then its blocks (bmo-note's editor schema).
+  const docOf = ([title, lines]: [string, string]) => ({ type: "doc", content: [{ type: "title", content: text(title) }, ...lines.split("\n").map((line) => ({ type: "paragraph", content: text(line) }))] });
 
-  context.setDefaultTimeout(WAIT_MS);
-  await context.addCookies([
-    { name: "nuxt-color-mode", value: theme, url: host },
-    { name: "bmo-dev-locale", value: packName(locale), url: host },
-    { name: "bmo-dev-reader", value: READERS[locale], url: host },
-  ]);
+  return (route, path, query) => {
+    const one = /^\/notes\/([a-z]+)(\/.*)?$/.exec(path);
+    const held = one ? notes.find((note) => note.id === one[1]) : undefined;
+    const rest = one?.[2] ?? "";
 
-  const page = await context.newPage();
+    if (path === "/events") return silent(route);
+    if (path === "/notes") {
+      if (query.get("deleted") === "true" || query.get("shared") === "true") return page(route, []);
 
-  await page.goto(`${host}${path}`);
-  await page.locator("[data-note-bar]").first().waitFor();
-
-  return page;
-}
-
-/**
- * Waits until the open note's editor shows its title and the list holds the folders, reloading
- * where the dev host's first builds of the editor's sources left the screen broken; then opens the folders the open
- * note stands in.
- */
-async function standing(page: Page, locale: Locale, title: string): Promise<void> {
-  for (let attempt = 0; attempt < 5; attempt += 1) {
-    try {
-      await page.locator(".ProseMirror", { hasText: title }).first().waitFor({ state: "visible", timeout: 30_000 });
-      await page.locator("[data-folder]").first().waitFor({ state: "visible", timeout: 30_000 });
-      await page.waitForTimeout(2_000);
-      if ((await page.getByText("TypeError").count()) > 0) throw new Error("the screen failed");
-      for (const id of [`${locale}-projects`, `${locale}-app-launch`]) {
-        const row = page.locator(`[data-folder="${id}"] button[aria-expanded="false"]`).first();
-
-        if ((await row.count()) > 0) await row.click();
-        await page.waitForTimeout(800);
-      }
-      // The pointer is taken off the list, so no row's hover title stands over the shot.
-      await page.mouse.move(1200, 850);
-      await page.waitForTimeout(800);
-
-      return;
-    } catch {
-      await page.reload();
+      return page(route, query.has("folder") ? notes.filter((note) => note.folder === query.get("folder")) : notes);
     }
-  }
+    if (path === "/folders") return page(route, folders);
+    if (path === "/bookmarks") return page(route, bookmarks);
+    if (held && rest === "") return route.fulfill({ json: { ...held, doc: docOf(demo[held.id]) } });
+    if (held && (rest === "/threads" || rest === "/backlinks")) return page(route, []);
 
-  throw new Error("the notes screen never stood whole");
-}
-
-const stack = await stoodUp();
-const browser = await chromium.launch();
-
-try {
-  // The dev host builds the editor's sources on the first asks, reloading the page as it does.
-  for (let pass = 0; pass < 2; pass += 1) {
-    const page = await opened(browser, stack.host, "en", "/note");
-
-    await page.locator("[data-navigator-list]").waitFor();
-    await page.waitForTimeout(3_000);
-    await page.context().close();
-  }
-
-  for (const locale of locales) {
-    const notes = notesOf(locale);
-    const page = await opened(browser, stack.host, locale, "/note");
-
-    await page.locator("[data-navigator-list]").waitFor();
-    await seeded(page, [...notes].reverse());
-    await page.evaluate(async (id) => {
-      await fetch(`/proxy/note/notes/${id}/pin`, { method: "PUT" });
-    }, notes[1]!.id);
-    await placed(page, foldersOf(locale));
-    await page.context().close();
-
-    for (const theme of THEMES) {
-      const shot = await opened(browser, stack.host, locale, `/note/${notes[0]!.id}`, theme);
-
-      await standing(shot, locale, notes[0]!.title);
-      await shot.evaluate(() => document.fonts.ready);
-      await shot.waitForTimeout(4_000);
-      // The dev host's own banner names the host in English and is no part of the screen; it is taken away.
-      await shot.evaluate(() => {
-        const banner = Array.from(document.querySelectorAll("body *")).find((element) => {
-          const box = element.getBoundingClientRect();
-
-          return box.top < 2 && box.height < 60 && box.width > 300 && (element.textContent ?? "").includes("dev host");
-        }) as HTMLElement | undefined;
-
-        if (banner) banner.style.display = "none";
-      });
-      await shot.waitForTimeout(500);
-      await shot.screenshot({ path: `${OUT}note.${locale}.${theme}.png` });
-      console.log("saved", `note.${locale}.${theme}`);
-      await shot.context().close();
-    }
-  }
-} finally {
-  await browser.close();
-  await stack.down();
+    return unanswered(route, path);
+  };
 }

@@ -45,6 +45,14 @@ export const ROOM_TITLES: Record<Locale, Record<string, string>> = {
   },
 };
 
+/** The room list: every demo room, BMO's read to its end and the rest a while older. */
+export function roomsOf(locale: Locale) {
+  return Object.entries(ROOM_TITLES[locale]).map(([chatId, title], index) => ({
+    chatId: Number(chatId), title, agent: null, messageCount: 40 + index, lastMessageAt: NOW - 600 - index * 5400, pinned: index === 0,
+    unread: index === 1 ? 2 : 0, firstUnread: null, readTo: null, writable: true,
+  }));
+}
+
 function msg(id: number, at: number, who: "me" | "bmo", text: string, extra: Record<string, unknown> = {}) {
   return {
     chatId: 42, messageId: String(1000 + id), senderId: who === "me" ? 1 : 501, senderName: who === "me" ? "Alex" : "BMO",
@@ -121,7 +129,7 @@ export function item(id: number, title: string, over: Record<string, unknown> = 
 /** The TODO items' titles, by item id, in one language. */
 type Titles = Record<1290 | 1288 | 1287 | 1286 | 1284 | 1281 | 1279, string>;
 
-const TITLES: Record<Locale, Titles> = {
+export const TITLES: Record<Locale, Titles> = {
   en: {
     1290: "Research write-up on embedding model papers",
     1288: "Show public holidays in the calendar's week view",
