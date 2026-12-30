@@ -62,11 +62,13 @@ interface Props {
   lines: RoomLine[];
   usage: Usage;
   typing?: Record<string, string>;
+  /** The supervisor who answers: BMO with its logo where none is named. */
+  supervisor?: { name: string; letter: string; fill: string };
   /** The phone's TODO button badge. */
   todoCount?: { attrs?: Record<string, string>; text: string };
 }
 
-const { locale, room, lines, usage, typing, todoCount } = Astro.props;
+const { locale, room, lines, usage, typing, todoCount, supervisor } = Astro.props;
 const words = CONSOLE[locale];
 const ui = words.ui;
 // Whether a message joins the run of the message before it: the same side, no date mark or running turn between, and
@@ -121,6 +123,10 @@ const joins = (at: number) => {
               <span class="av av-32 face" style="--av: var(--ui-avatar-red)">
                 {words.owner.slice(0, 1)}
               </span>
+            ) : supervisor ? (
+              <span class="av av-32 face" style={`--av: var(--ui-avatar-${supervisor.fill})`}>
+                {supervisor.letter}
+              </span>
             ) : (
               <span class="bmo-face face">
                 <Logo size={22} />
@@ -132,7 +138,7 @@ const joins = (at: number) => {
                   <span class="tail grown" />
                 </span>
               )}
-              {!line.mine && !joins(at) && <span class="who">BMO</span>}
+              {!line.mine && !joins(at) && <span class="who">{supervisor?.name ?? "BMO"}</span>}
               <p class="words">
                 <span {...cy(line.cy?.text)}>{line.text}</span>
                 {!line.chips && !line.took && (

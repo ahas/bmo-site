@@ -30,7 +30,7 @@ const a = ui.agents;
 const t = ui.platform.tabs;
 const tabs =
   state === "roles"
-    ? [{ label: t.supervisors }, { label: t.declarations }, { label: t.rules }, { label: t.roles, on: true }]
+    ? [{ label: t.supervisors }, { label: t.declarations }, { label: t.rules }, { label: t.roles, on: true }, { label: t.research }, { label: t.reviewer }, { label: t.base }]
     : [{ label: t.agents, on: true }, { label: t.instructions }, { label: t.rest }];
 const ROLES = [
   { role: "worker", line: "worker", bundle: a.bundles.read, busy: 2, total: 3 },

@@ -3,13 +3,14 @@ import Logo from "../Logo.astro";
 import Sym from "./Sym.astro";
 import { CONSOLE } from "../../i18n/console";
 import { rest } from "../../lib/live";
+import { APP_ICONS } from "../../lib/scene";
 
 import type { Locale } from "../../i18n";
 
 // The console's shell, as its default layout composes it: the sidebar (the BMO mark with the customize and fold
-// buttons, the search, the screens in the two folders 시스템 서비스 and 애플리케이션, the rooms, the agents, and the
+// buttons, the search, the screens in the folders of system services and of applications, the rooms, the agents, and the
 // person at its foot), the page with its bar, and the side panel. The pinned rooms stand first with a line under
-// them and no heading, then the folders of rooms, then the loose rooms; the agents stand under their two groups. The
+// them and no heading, then the folders of rooms, then the loose rooms; the agents stand under their two groups, a role with the count of its runs and each run under it, and only while it has one. The
 // screens of a folder stand in the console's own order, the English collation's in every language. Which screen or
 // room is lit, which room has unread messages and which agent is busy is the screen's to say; a part that changes over
 // a timeline takes its tracks from `live` (`src/lib/live.ts`).
@@ -53,9 +54,11 @@ interface Props {
   drawer?: boolean;
   /** Whether the screen stands with no side panel at all. */
   noPanel?: boolean;
+  /** The role's count of runs where it changes over a timeline. */
+  roleCount?: { attrs: Record<string, string>; text: string };
 }
 
-const { locale, on, rooms, agents, end = false, drawer = false, noPanel = false } = Astro.props;
+const { locale, on, rooms, agents, end = false, drawer = false, noPanel = false, roleCount } = Astro.props;
 const words = CONSOLE[locale];
 const ui = words.ui;
 const collate = new Intl.Collator("en");
@@ -71,14 +74,6 @@ const ADMIN_ICONS: Record<AdminKey, string> = {
   brain: "neurology-outline",
   siren: "e911-emergency-outline",
   remote: "devices-outline",
-};
-const APP_ICONS: Record<AppKey, string> = {
-  project: "folder-managed-outline",
-  drive: "folder-open-outline",
-  theater: "theaters-outline",
-  mail: "mail-outline",
-  calendar: "calendar-month-outline",
-  note: "edit-note-outline",
 };
 const screens = <K extends string>(icons: Record<K, string>, names: Record<K, string>) =>
   (Object.keys(icons) as K[]).map((key) => ({ key: key as string, icon: icons[key], label: names[key] })).sort((a, b) => collate.compare(a.label, b.label));
@@ -98,10 +93,9 @@ const others: AgentEntry[] = words.supervisors.map((name, index) => ({
   kind: "supervisor",
   busy: { "data-st": "off" },
 }));
-const groups = [
-  { name: ui.groups.supervisor, agents: [...agents.filter((agent) => agent.kind === "supervisor"), ...others] },
-  { name: ui.groups.role, agents: agents.filter((agent) => agent.kind === "role") },
-].filter((group) => group.agents.length > 0);
+const supervisors = [...agents.filter((agent) => agent.kind === "supervisor"), ...others];
+const runs = agents.filter((agent) => agent.kind === "role");
+const running = String(runs.filter((run) => run.busy["data-st"] === "on").length);
 const fills = (fill: RoomEntry["fill"]) => `--av: var(--ui-avatar-${fill})`;
 ---
 
@@ -184,27 +178,49 @@ const fills = (fill: RoomEntry["fill"]) => `--av: var(--ui-avatar-${fill})`;
         </div>
         <div class="sb-group">
           <p class="sb-sec">{ui.sections.agents}</p>
-          {
-            groups.map((group) => (
-              <>
+          <div class="sb-row">
+            <span>{ui.groups.supervisor}</span>
+            <Sym name="keyboard-arrow-down" />
+          </div>
+          <div class="sb-kids">
+            {supervisors.map((agent) => (
+              <div class="sb-row">
+                <span class="busy" {...agent.busy}>
+                  <span class="av" style={fills(agent.fill)}>{agent.letter}</span>
+                  <Sym name="progress-activity" size={32} class="ring spin" />
+                </span>
+                <span>{agent.name}</span>
+              </div>
+            ))}
+          </div>
+          {runs.length > 0 && (
+            <div class="sb-role">
+              <div class="sb-row">
+                <span>{ui.groups.role}</span>
+                <Sym name="keyboard-arrow-down" />
+              </div>
+              <div class="sb-kids">
                 <div class="sb-row">
-                  <span>{group.name}</span>
-                  <Sym name="keyboard-arrow-down" />
+                  <span class="busy" data-st="on">
+                    <Sym name="account-tree-outline" />
+                    <Sym name="progress-activity" size={32} class="ring spin" />
+                  </span>
+                  <span>coder</span>
+                  <span class:list={["cnt", "neutral", "roll", roleCount?.attrs.class]} {...rest(roleCount?.attrs)}>{roleCount?.text ?? running}</span>
                 </div>
                 <div class="sb-kids">
-                  {group.agents.map((agent) => (
-                    <div class="sb-row">
-                      <span class="busy" {...agent.busy}>
-                        <span class="av" style={fills(agent.fill)}>{agent.letter}</span>
-                        <Sym name="progress-activity" size={32} class="ring spin" />
-                      </span>
-                      <span>{agent.name}</span>
+                  {runs.map((run) => (
+                    <div class="sb-run" {...run.busy}>
+                      <div class="sb-row">
+                        <Sym name="subdirectory-arrow-right" />
+                        <span>{run.name}</span>
+                      </div>
                     </div>
                   ))}
                 </div>
-              </>
-            ))
-          }
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

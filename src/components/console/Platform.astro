@@ -11,7 +11,7 @@ import type { Usage } from "./TitleEnd.astro";
 // tabs, or its name where it holds one. On a phone the tree rises from a button at the head row's start and the tabs
 // take a line of their own.
 
-export type PageKey = "chart" | "people" | "agents" | "repositories" | "memory" | "supply" | "apps" | "storage" | "mail" | "security" | "credentials" | "agentPolicies" | "usePolicies";
+export type PageKey = "chart" | "people" | "catalogue" | "invites" | "agents" | "repositories" | "memory" | "supply" | "apps" | "storage" | "mail" | "security" | "credentials" | "agentPolicies" | "usePolicies" | "operations";
 
 interface Props {
   locale: Locale;
@@ -28,6 +28,8 @@ const p = ui.platform;
 const PAGES: { id: PageKey; icon: string; group?: "organization" | "agents" | "services" | "policies" }[] = [
   { id: "chart", icon: "account-tree-outline", group: "organization" },
   { id: "people", icon: "group-outline", group: "organization" },
+  { id: "catalogue", icon: "category-outline", group: "organization" },
+  { id: "invites", icon: "person-add-outline", group: "organization" },
   { id: "agents", icon: "smart-toy-outline", group: "agents" },
   { id: "repositories", icon: "folder-outline", group: "agents" },
   { id: "memory", icon: "psychology-outline", group: "agents" },
@@ -39,11 +41,16 @@ const PAGES: { id: PageKey; icon: string; group?: "organization" | "agents" | "s
   { id: "credentials", icon: "key-outline" },
   { id: "agentPolicies", icon: "smart-toy-outline", group: "policies" },
   { id: "usePolicies", icon: "rule", group: "policies" },
+  { id: "operations", icon: "notifications-outline" },
 ];
-// The reader's own link holds fewer pages than the platform's or an organisation's.
-const MINE: PageKey[] = ["agents", "repositories", "supply", "apps", "credentials", "agentPolicies"];
+// The pages the console holds at each node, in the tree's order.
+const HELD: Record<Props["node"], PageKey[]> = {
+  me: ["agents", "repositories", "supply", "apps", "credentials", "agentPolicies"],
+  all: ["repositories", "memory", "supply", "apps", "storage", "mail", "security", "agentPolicies", "usePolicies", "operations"],
+  org: ["chart", "people", "catalogue", "invites", "repositories", "memory", "supply", "apps", "storage", "security", "credentials", "agentPolicies", "usePolicies"],
+};
 const GROUP_ICONS = { organization: "account-tree-outline", agents: "smart-toy-outline", services: "apps", policies: "policy-outline" };
-const listed = node === "me" ? PAGES.filter((one) => MINE.includes(one.id)) : PAGES;
+const listed = PAGES.filter((one) => HELD[node].includes(one.id));
 const NODES = [
   { id: "me", icon: "person-outline", label: p.me },
   { id: "all", icon: "public", label: p.all },

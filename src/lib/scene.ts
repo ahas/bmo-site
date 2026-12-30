@@ -1,12 +1,22 @@
 import { fill } from "../i18n";
 import { CONSOLE } from "../i18n/console";
 
-import type { AgentEntry, RoomEntry } from "../components/console/Shell.astro";
+import type { AgentEntry, AppKey, RoomEntry } from "../components/console/Shell.astro";
 import type { Locale } from "../i18n";
 import type { timeline } from "./live";
 
 // What the drawn screens share: the sidebar's rooms and agents, the date over a room's lines, and a run log's lines
 // that come and settle over a scene's timeline.
+
+/** The icon of each app screen, as the sidebar marks it. */
+export const APP_ICONS: Record<AppKey, string> = {
+  project: "folder-managed-outline",
+  drive: "folder-open-outline",
+  theater: "theaters-outline",
+  mail: "mail-outline",
+  calendar: "calendar-month-outline",
+  note: "edit-note-outline",
+};
 
 /** The sidebar's four rooms: the owner's own pinned, one in a folder, two loose. */
 export function sidebarRooms(locale: Locale): RoomEntry[] {
@@ -25,9 +35,9 @@ export function supervisorAgent(busy: AgentEntry["busy"]): AgentEntry {
   return { name: "BMO", letter: "B", fill: "orange", kind: "supervisor", busy };
 }
 
-/** A coder's entry in the sidebar, its busy ring taking `busy`. */
-export function coderAgent(name: string, busy: AgentEntry["busy"]): AgentEntry {
-  return { name, letter: "C", fill: "violet", kind: "role", busy };
+/** One run of the coder role in the sidebar, named by what it works in and standing while `busy` is on. */
+export function coderRun(repository: string, busy: AgentEntry["busy"]): AgentEntry {
+  return { name: repository, letter: "C", fill: "violet", kind: "role", busy };
 }
 
 /** The date line over a room's lines, as the language writes it. */

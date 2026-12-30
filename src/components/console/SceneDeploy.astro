@@ -8,7 +8,7 @@ import TodoPanel from "./TodoPanel.astro";
 import { CONSOLE } from "../../i18n/console";
 import { fill } from "../../i18n";
 import { ticksAttr, timeline } from "../../lib/live";
-import { coderAgent, day, sidebarRooms, supervisorAgent } from "../../lib/scene";
+import { coderRun, day, sidebarRooms, supervisorAgent } from "../../lib/scene";
 import { todoParts } from "../../lib/todo";
 
 import type { Locale } from "../../i18n";
@@ -104,9 +104,9 @@ const todo = todoParts(line, [
 const rooms = sidebarRooms(locale);
 const agents: AgentEntry[] = [
   supervisorAgent({ "data-st": "off" }),
-  coderAgent("coder-01", { "data-st": "on" }),
-  coderAgent("coder-02", line.part({ a: { 0: "off", 12: "on", 14: "off" } }).attrs),
-  coderAgent("coder-03", { "data-st": "off" }),
+  coderRun("bmo-web", { "data-st": "on" }),
+  coderRun("bmo-drive", line.part({ a: { 0: "off", 12: "on", 14: "off" } }).attrs),
+  coderRun("bmo-note", { "data-st": "off" }),
 ];
 ---
 

@@ -5,7 +5,7 @@ import Shell from "./Shell.astro";
 import Sym from "./Sym.astro";
 import TodoPanel from "./TodoPanel.astro";
 import { CONSOLE } from "../../i18n/console";
-import { supervisorAgent } from "../../lib/scene";
+import { APP_ICONS, supervisorAgent } from "../../lib/scene";
 import { ticksAttr, timeline } from "../../lib/live";
 import { todoParts } from "../../lib/todo";
 
@@ -27,16 +27,16 @@ const org = words.org;
 const line = timeline(0);
 const loop = timeline(3);
 const APPS = [
-  { name: org.apps[0]!, icon: "description-outline", line: ui.apps.followsOn, choice: ui.apps.followAbove },
-  { name: org.apps[1]!, icon: "calendar-month-outline", line: ui.apps.own, choice: ui.apps.on },
+  { name: ui.appScreens.note, icon: APP_ICONS.note, line: ui.apps.followsOn, choice: ui.apps.followAbove },
+  { name: ui.appScreens.calendar, icon: APP_ICONS.calendar, line: ui.apps.own, choice: ui.apps.on },
   {
-    name: org.apps[2]!,
-    icon: "folder-outline",
+    name: ui.appScreens.drive,
+    icon: APP_ICONS.drive,
     line: ui.apps.followsOn,
     choice: ui.apps.followAbove,
     live: { line: loop.part({ t: { 0: ui.apps.followsOn, 1: ui.apps.own, 3: ui.apps.followsOn } }), choice: loop.part({ t: { 0: ui.apps.followAbove, 1: ui.apps.off, 3: ui.apps.followAbove } }) },
   },
-  { name: org.apps[3]!, icon: "mail-outline", line: ui.apps.decided, choice: ui.apps.followAbove, locked: true },
+  { name: ui.appScreens.mail, icon: APP_ICONS.mail, line: ui.apps.decided, choice: ui.apps.followAbove, locked: true },
 ];
 const todo = todoParts(line, [
   { n: 1290, title: words.night.titles[1301]!, area: "note", state: { 0: "running" } },

@@ -7,7 +7,7 @@ import RunLog from "./RunLog.astro";
 import Shell from "./Shell.astro";
 import { fill } from "../../i18n";
 import { CONSOLE } from "../../i18n/console";
-import { coderAgent, done, sidebarRooms, supervisorAgent } from "../../lib/scene";
+import { coderRun, done, sidebarRooms, supervisorAgent } from "../../lib/scene";
 
 import type { Locale } from "../../i18n";
 import type { LogLine } from "./RunLog.astro";
@@ -28,8 +28,8 @@ const ui = words.ui;
 const rooms = sidebarRooms(locale);
 const agents = [
   supervisorAgent({ "data-st": "off" }),
-  coderAgent("coder-01", { "data-st": "on" }),
-  coderAgent("coder-02", { "data-st": "on" }),
+  coderRun("bmo-web", { "data-st": "on" }),
+  coderRun("bmo-drive", { "data-st": "on" }),
 ];
 const CHECKOUT = "coder-02@bmo-note ~/bmo-note";
 const ok = { "data-st": "ok" };

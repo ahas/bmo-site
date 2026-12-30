@@ -7,7 +7,7 @@ import TodoPanel from "./TodoPanel.astro";
 import { CONSOLE } from "../../i18n/console";
 import { fill } from "../../i18n";
 import { ticksAttr, timeline } from "../../lib/live";
-import { coderAgent, supervisorAgent } from "../../lib/scene";
+import { coderRun, supervisorAgent } from "../../lib/scene";
 import { todoParts } from "../../lib/todo";
 
 import type { Locale } from "../../i18n";
@@ -156,9 +156,9 @@ const rooms: RoomEntry[] = [
 const busy = (track: Record<number, string>, name: string) => ({ ...line.part({ a: track }).attrs, "data-coder": name });
 const agents: AgentEntry[] = [
   supervisorAgent(line.part({ a: { 0: "off", 2: "on", 4: "off" } }).attrs),
-  coderAgent("coder-01", busy({ 0: "on", 7: "off" }, "coder-01")),
-  coderAgent("coder-02", busy({ 0: "off", 5: "on" }, "coder-02")),
-  coderAgent("coder-03", busy({ 0: "off" }, "coder-03")),
+  coderRun("bmo-web", busy({ 0: "on", 7: "off" }, "coder-01")),
+  coderRun("bmo-drive", busy({ 0: "off", 5: "on" }, "coder-02")),
+  coderRun("bmo-note", busy({ 0: "off" }, "coder-03")),
 ];
 const mark = line.part({ a: { 0: "none", 7: "run", 9: "none" } }, "dmark");
 const unit: Cy = { f: "unit", d: -2 };
@@ -168,7 +168,7 @@ const data = JSON.stringify({ first: FIRST, coders: CODERS, start: START, turn: 
 ---
 
 <Canvas label={label} class="hv-3d" attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 4000, 8000, 12000, 16000, 20000, 24000, 28000, 32000, 36000]), "data-hold": "4000", "data-hero": data }}>
-  <Shell locale={locale} on="personal" rooms={rooms} agents={agents} drawer={false}>
+  <Shell locale={locale} on="personal" rooms={rooms} agents={agents} drawer={false} roleCount={line.part({ t: { 0: "1", 5: "2", 7: "1" } })}>
     <Fragment slot="page">
       <RoomPage
         locale={locale}

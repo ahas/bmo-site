@@ -283,6 +283,11 @@
   border-bottom: 2px solid var(--ui-border);
 }
 
+.sb-run[data-st="off"],
+.sb-role:not(:has(.sb-run[data-st="on"])) {
+  display: none;
+}
+
 .sb-kids {
   display: flex;
   flex-direction: column;
@@ -603,7 +608,7 @@
 
 /* The TODO panel */
 
-.side-head {
+.tabs.side-head {
   height: 48px;
 }
 

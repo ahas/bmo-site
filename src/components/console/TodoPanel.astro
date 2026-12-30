@@ -23,6 +23,7 @@ const { locale, parts } = Astro.props;
 const ui = CONSOLE[locale].ui;
 const t = ui.todo;
 const STATES = ["pending", "waiting", "running", "deploying", "held", "merged", "dropped", "done"] as const;
+const SECTIONS = STATES.filter((state) => state !== "dropped");
 type Counted = keyof typeof parts.counts;
 ---
 
@@ -53,7 +54,7 @@ type Counted = keyof typeof parts.counts;
 </div>
 <div class="todo-list">
   {
-    STATES.map((state) => (
+    SECTIONS.map((state) => (
       <>
         <p class="todo-sec" style={`order: ${SECTION_ORDER[state]}`}>
           {t.states[state]}
