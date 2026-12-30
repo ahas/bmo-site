@@ -11,7 +11,7 @@ import { coderRun, done, logParts, sidebarRooms, supervisorAgent } from "../../l
 import type { Locale } from "../../i18n";
 import type { LogLine } from "./RunLog.astro";
 
-// The story's third scene: the agency's agents at two in the morning. The title bar's usage figures show the Claude
+// The story's first scene: the agency's agents at two in the morning. The title bar's usage figures show the Claude
 // Code login in use running down to its limit, then the next login taking over and running down too; a login is used
 // to its end before the next. With every login spent, coder-02's job moves on its next turn to the next road set on
 // the agent, for the clear reason of a limit, and its run log says so in a line; its next session opens on the handoff
@@ -80,7 +80,7 @@ const rooms = sidebarRooms(locale).slice(0, 3);
     agents={[
       supervisorAgent({ "data-st": "off" }),
       coderRun("bmo-web", { "data-st": "on" }),
-      coderRun("bmo-drive", { "data-st": "on" }),
+      coderRun("bmo-note", { "data-st": "on" }),
     ]}
   >
     <Fragment slot="page">

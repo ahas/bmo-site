@@ -40,6 +40,8 @@ export interface RoomLine {
   kind: "date" | "msg" | "run";
   mine?: boolean;
   text: string;
+  /** Who wrote it, where it is another member of the room than the supervisor. */
+  from?: { name: string; letter: string; fill: string };
   /** A message's time, `HH:MM`, which also tells whether it joins the run before it. */
   meta?: string;
   /** How long the room waited for this answer, where it answered a message. */
@@ -80,7 +82,7 @@ const minutes = (meta: string | undefined) => {
 const joins = (at: number) => {
   const line = lines[at]!;
   const before = lines[at - 1];
-  if (line.kind !== "msg" || before?.kind !== "msg" || !line.mine !== !before.mine) return false;
+  if (line.kind !== "msg" || before?.kind !== "msg" || !line.mine !== !before.mine || line.from?.name !== before.from?.name) return false;
   const now = minutes(line.meta);
   const then = minutes(before.meta);
   return now !== null && then !== null && now >= then && now - then <= 10;
@@ -123,6 +125,10 @@ const joins = (at: number) => {
               <span class="av av-32 face" style="--av: var(--ui-avatar-red)">
                 {words.owner.slice(0, 1)}
               </span>
+            ) : line.from ? (
+              <span class="av av-32 face" style={`--av: var(--ui-avatar-${line.from.fill})`}>
+                {line.from.letter}
+              </span>
             ) : supervisor ? (
               <span class="av av-32 face" style={`--av: var(--ui-avatar-${supervisor.fill})`}>
                 {supervisor.letter}
@@ -138,7 +144,7 @@ const joins = (at: number) => {
                   <span class="tail grown" />
                 </span>
               )}
-              {!line.mine && !joins(at) && <span class="who">{supervisor?.name ?? "BMO"}</span>}
+              {!line.mine && !joins(at) && <span class="who">{line.from?.name ?? supervisor?.name ?? "BMO"}</span>}
               <p class="words">
                 <span {...cy(line.cy?.text)}>{line.text}</span>
                 {!line.chips && !line.took && (

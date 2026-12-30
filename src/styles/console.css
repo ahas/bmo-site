@@ -414,6 +414,26 @@
   }
 }
 
+@container cv (max-width: 1023px) {
+  .sh.menu .sb {
+    display: flex;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+  }
+
+  .sh.menu::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: var(--ui-scrim);
+  }
+}
+
 @container cv (max-width: 767px) {
   .ph-only {
     display: inline-flex !important;
@@ -1193,7 +1213,7 @@
   opacity: 0.75;
 }
 
-/* The deploy mark and its popover */
+/* The deploy mark */
 
 .dmark {
   display: inline-flex;
@@ -1212,7 +1232,6 @@
   gap: 6px;
 }
 
-.dmark[data-st="line"] > .m-line,
 .dmark[data-st="run"] > .m-run {
   display: inline-flex;
 }
@@ -1223,103 +1242,6 @@
 
 .dmark .sym {
   color: inherit;
-}
-
-.pop {
-  position: absolute;
-  top: 52px;
-  right: 16px;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 360px;
-  padding: 12px;
-  border-radius: 6px;
-  background: var(--ui-bg);
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.25), 0 0 0 1px var(--ui-border);
-}
-
-.pop-h {
-  color: var(--ui-text-muted);
-  font-weight: 500;
-}
-
-.stages {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.stage {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ui-text-dimmed);
-}
-
-.stage > b {
-  flex: 1;
-  font-weight: 400;
-}
-
-.stage > i {
-  font-style: normal;
-}
-
-.stage .st-i {
-  display: none;
-}
-
-.stage[data-st="todo"] .i-todo,
-.stage[data-st="run"] .i-run,
-.stage[data-st="ok"] .i-ok,
-.stage[data-st="fail"] .i-fail {
-  display: inline-block;
-}
-
-.stage[data-st="ok"] {
-  color: var(--ui-text-muted);
-}
-
-.stage[data-st="ok"] .i-ok {
-  color: var(--ui-success);
-}
-
-.stage[data-st="run"] {
-  color: var(--ui-text-highlighted);
-}
-
-.stage[data-st="run"] .i-run {
-  color: var(--ui-primary);
-}
-
-.stage[data-st="fail"] {
-  color: var(--ui-error);
-}
-
-.stage.part {
-  padding-left: 24px;
-}
-
-.journal {
-  padding-top: 8px;
-  border-top: 1px solid var(--ui-border);
-  color: var(--ui-text-muted);
-  font-family: var(--ui-mono);
-  font-size: 12px;
-  line-height: 18px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.commits {
-  padding-left: 10px;
-  border-left: 2px solid var(--ui-border-accented);
-}
-
-.commits .mono {
-  color: var(--ui-text-muted);
 }
 
 /* The run log */
@@ -1541,10 +1463,6 @@
   border-radius: 4px;
   background: rgb(var(--ui-success-rgb) / 0.1);
   color: var(--ui-success);
-}
-
-.warn-ink {
-  color: var(--ui-warning);
 }
 
 .pr-ink {
@@ -2338,14 +2256,6 @@
   font-weight: 600;
 }
 
-/* The deploy popover on a phone's bar stands under it at the canvas's width. */
-@container cv (max-width: 767px) {
-  .pop {
-    right: 8px;
-    width: calc(100% - 16px);
-  }
-}
-
 .ui-console .roll {
   display: inline-block;
 }
@@ -2366,4 +2276,290 @@
 
 .run > * {
   align-self: flex-start;
+}
+
+/* A live talk, over the whole window. */
+.talk {
+  height: 100%;
+  color: var(--ui-text-highlighted);
+}
+
+.talk-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 16px 8px;
+  font-size: 18px;
+}
+
+.talk-head > span {
+  flex: 1;
+}
+
+.talk-col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 672px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.talk-wave {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  height: 192px;
+}
+
+.talk-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.talk-bars i {
+  width: 11px;
+  height: 11px;
+  border-radius: 6px;
+  background: var(--ui-primary);
+  transition: height 0.2s var(--ui-move);
+}
+
+.talk-bars.person i {
+  width: 6px;
+  height: 6px;
+  margin-inline: 2.5px;
+  background: var(--ui-text-highlighted);
+}
+
+.talk-bars[data-st="on"] i {
+  height: calc(var(--h) * 100%);
+  animation: talk-bar 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.13s);
+}
+
+@keyframes talk-bar {
+  to {
+    height: calc(var(--h) * 30%);
+  }
+}
+
+.talk-state {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.talk-state > span {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.talk-state .sym {
+  color: var(--ui-primary);
+}
+
+.talk-state[data-st="listening"] .s-listening,
+.talk-state[data-st="thinking"] .s-thinking,
+.talk-state[data-st="speaking"] .s-speaking {
+  display: inline-flex;
+}
+
+.talk-said {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  min-height: 0;
+  padding: 8px 0;
+}
+
+.talk-said p {
+  display: flex;
+  flex-direction: column;
+}
+
+.talk-said p.off {
+  display: none;
+}
+
+.talk-said span {
+  color: var(--ui-text-muted);
+}
+
+.talk-said b {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.talk-foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 8px 16px 16px;
+}
+
+.talk-foot p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 4px;
+  color: var(--ui-text-muted);
+}
+
+.talk-foot .total {
+  color: var(--ui-text-highlighted);
+}
+
+.talk-times {
+  display: flex;
+  gap: 1px;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.talk-times i {
+  background: var(--ui-primary);
+}
+
+.talk-times i:nth-child(even) {
+  opacity: 0.5;
+}
+
+.talk-foot > div {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.talk-speaker {
+  justify-self: end;
+  padding: 10px;
+}
+
+.talk-stop {
+  display: grid;
+  grid-column: 2;
+  place-items: center;
+  padding: 16px;
+  border-radius: 50%;
+  background: var(--ui-error);
+  color: var(--ui-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk-bars[data-st="on"] i {
+    animation: none;
+  }
+}
+
+/* The monitor's nodes tab; its table scrolls sideways where the page is narrow. */
+.tabs.mon-tabs {
+  height: 48px;
+}
+
+.mon-filter {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 16px;
+}
+
+.mon-filter span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 96px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--ui-bg-elevated);
+}
+
+.mon-nodes {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mon-nodes th {
+  padding: 8px;
+  border-bottom: 1px solid var(--ui-border-accented);
+  color: var(--ui-text-highlighted);
+  font-weight: 600;
+  text-align: left;
+}
+
+.mon-nodes th:first-child,
+.mon-nodes td:first-child {
+  padding-left: 16px;
+}
+
+.mon-nodes td {
+  height: 56px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--ui-text-highlighted);
+}
+
+.mon-nodes td:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mon-nodes td:first-child > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.mon-nodes b {
+  font-weight: 500;
+}
+
+.mon-nodes .mono {
+  color: var(--ui-text-muted);
+}
+
+.node-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-state::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ui-success);
+}
+
+.node-state[data-st="disconnected"]::before {
+  background: var(--ui-error);
+}
+
+.node-state[data-st="connected"] .s-disconnected,
+.node-state[data-st="disconnected"] .s-connected {
+  display: none;
 }

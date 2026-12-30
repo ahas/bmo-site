@@ -277,7 +277,7 @@ describe.skipIf(!ready)("the built pages", () => {
     const page = await clocked("no-preference");
     const drawn = () => page.locator(".stage-card .console.is-on").innerHTML();
 
-    await reach(page, "#how-memory");
+    await reach(page, "#how-voice");
     let last = await drawn();
     for (let turn = 0; turn < 3; turn++) {
       await page.clock.runFor(4500);

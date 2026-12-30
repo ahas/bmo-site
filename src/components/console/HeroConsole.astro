@@ -179,7 +179,7 @@ const data = JSON.stringify({ first: FIRST, coders: CODERS, start: START, turn: 
         todoCount={todoCount}
       >
         <span slot="mark" {...mark.attrs}>
-          <span class="m-run"><Sym name="progress-activity" size={16} class="spin" />{ui.deploy.running} · <span data-cy={cy(unit)}>{text(unit)}</span> · {ui.deploy.stages.build}</span>
+          <span class="m-run"><Sym name="progress-activity" size={16} class="spin" />{ui.deploy.running} · <span data-cy={cy(unit)}>{text(unit)}</span> · {ui.deploy.build}</span>
         </span>
       </RoomPage>
     </Fragment>

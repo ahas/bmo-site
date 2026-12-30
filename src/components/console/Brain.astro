@@ -3,10 +3,8 @@ import Sym from "./Sym.astro";
 import TitleEnd from "./TitleEnd.astro";
 import { CONSOLE } from "../../i18n/console";
 import { fill } from "../../i18n";
-import { rest } from "../../lib/live";
 
 import type { Locale } from "../../i18n";
-import type { timeline } from "../../lib/live";
 
 // The brain's screen: its toolbar (the brain, the view, the search words, the filter and the create button), the
 // index with its three tabs, the memories' table and the open memory with its fields. The memory open is a tip the
@@ -16,10 +14,9 @@ import type { timeline } from "../../lib/live";
 
 interface Props {
   locale: Locale;
-  line?: ReturnType<typeof timeline>;
 }
 
-const { locale, line } = Astro.props;
+const { locale } = Astro.props;
 const words = CONSOLE[locale];
 const b = words.ui.brain;
 const lesson = words.lesson;
@@ -28,9 +25,6 @@ const rows = [
   { type: "tip" as const, text: lesson.reading, layer: "work", importance: 8, from: "2026-10-14", on: true },
   ...lesson.others.map((other) => ({ ...other, on: false })),
 ];
-const live = (keys: Parameters<ReturnType<typeof timeline>["part"]>[0], base = "") => (line ? line.part(keys, base) : { attrs: base ? { class: base } : {}, text: "" });
-const rowAttrs = (on: boolean) => (on ? live({ s: { 0: 0, 1: 1 }, a: { 0: "off", 1: "on" } }, "rise").attrs : live({ s: { 0: 0, 1: 1 } }, "rise").attrs);
-const pane = live({ s: { 0: 0, 2: 1 } }, "brain-pane").attrs;
 ---
 
 <header class="tb">
@@ -79,7 +73,7 @@ const pane = live({ s: { 0: 0, 2: 1 } }, "brain-pane").attrs;
       <tbody>
         {
           rows.map((row, index) => (
-            <tr class:list={[rowAttrs(row.on).class]} {...rest(rowAttrs(row.on))} {...(line ? {} : { "data-st": row.on ? "on" : "off" })} style={`--i: ${index}`}>
+            <tr data-st={row.on ? "on" : "off"} style={`--i: ${index}`}>
               <td>{b.types[row.type]}</td>
               <td class="brain-text">{row.text}</td>
               <td>{row.layer}</td>
@@ -94,7 +88,7 @@ const pane = live({ s: { 0: 0, 2: 1 } }, "brain-pane").attrs;
       </tbody>
     </table>
   </div>
-  <section class:list={[pane.class]} {...rest(pane)}>
+  <section class="brain-pane">
     <p class="brain-pane-head">
       <Sym name="close" size={16} />
       <span>{fill(b.memoryHead, { id: 52, type: b.types.tip })}</span>

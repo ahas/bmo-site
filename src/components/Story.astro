@@ -1,8 +1,8 @@
 ---
-import SceneDeploy from "./console/SceneDeploy.astro";
 import SceneLimits from "./console/SceneLimits.astro";
-import SceneMemory from "./console/SceneMemory.astro";
-import SceneTeam from "./console/SceneTeam.astro";
+import SceneNodes from "./console/SceneNodes.astro";
+import SceneRooms from "./console/SceneRooms.astro";
+import SceneTalk from "./console/SceneTalk.astro";
 import { messagesFor } from "../i18n";
 
 import type { Locale } from "../i18n";
@@ -11,15 +11,14 @@ interface Props {
   locale: Locale;
 }
 
-// What only a running system gives, in four steps: a team that doesn't stop, memory that builds up, subscriptions used
-// to the end and deploys that don't break things. Each step holds its words and its scene, a console screen that plays
-// what the words say. As built, each scene stands beside its words on a wide screen and under them on a narrow one, in
-// its final state. On a wide screen the script lifts the four scenes into one stage that stays in view beside the
-// steps, shows the scene of the step crossing the window's middle with its progress under it, and plays it from its
-// start each time the step becomes current.
+// What a person plugs in, in four steps: the AI, the voice, the messengers and the computers. Each step holds its words
+// and its scene, a console screen that plays what the words say. As built, each scene stands beside its words on a wide
+// screen and under them on a narrow one, in its final state. On a wide screen the script lifts the four scenes into one
+// stage that stays in view beside the steps, shows the scene of the step crossing the window's middle with its progress
+// under it, and plays it from its start each time the step becomes current.
 const { locale } = Astro.props;
 const t = messagesFor(locale);
-const SCENES = [SceneTeam, SceneMemory, SceneLimits, SceneDeploy];
+const SCENES = [SceneLimits, SceneTalk, SceneRooms, SceneNodes];
 const total = String(t.how.steps.length).padStart(2, "0");
 const number = (index: number): string => String(index + 1).padStart(2, "0");
 ---

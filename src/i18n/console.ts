@@ -15,6 +15,15 @@ export interface ConsoleWords {
     screens: Record<"db" | "documents" | "pipelines" | "monitor" | "org" | "catalogue" | "research" | "brain" | "siren" | "remote", string>;
     appScreens: Record<"project" | "drive" | "theater" | "mail" | "calendar" | "note", string>;
     side: Record<"notices" | "todo" | "artifacts", string>;
+    talk: { states: Record<"listening" | "thinking" | "speaking", string>; times: Record<"quiet" | "hearing" | "thinking" | "voice" | "play" | "total", string> };
+    monitor: {
+      title: string;
+      tabs: Record<"devices" | "nodes" | "services" | "logs", string>;
+      columns: Record<"node" | "kind" | "state" | "ownership" | "account", string>;
+      kinds: Record<"local" | "hub" | "ssh", string>;
+      states: Record<"connected" | "disconnected", string>;
+      ownership: Record<"all" | "shared" | "personal", string>;
+    };
     platform: {
       me: string;
       all: string;
@@ -34,14 +43,7 @@ export interface ConsoleWords {
       states: Record<"pending" | "waiting" | "running" | "deploy" | "deploying" | "held" | "merged" | "dropped" | "done", string>;
       empty: Record<"pending" | "waiting" | "running" | "deploying" | "held" | "merged" | "dropped" | "done", string>;
     };
-    deploy: {
-      line: string;
-      running: string;
-      lineTitle: string;
-      items: string;
-      stages: Record<"check" | "backup" | "tree" | "build" | "before" | "restart" | "stayUp" | "after" | "rollback", string>;
-      parts: Record<"snapshot" | "pack" | "check", string>;
-    };
+    deploy: { running: string; build: string };
     log: Record<"start" | "text" | "tool" | "context" | "note" | "end", string> & { uptime: string; running: string; done: string };
     agents: {
       columns: Record<"agent" | "role" | "state" | "road" | "enabled", string>;
@@ -89,16 +91,15 @@ export interface ConsoleWords {
     shipped: string;
     other: string;
   };
-  /** The night in the owner's room: the supervisor hands out jobs, items wait for approval, the hourly deploy flushes. */
+  /** A live talk: what the owner says, what the supervisor answers, the owner breaking in and the next answer. */
+  talk: string[];
+  /** The rooms of messengers beside the console's own, and what is said in the family's group. */
+  messengers: { discord: [string, string]; trip: string; people: [string, string]; group: string[] };
+  /** The names of the computers joined as nodes: this machine, a desktop, a server and a laptop. */
+  nodes: string[];
+  /** The work items the drawn screens' TODO panels and run logs name. */
   night: {
     titles: Record<number, string>;
-    launch: string;
-    waits: string;
-    live: string;
-    restOne: string;
-    restNone: string;
-    final: string;
-    and: string;
   };
   /** A lesson the owner gave last month, read by a coder this month. */
   lesson: {
@@ -106,8 +107,6 @@ export interface ConsoleWords {
     reading: string;
     others: { type: "fact" | "situation" | "check" | "promise"; text: string; layer: string; importance: number; from: string }[];
     start: string;
-    read: string;
-    said: string;
     passed: string;
   };
   /** Subscriptions used to the end, then a fallback for one job. */
@@ -115,14 +114,6 @@ export interface ConsoleWords {
     moved: string;
     handoff: string;
     started: string;
-  };
-  /** A deployment that fails its health check, is put back, and goes live on the next run. */
-  deploy: {
-    request: string;
-    filed: string;
-    closed: string;
-    failed: string;
-    live: string;
   };
   /** The run log of the screens section's job: what a coder did for #1290, call by call. */
   job: { describe: string[]; commit: string; text: string };
@@ -143,6 +134,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       screens: { db: "DB", documents: "Document viewer", pipelines: "Pipelines", monitor: "Monitor", org: "Platform", catalogue: "Marketplace", research: "Research", brain: "Brain", siren: "Cache siren", remote: "Remote" },
       appScreens: { project: "Projects", drive: "Drive", theater: "Theater", mail: "Mail", calendar: "Calendar", note: "Notes" },
       side: { notices: "Notices", todo: "TODO", artifacts: "Artifacts" },
+      talk: { states: { listening: "Listening", thinking: "Thinking", speaking: "Speaking" }, times: { quiet: "Silence {seconds}s", hearing: "Transcribe {seconds}s", thinking: "Thinking {seconds}s", voice: "Voice {seconds}s", play: "Playback {seconds}s", total: "Total {seconds}s" } },
+      monitor: { title: "Monitor", tabs: { devices: "Devices", nodes: "Nodes", services: "Services", logs: "Logs" }, columns: { node: "Node", kind: "Connection", state: "State", ownership: "Ownership", account: "Owner account" }, kinds: { local: "Local", hub: "Jake", ssh: "SSH" }, states: { connected: "Connected", disconnected: "Disconnected" }, ownership: { all: "All", shared: "Shared", personal: "Personal" } },
       platform: { me: "Me", all: "All", groups: { organization: "Organization", agents: "Agents", services: "Services", policies: "Policies" }, pages: { catalogue: "Positions & types", invites: "Invites", operations: "Deploys and notices", chart: "Org chart", people: "Users", agents: "Agents", repositories: "Repositories", memory: "Organization memory", supply: "Models & supply", apps: "Apps, tools & skills", storage: "Artifact storage", mail: "Mail", security: "Authentication", credentials: "Credentials", agentPolicies: "Agent policies", usePolicies: "Use policies" }, tabs: { agents: "Agents", instructions: "Instructions", rest: "Automatic rest hours", supervisors: "Supervisors", declarations: "People's agents", rules: "Instructions and permissions", roles: "Roles", research: "Research supervisor", reviewer: "Memory review", base: "Base prompts" } },
       apps: { on: "On", off: "Off", followAbove: "Use parent setting", followsOn: "Use parent setting · On", own: "Set here", decided: "Set by the organization" },
       message: "Message",
@@ -150,14 +143,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       took: "Took {time}",
       thinking: "Thinking",
       todo: { title: "TODO", search: "Search", all: "All", states: { pending: "Approval", waiting: "Pending", running: "In progress", deploy: "Awaiting deploy", deploying: "Deploying", held: "On hold", merged: "Merged", dropped: "Discarded", done: "Done" }, empty: { pending: "No requests to approve", waiting: "No waiting items", running: "No items in progress", deploying: "No items being deployed", held: "No items on hold", merged: "No merged items", dropped: "No discarded items", done: "No completed items" } },
-      deploy: {
-        line: "Waiting in deploy line",
-        running: "Deploying",
-        lineTitle: "Waiting in line",
-        items: "Items",
-        stages: { check: "Checks and tests", backup: "Backup", tree: "Preparing release", build: "Build", before: "Pre-switch steps", restart: "Restart services", stayUp: "Health check", after: "Wrap-up", rollback: "Rollback" },
-        parts: { snapshot: "Snapshot", pack: "Pack", check: "Check" },
-      },
+      deploy: { running: "Deploying", build: "Build" },
       log: { start: "Start", text: "Text", tool: "Tool call", context: "Context", note: "Note", end: "End", uptime: "Uptime {time}", running: "Running {time}", done: "Done" },
       agents: { columns: { agent: "Agent", role: "Role", state: "Status", road: "Provider · model", enabled: "Use" }, roleColumns: { role: "Role", line: "Run line", bundles: "Feature bundles", skills: "Skills", prompt: "Role prompt", agents: "Agents" }, bundles: { read: "Read the web", sites: "Site tools" }, on: "On", roads: "Roads", roadsHint: "Runs go out on the first road from the top that can answer.", roadAdd: "Add road", promptSet: "Set", byDefault: "(default)", none: "No skills", running: "{busy}/{total} running" },
       usage: { session: "Session", weekly: "Weekly" },
@@ -195,6 +181,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       shipped: "#{n} is live. {effect}",
       other: "bmo-agency",
     },
+    talk: ["Am I free Saturday afternoon?", "Saturday has a dentist visit at two, and after that", "Sorry, make that Sunday.", "Sunday is open all day. Shall I hold the afternoon?"],
+    messengers: { discord: ["Game guild", "Open source club"], trip: "Trip planning", people: ["Mom", "Jamie"], group: ["What time are we eating tomorrow?", "Seven. It's on the family calendar now.", "I'll bring dessert.", "Can someone pick up bread?", "I've added bread to Jamie's list."] },
+    nodes: ["Home server", "Desktop", "Rented server", "Laptop"],
     night: {
       titles: {
         1301: "Keep line breaks on paste",
@@ -210,13 +199,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         1311: "Summary of this week's papers",
         1312: "Invite the design team",
       },
-      launch: "Gave #{n} to {agent} on {node}.",
-      waits: "#1309 needs a payment card, so it waits for your approval.",
-      live: "{units} went live ({items}). {rest}",
-      restOne: "1 item still waits for the next deploy.",
-      restNone: "Nothing else waits.",
-      final: "With the 07:00 deploy, {units} went live ({items}). 2 items wait for your approval.",
-      and: " and ",
     },
     lesson: {
       stored: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
@@ -229,21 +211,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { type: "fact", text: "Alex goes running at 7 in the morning.", layer: "people", importance: 6, from: "2026-10-21" },
       ],
       start: "Item #1290 · bmo-note · Keep line breaks on paste",
-      read: "Read the lessons for this situation",
-      said: "Added the browser test that pastes a block of several lines, as you set last month. It passes.",
       passed: "1 pass · 0 fail",
     },
     limits: {
       moved: "Moved to the fallback Codex · gpt-5.6: Claude Code is blocked (limit).",
       handoff: "Handoff · done: paste fix · left: 1 test",
       started: "Item #1290 · bmo-note · Keep line breaks on paste",
-    },
-    deploy: {
-      request: "Pasting into notes drops the line breaks. Fix it.",
-      filed: "Filed it as #1290. coder-02 takes it.",
-      closed: "#1290 is merged and waits for the next deploy.",
-      failed: "bmo-note's deploy failed its health check, so the previous release is back. I gave #1290 back to coder-02.",
-      live: "With the 04:00 deploy, bmo-note went live (#1290). Nothing else waits.",
     },
     job: {
       describe: ["Keep a pasted block's line breaks", "Run the new browser test", "Run the checks the change reaches"],
@@ -274,6 +247,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       screens: { db: "DB", documents: "문서 뷰어", pipelines: "파이프라인", monitor: "모니터", org: "플랫폼", catalogue: "마켓플레이스", research: "리서치", brain: "브레인", siren: "캐시 사이렌", remote: "원격" },
       appScreens: { project: "프로젝트", drive: "드라이브", theater: "극장", mail: "메일", calendar: "캘린더", note: "노트" },
       side: { notices: "알림", todo: "TODO", artifacts: "아티팩트" },
+      talk: { states: { listening: "듣는 중", thinking: "생각하는 중", speaking: "말하는 중" }, times: { quiet: "침묵 {seconds}초", hearing: "글자 변환 {seconds}초", thinking: "생각 {seconds}초", voice: "목소리 {seconds}초", play: "재생 {seconds}초", total: "합계 {seconds}초" } },
+      monitor: { title: "모니터", tabs: { devices: "기기", nodes: "노드", services: "서비스", logs: "로그" }, columns: { node: "노드", kind: "연결 방식", state: "상태", ownership: "소유", account: "소유 계정" }, kinds: { local: "로컬", hub: "Jake", ssh: "SSH" }, states: { connected: "연결됨", disconnected: "연결 끊김" }, ownership: { all: "전체", shared: "공용", personal: "개인" } },
       platform: { me: "나", all: "전체", groups: { organization: "조직", agents: "에이전트", services: "서비스", policies: "정책" }, pages: { catalogue: "직책·종류", invites: "초대", operations: "배포·알림", chart: "조직도", people: "사용자", agents: "에이전트", repositories: "저장소", memory: "조직 기억", supply: "모델·공급", apps: "앱·도구·스킬", storage: "아티팩트 저장", mail: "메일", security: "인증", credentials: "자격 증명", agentPolicies: "에이전트 정책", usePolicies: "사용 정책" }, tabs: { agents: "에이전트", instructions: "지침", rest: "자동 휴식 시간", supervisors: "감독관", declarations: "구성원 에이전트", rules: "지침·권한", roles: "역할", research: "리서치 감독관", reviewer: "기억 검수", base: "기본 프롬프트" } },
       apps: { on: "켬", off: "끔", followAbove: "상위 조직 설정 사용", followsOn: "상위 조직 설정 사용 · 켬", own: "개별 설정", decided: "조직에서 관리" },
       message: "메시지",
@@ -281,14 +256,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       took: "{time} 소요",
       thinking: "생각하는 중",
       todo: { title: "TODO", search: "검색", all: "전체", states: { pending: "결재", waiting: "대기", running: "진행 중", deploy: "배포 대기", deploying: "배포 중", held: "보류", merged: "병합됨", dropped: "폐기", done: "완료" }, empty: { pending: "결재할 요청 없음", waiting: "대기 중인 항목 없음", running: "진행 중인 항목 없음", deploying: "배포 중인 항목 없음", held: "보류한 항목 없음", merged: "병합된 항목 없음", dropped: "폐기한 항목 없음", done: "완료된 항목 없음" } },
-      deploy: {
-        line: "배포 순서 대기",
-        running: "배포 중",
-        lineTitle: "순서 대기",
-        items: "항목",
-        stages: { check: "검사·테스트", backup: "백업", tree: "릴리스 준비", build: "빌드", before: "전환 전 단계", restart: "서비스 재시작", stayUp: "헬스 체크", after: "마무리", rollback: "롤백" },
-        parts: { snapshot: "스냅샷", pack: "압축", check: "확인" },
-      },
+      deploy: { running: "배포 중", build: "빌드" },
       log: { start: "시작", text: "텍스트", tool: "툴 호출", context: "컨텍스트", note: "메모", end: "끝", uptime: "업타임 {time}", running: "실행 중 {time}", done: "완료" },
       agents: { columns: { agent: "에이전트", role: "역할", state: "상태", road: "공급자 · 모델", enabled: "사용" }, roleColumns: { role: "역할", line: "실행 라인", bundles: "기능 묶음", skills: "스킬", prompt: "역할 프롬프트", agents: "에이전트" }, bundles: { read: "웹 읽기", sites: "사이트 도구" }, on: "켬", roads: "경로", roadsHint: "위에서부터 사용할 수 있는 첫 번째 경로로 실행합니다.", roadAdd: "경로 추가", promptSet: "있음", byDefault: "(기본값)", none: "스킬 없음", running: "{busy}/{total} 실행" },
       usage: { session: "세션", weekly: "주간" },
@@ -326,6 +294,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       shipped: "#{n} 배포됐어요. {effect}",
       other: "bmo-agency",
     },
+    talk: ["이번 토요일 오후에 시간 있어?", "토요일은 두 시에 치과가 있고, 그다음에는", "아, 일요일로 다시 봐 줘.", "일요일은 종일 비어 있어요. 오후를 잡아 둘까요?"],
+    messengers: { discord: ["게임 길드", "오픈소스 모임"], trip: "여행 준비", people: ["엄마", "지민"], group: ["내일 저녁 몇 시에 먹어?", "일곱 시요. 가족 캘린더에 넣어 뒀어.", "내가 디저트 사 갈게.", "올 때 빵 좀 사 올 사람?", "빵은 지민이 할 일에 적어 뒀어."] },
+    nodes: ["집 서버", "데스크톱", "빌린 서버", "노트북"],
     night: {
       titles: {
         1301: "노트 붙여넣기 줄바꿈 유지",
@@ -341,13 +312,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         1311: "이번 주 논문 요약 문서",
         1312: "디자인팀 콘솔 초대",
       },
-      launch: "#{n} {agent}에게 맡겼어요 · {node}",
-      waits: "#1309는 결제 카드가 필요해서 결재를 기다려요.",
-      live: "{units}가 라이브가 됐어요 ({items}). {rest}",
-      restOne: "아직 1개가 다음 배포를 기다려요.",
-      restNone: "남은 건 없어요.",
-      final: "07:00 배포로 {units}가 라이브가 됐어요 ({items}). 결재 대기 2개가 남아 있어요.",
-      and: "와 ",
     },
     lesson: {
       stored: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
@@ -360,21 +324,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { type: "fact", text: "Alex는 아침 7시에 달리기를 한다.", layer: "people", importance: 6, from: "2026-10-21" },
       ],
       start: "항목 #1290 · bmo-note · 노트 붙여넣기 줄바꿈 유지",
-      read: "이 상황의 교훈 읽기",
-      said: "지난달 정해 주신 대로 여러 줄을 붙여넣는 브라우저 테스트를 추가했어요. 통과해요.",
       passed: "1 pass · 0 fail",
     },
     limits: {
       moved: "폴백 Codex · gpt-5.6로 넘어감: Claude Code가 한도로 막힘",
       handoff: "인계 메모 · 한 일: 붙여넣기 수정 · 남은 일: 테스트 1개",
       started: "항목 #1290 · bmo-note · 노트 붙여넣기 줄바꿈 유지",
-    },
-    deploy: {
-      request: "노트 붙여넣기 하면 줄바꿈이 사라져. 고쳐 줘.",
-      filed: "#1290번으로 올렸어요. coder-02 담당이에요.",
-      closed: "#1290이 머지돼서 다음 배포를 기다려요.",
-      failed: "bmo-note 배포가 헬스 체크에서 실패해 이전 릴리스로 되돌렸어요. #1290을 coder-02에게 다시 맡겼어요.",
-      live: "04:00 배포로 bmo-note가 라이브가 됐어요 (#1290). 남은 건 없어요.",
     },
     job: {
       describe: ["붙여넣은 블록의 줄바꿈 유지", "새 브라우저 테스트 실행", "바뀐 곳이 닿는 검사 실행"],
@@ -405,6 +360,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       screens: { db: "DB", documents: "ドキュメントビューアー", pipelines: "パイプライン", monitor: "モニター", org: "プラットフォーム", catalogue: "マーケットプレイス", research: "リサーチ", brain: "ブレイン", siren: "キャッシュサイレン", remote: "リモート" },
       appScreens: { project: "Projects", drive: "ファイル", theater: "シアター", mail: "メール", calendar: "カレンダー", note: "ノート" },
       side: { notices: "通知", todo: "TODO", artifacts: "アーティファクト" },
+      talk: { states: { listening: "聞き取り中", thinking: "考え中", speaking: "発話中" }, times: { quiet: "無音 {seconds}秒", hearing: "文字起こし {seconds}秒", thinking: "思考 {seconds}秒", voice: "音声 {seconds}秒", play: "再生 {seconds}秒", total: "合計 {seconds}秒" } },
+      monitor: { title: "モニター", tabs: { devices: "デバイス", nodes: "ノード", services: "サービス", logs: "ログ" }, columns: { node: "ノード", kind: "接続方式", state: "状態", ownership: "所有", account: "所有アカウント" }, kinds: { local: "ローカル", hub: "Jake", ssh: "SSH" }, states: { connected: "接続済み", disconnected: "切断" }, ownership: { all: "すべて", shared: "共用", personal: "個人" } },
       platform: { me: "自分", all: "全体", groups: { organization: "組織", agents: "エージェント", services: "サービス", policies: "ポリシー" }, pages: { catalogue: "役職・種類", invites: "招待", operations: "デプロイ・通知", chart: "組織図", people: "ユーザー", agents: "エージェント", repositories: "リポジトリ", memory: "組織の記憶", supply: "モデル・供給", apps: "アプリ・ツール・スキル", storage: "アーティファクトの保存", mail: "メール", security: "認証", credentials: "認証情報", agentPolicies: "エージェントポリシー", usePolicies: "利用ポリシー" }, tabs: { agents: "エージェント", instructions: "指示", rest: "自動休憩時間", supervisors: "監督者", declarations: "メンバーのエージェント", rules: "指示・権限", roles: "ロール", research: "リサーチスーパーバイザー", reviewer: "記憶レビュー", base: "ベースプロンプト" } },
       apps: { on: "オン", off: "オフ", followAbove: "上位組織の設定を使用", followsOn: "上位組織の設定を使用 · オン", own: "個別に設定", decided: "組織が設定" },
       message: "メッセージ",
@@ -412,14 +369,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       took: "所要時間 {time}",
       thinking: "考え中",
       todo: { title: "TODO", search: "検索", all: "すべて", states: { pending: "承認", waiting: "待機", running: "進行中", deploy: "デプロイ待ち", deploying: "デプロイ中", held: "保留", merged: "統合済み", dropped: "破棄済み", done: "完了" }, empty: { pending: "承認待ちの依頼なし", waiting: "待機中の項目なし", running: "進行中の項目なし", deploying: "デプロイ中の項目なし", held: "保留した項目なし", merged: "統合された項目なし", dropped: "破棄された項目なし", done: "完了した項目なし" } },
-      deploy: {
-        line: "デプロイ順番待ち",
-        running: "デプロイ中",
-        lineTitle: "順番待ち",
-        items: "項目",
-        stages: { check: "検査・テスト", backup: "バックアップ", tree: "リリース準備", build: "ビルド", before: "切り替え前の段階", restart: "サービス再起動", stayUp: "ヘルスチェック", after: "仕上げ", rollback: "ロールバック" },
-        parts: { snapshot: "スナップショット", pack: "圧縮", check: "確認" },
-      },
+      deploy: { running: "デプロイ中", build: "ビルド" },
       log: { start: "開始", text: "テキスト", tool: "ツール呼び出し", context: "コンテキスト", note: "メモ", end: "終了", uptime: "稼働時間 {time}", running: "実行中 {time}", done: "完了" },
       agents: { columns: { agent: "エージェント", role: "ロール", state: "状態", road: "プロバイダー · モデル", enabled: "使用" }, roleColumns: { role: "ロール", line: "実行ライン", bundles: "機能バンドル", skills: "スキル", prompt: "ロールプロンプト", agents: "エージェント" }, bundles: { read: "Web の読み取り", sites: "サイトツール" }, on: "オン", roads: "経路", roadsHint: "上から順に、使える最初の経路で実行します。", roadAdd: "経路を追加", promptSet: "あり", byDefault: "（デフォルト）", none: "スキルなし", running: "{busy}/{total} 実行" },
       usage: { session: "セッション", weekly: "週間" },
@@ -457,6 +407,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       shipped: "#{n} をデプロイしました。{effect}",
       other: "bmo-agency",
     },
+    talk: ["今週の土曜の午後は空いてる？", "土曜は二時に歯医者があって、そのあとは", "あ、日曜で見て。", "日曜は一日空いています。午後を押さえておきますか？"],
+    messengers: { discord: ["ゲームギルド", "オープンソースの会"], trip: "旅行の準備", people: ["母", "ひなた"], group: ["明日の夕飯は何時？", "七時だよ。家族のカレンダーに入れておいた。", "デザートは私が持っていくね。", "帰りにパンを買える人いる？", "パンはひなたのやることに書いておいたよ。"] },
+    nodes: ["自宅サーバー", "デスクトップ", "レンタルサーバー", "ノートパソコン"],
     night: {
       titles: {
         1301: "貼り付け時の改行を保つ",
@@ -472,13 +425,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         1311: "今週の論文のまとめ",
         1312: "デザインチームの招待",
       },
-      launch: "#{n} を {agent} に任せました · {node}",
-      waits: "#1309 は支払いカードが必要なので、承認を待っています。",
-      live: "{units} がライブになりました ({items})。{rest}",
-      restOne: "あと 1 件が次のデプロイを待っています。",
-      restNone: "残りはありません。",
-      final: "07:00 のデプロイで {units} がライブになりました ({items})。承認待ちが 2 件残っています。",
-      and: " と ",
     },
     lesson: {
       stored: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
@@ -491,21 +437,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { type: "fact", text: "Alex は朝 7 時にランニングをする。", layer: "people", importance: 6, from: "2026-10-21" },
       ],
       start: "項目 #1290 · bmo-note · 貼り付け時の改行を保つ",
-      read: "この状況の教訓を読む",
-      said: "先月決めていただいたとおり、複数行を貼り付けるブラウザーテストを追加しました。通っています。",
       passed: "1 pass · 0 fail",
     },
     limits: {
       moved: "フォールバック Codex · gpt-5.6 に移動: Claude Code が上限で止まっています",
       handoff: "引き継ぎメモ · 済み: 貼り付けの修正 · 残り: テスト 1 件",
       started: "項目 #1290 · bmo-note · 貼り付け時の改行を保つ",
-    },
-    deploy: {
-      request: "ノートに貼り付けると改行が消えます。直してください。",
-      filed: "#1290 として登録しました。coder-02 が担当します。",
-      closed: "#1290 はマージされ、次のデプロイを待っています。",
-      failed: "bmo-note のデプロイがヘルスチェックで失敗したので、前のリリースに戻しました。#1290 を coder-02 にもう一度任せました。",
-      live: "04:00 のデプロイで bmo-note がライブになりました (#1290)。残りはありません。",
     },
     job: {
       describe: ["貼り付けたブロックの改行を保つ", "新しいブラウザーテストを実行", "変更が届く範囲のチェックを実行"],
@@ -536,6 +473,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       screens: { db: "DB", documents: "文档查看器", pipelines: "流水线", monitor: "监控", org: "平台", catalogue: "插件市场", research: "调研", brain: "大脑", siren: "缓存警报", remote: "远程" },
       appScreens: { project: "Projects", drive: "文件", theater: "影院", mail: "邮件", calendar: "日历", note: "笔记" },
       side: { notices: "通知", todo: "TODO", artifacts: "工件" },
+      talk: { states: { listening: "正在听", thinking: "正在思考", speaking: "正在说" }, times: { quiet: "静音 {seconds}秒", hearing: "转写 {seconds}秒", thinking: "思考 {seconds}秒", voice: "语音 {seconds}秒", play: "播放 {seconds}秒", total: "合计 {seconds}秒" } },
+      monitor: { title: "监控", tabs: { devices: "设备", nodes: "节点", services: "服务", logs: "日志" }, columns: { node: "节点", kind: "连接方式", state: "状态", ownership: "归属", account: "所属账号" }, kinds: { local: "本地", hub: "Jake", ssh: "SSH" }, states: { connected: "已连接", disconnected: "已断开" }, ownership: { all: "全部", shared: "公用", personal: "个人" } },
       platform: { me: "我", all: "全部", groups: { organization: "组织", agents: "智能体", services: "服务", policies: "策略" }, pages: { catalogue: "职务·类型", invites: "邀请", operations: "部署与通知", chart: "组织架构图", people: "用户", agents: "智能体", repositories: "仓库", memory: "组织记忆", supply: "模型与供给", apps: "应用·工具·技能", storage: "制品存储", mail: "邮件", security: "身份验证", credentials: "凭据", agentPolicies: "代理策略", usePolicies: "使用策略" }, tabs: { agents: "智能体", instructions: "指令", rest: "自动休息时间", supervisors: "监督者", declarations: "成员代理", rules: "指令与权限", roles: "角色", research: "研究主管", reviewer: "记忆审核", base: "基础提示词" } },
       apps: { on: "开启", off: "关闭", followAbove: "使用上级设置", followsOn: "使用上级设置 · 开启", own: "单独设置", decided: "由组织设定" },
       message: "消息",
@@ -543,14 +482,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       took: "耗时{time}",
       thinking: "正在思考",
       todo: { title: "TODO", search: "搜索", all: "全部", states: { pending: "审批", waiting: "等待", running: "进行中", deploy: "等待部署", deploying: "部署中", held: "暂缓", merged: "已合并", dropped: "已丢弃", done: "完成" }, empty: { pending: "无待审批的请求", waiting: "无等待中的条目", running: "无进行中的条目", deploying: "无部署中的条目", held: "无暂缓条目", merged: "无已合并条目", dropped: "无已丢弃条目", done: "无已完成条目" } },
-      deploy: {
-        line: "排队等待部署",
-        running: "部署中",
-        lineTitle: "排队中",
-        items: "条目",
-        stages: { check: "检查与测试", backup: "备份", tree: "准备发布", build: "构建", before: "切换前步骤", restart: "重启服务", stayUp: "健康检查", after: "收尾", rollback: "回滚" },
-        parts: { snapshot: "快照", pack: "打包", check: "检查" },
-      },
+      deploy: { running: "部署中", build: "构建" },
       log: { start: "开始", text: "文本", tool: "工具调用", context: "上下文", note: "备注", end: "结束", uptime: "运行时长 {time}", running: "运行中 {time}", done: "完成" },
       agents: { columns: { agent: "智能体", role: "角色", state: "状态", road: "提供商 · 模型", enabled: "使用" }, roleColumns: { role: "角色", line: "运行线路", bundles: "功能包", skills: "技能", prompt: "角色提示词", agents: "智能体" }, bundles: { read: "读取网页", sites: "站点工具" }, on: "开", roads: "路径", roadsHint: "从上往下，使用第一个可用的路径。", roadAdd: "添加路径", promptSet: "有", byDefault: "（默认）", none: "没有技能", running: "{busy}/{total} 运行" },
       usage: { session: "会话", weekly: "每周" },
@@ -588,6 +520,9 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       shipped: "#{n} 已经上线。{effect}",
       other: "bmo-agency",
     },
+    talk: ["这周六下午有空吗？", "周六两点要看牙医，之后", "啊，改看周日吧。", "周日一整天都空着。要把下午留出来吗？"],
+    messengers: { discord: ["游戏公会", "开源小组"], trip: "旅行准备", people: ["妈妈", "小雨"], group: ["明天晚饭几点开？", "七点。已经记进家庭日历了。", "甜点我来带。", "回来时谁能买点面包？", "面包已经记到小雨的待办里了。"] },
+    nodes: ["家里的服务器", "台式机", "租用的服务器", "笔记本"],
     night: {
       titles: {
         1301: "粘贴时保留换行",
@@ -603,13 +538,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         1311: "本周论文摘要",
         1312: "邀请设计团队",
       },
-      launch: "#{n} 交给了 {agent} · {node}",
-      waits: "#1309 需要一张付款卡，所以在等你批准。",
-      live: "{units} 已上线（{items}）。{rest}",
-      restOne: "还有 1 项在等下一次部署。",
-      restNone: "没有别的在等了。",
-      final: "07:00 的部署让 {units} 上线了（{items}）。还有 2 项在等你批准。",
-      and: " 和 ",
     },
     lesson: {
       stored: "When changing paste in bmo-note's editor, add a browser test that pastes a block of several lines.",
@@ -622,21 +550,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { type: "fact", text: "Alex 每天早上 7 点跑步。", layer: "people", importance: 6, from: "2026-10-21" },
       ],
       start: "条目 #1290 · bmo-note · 粘贴时保留换行",
-      read: "读取这个情境的经验",
-      said: "照你上个月定的，加了粘贴多行内容的浏览器测试，已经通过。",
       passed: "1 pass · 0 fail",
     },
     limits: {
       moved: "转到备用通道 Codex · gpt-5.6：Claude Code 已到上限",
       handoff: "交接记录 · 已做：粘贴修复 · 剩下：1 个测试",
       started: "条目 #1290 · bmo-note · 粘贴时保留换行",
-    },
-    deploy: {
-      request: "往笔记里粘贴会丢掉换行，帮我修一下。",
-      filed: "已登记为 #1290，由 coder-02 接手。",
-      closed: "#1290 已合并，在等下一次部署。",
-      failed: "bmo-note 的部署没通过健康检查，已经换回上一个版本。#1290 重新交给了 coder-02。",
-      live: "04:00 的部署让 bmo-note 上线了（#1290）。没有别的在等了。",
     },
     job: {
       describe: ["保留粘贴内容的换行", "运行新的浏览器测试", "运行改动涉及的检查"],
