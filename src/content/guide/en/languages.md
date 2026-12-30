@@ -22,7 +22,7 @@ Each language is written in its own script, so you can find yours whatever langu
 
 ### Changing the language
 
-Pick a "Language" under "Theme" in "Settings". As its description says, it is "The language of the screens and notices"; your choice is saved to your account and applies on every device you open with that account. The whole console changes as soon as you pick, including screens brought in by other services, such as notes or the calendar.
+Pick a "Language" under "Account" in "Settings". As its description says, it is "The language of the screens and notices"; your choice is saved to your account and applies on every device you open with that account. The whole console changes as soon as you pick, including screens brought in by other services, such as notes or the calendar.
 
 Accounts that have never picked a language, and the screens before signing in, follow the language your browser asks for. If the browser asks for none of the four, the console is shown in English.
 
@@ -60,9 +60,9 @@ If you teach a memory in Korean on the brain screen, it is shown translated into
 
 There are a few ways to read text written in another language in your own.
 
-- **"Auto-translate":** a switch for this browser, under "Theme" in "Settings". It translates reports and work orders written in another language as you open them, and "Show original" takes you back at any time.
+- **"Auto-translate":** a switch for this browser, under "Account" in "Settings". It translates reports and instructions written in another language as you open them, and "Show original" takes you back at any time.
 - **An artifact's "Translation":** when you open a document written in a language other than yours, "Translation" appears at the top of it.
-- **The brain's "Translate":** read memories stored in English in your own language. Click a line above the translated text to go back to the English original.
+- **The brain's "Translate":** read memories stored in English in your own language. "Show original" on the line above the translated text takes you back to the English original.
 - **The notes "Agent":** translates the selected text into Korean, English or Japanese.
 
 If the translator is busy or fails, the original is shown as it is, with a line saying so.

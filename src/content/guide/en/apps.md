@@ -15,10 +15,10 @@ In BMO, an **app** is a screen and the tools it uses, bundled together so they c
 
 ## Turning apps on and off
 
-Each app is turned on or off on the organisation screen's "Apps, tools & skills" tab. Members click "Open" in "My apps, tools & skills" under "Settings", and this tab opens with "Me" selected.
+Each app is turned on or off on the "Apps, tools & skills" page of the "Platform" screen. Members open "Platform" from the sidebar and find the page under "Me".
 
-- **Under "Me":** turn the apps offered to you on or off with a switch. Under each line you see "Set by you", "Follows organization" or "Locked by organization", and "Revert" clears your own choice.
-- **For an organisation:** heads choose "On", "Off" or "Follow parent organization", and fix it for everyone below with "Lock for sub-organizations".
+- **Under "Me":** turn the apps offered to you on or off with a switch. A row says whether the value is "Set here" or "Use organization setting", "Revert" clears your own choice, and an app a parent organisation has locked can't be changed.
+- **For an organisation:** heads choose "On", "Off" or "Use parent setting", and fix it for everyone below with "Lock for sub-organizations".
 - **Offering:** whether an organisation can use an app at all is decided by the platform administrator's "Offer" switch. An app that isn't offered shows as "Not offered".
 
 Calling an app that is turned off gives the answer "This app is turned off by organization settings."
@@ -39,11 +39,11 @@ Besides apps, there are two more things you can make and share.
 - **Skills:** instructions an agent reads. A skill is one `SKILL.md` and its reference files, kept on the server side. Create one in "My skills" under "Settings" with "New skill" by writing its name, description and body, and use "Edit", "Share" and "Delete".
 - **MCP servers:** like personal apps, they sit on your PC, and either connect to a remote server or run directly on the PC. They appear alongside apps in "My personal apps".
 
-Skills and MCP servers are used **only by the agents you attach them to**. On the organisation screen's "Agents" tab, under "Me", open "Skills · MCP" for each agent to choose what to attach.
+Skills and MCP servers are used **only by the agents you attach them to**. On the "Agents" page under "Me" on the "Platform" screen, open "Skills · MCP" from each agent's menu to choose what to attach.
 
 ## "My personal apps"
 
-Your apps and MCP servers are listed one per line in "My personal apps" under "Settings". Each shows its kind (app or MCP), its name and description, its "Update" time, its "Version", and what the app is allowed to reach.
+Your apps and MCP servers are listed in a table in "My personal apps" under "Settings", one per row. A row shows the kind (app or MCP), the name and description, when it was updated, its "Version", and what the app is allowed to reach.
 
 - **"Share":** share it with people in your company. See "Sharing" below.
 - **"Back to the earlier version":** go back to the version just before the current one. Your PC keeps up to three versions older than the current one.
@@ -60,7 +60,7 @@ For an app to use anything beyond that, it has to say so in its manifest beforeh
 | "Uses only its own data" | The app asks for nothing beyond its own data |
 | "Uses the network" and addresses | It connects only to the addresses listed, and can't reach anywhere else |
 | "Uses secrets" and names | It receives values from your secrets only while it runs, and BMO never sees them |
-| "Not in your secret store" | A secret the app asks for isn't in your store yet |
+| "Not in your secret vault" | A secret the app asks for isn't in your vault yet |
 
 Network addresses can only be written as host names, such as `api.example.com`; IP addresses and `localhost` are not accepted. Secret values live only in memory while the app runs and are gone once it ends, and if the app writes a value into its output, it is masked.
 
@@ -82,13 +82,13 @@ Sharing happens only within your own company. The source of what a plugin holds 
 
 ## The marketplace
 
-The "Marketplace" (BMO Marketplace) under "System services" in the sidebar gathers the plugins people in the company have shared. Everyone with an account can open it. Other companies' plugins don't appear.
+The "Marketplace" (BMO Marketplace) under "System services" in the sidebar gathers the plugins people in the company have shared. Everyone with an account can open it. The "Company" view holds what people in your company shared, and the "Public" view the plugins that public lists name; picking one of those installs it from its repository.
 
-- At the top are "Find a plugin" and four choices: "Category", "Contents" ("App", "Skill", "MCP", "Other items"), "Shared with" and "Sort" ("Most installed", "Newest", "By name"). What you choose stays in the address.
+- At the top are "Find a plugin", a switch between the "Company" and "Public" views, and four choices: "Category", "Contents" ("All kinds", "App", "Skill", "MCP", "Persona", "Memory pack", "System prompt", "Voice"), "Shared with" and "Sort" ("Most installed", "Newest", "By name"). What you choose stays in the address.
 - Each card shows the icon, name, one-line description, how many items of each kind it holds, the developer and the install count, with status marks such as "Installed", "Update available" or "Awaiting approval".
 - Newly shared plugins, updates that need checking and plugins waiting for your approval gather in "Notices", and "Mark all read" clears them.
 
-**A plugin's page.** Click a card to open the plugin's own page, at its own address. It shows the name, one-line description, the "Install" button, "Category", "Developer", the date "Added", links, the description, the apps, skills and MCP servers it holds with each one's tools and permissions, what is "Not installed", and "Related plugins". The "Review and versions" tab has the review report and the version history, and the "Source" tab the source.
+**A plugin's page.** Click a card to open the plugin's own page, at its own address. It shows the name, one-line description, the "Install" button, "Category", "Developer", the date "Added", links, the description, the apps, skills, MCP servers, voices and supervisor personas it holds with each one's tools and permissions, what is "Not installed", and "Related plugins". The "Review and versions" tab has the review report and the version history, and the "Source" tab the source.
 
 **Installing and updating.** "Install" first shows what the plugin holds and what each item asks for, and on your confirmation installs all of it together. A plugin holding an app or an MCP server needs your PC linked. Installed skills and MCP servers are used once you attach them with "Attach to agents". A new version that adds no item, permission or hook arrives on its own. One that does shows what is added, what is removed and which permissions grow, and moves only when you click "Update". "Delete" removes everything the plugin holds.
 
@@ -98,7 +98,7 @@ The menu has "Approve", "Clone" (bring it in as your own, which then gets no mor
 
 **You read it in your language.** If a plugin's name and description are written in your language they appear as they are; if they were filled in by translation they appear with the "Translated by the translator" mark. If there is no text in your language, it is translated when you view it, and you switch between "Show original" and "Show translation". Review reports are read the same way. Whoever may edit the listing, and the maker's head, can use "Fill other languages" to fill in, with the translator, whichever of the console's four languages are missing.
 
-A head's plugin page also has an "Organisation" group. Clicking "Open" goes to the organisation screen's "Apps, tools & skills" tab, where they turn the app on for that organisation, installing it on everyone's PC, turn it off, or use "Recall" to remove it from every PC in that organisation and keep it off.
+A head's plugin page also has an "Organisation" group. Clicking "Open" goes to the "Apps, tools & skills" page of the "Platform" screen, where they turn the app on for that organisation, installing it on everyone's PC, turn it off, or use "Recall" to remove it from every PC in that organisation and keep it off.
 
 ## Stopping sharing and recalling
 

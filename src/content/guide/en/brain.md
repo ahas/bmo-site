@@ -64,24 +64,24 @@ Org memory holds only what applies to the whole organisation and, about people, 
 
 ### "My information shared with the organization"
 
-This is under "Account" in "Settings". It shows what the memories of your organisations hold about you; write down information about yourself the organisation may know with "Add information", or take it down with "Delete information".
+This is under "My data and apps" in "Settings". It shows what the memories of your organisations hold about you; write down information about yourself the organisation may know with "Add information", or take it down with "Delete information".
 
-### The "Organization memory" tab
+### The "Organization memory" page
 
-Heads, and people given write permission, add and edit the organisation's memories on the "Organization memory" tab of the organisation screen. Org memory is written only on this tab; the "Brain" screen only reads it. What members leave doesn't apply at once: it gathers under "Suggestions" and becomes fact once a head clicks "Accept". Memories managed by other services can't be edited here; the tab only shows where they came from.
+Heads, and people given write permission, add and edit the organisation's memories on the "Organization memory" page of the "Platform" screen. Org memory is written only there; the "Brain" screen only reads it. What members leave doesn't apply at once: it gathers under "Proposals" and becomes fact once a head clicks "Accept". Memories managed by other services can't be edited here; the page only shows where they came from.
 
 ### The "Brain" screen
 
 The platform administrator sees every brain under "Brain" in "System services" in the sidebar.
 
-- Pick a brain at the very top, then narrow it down on the left by "Layers", "Subjects" and "Type". Pick a person and their "Profile" appears too.
+- Pick a brain at the very top, then narrow it down on the left by "Layers", "Subjects" and "Types". Pick a person and their "Profile" appears too.
 - Open a memory to see its status, layer, subjects, version history, how much it has been used and who wrote it on the right.
 - Confirm it with "Correct", close it with "Done" or "Not correct", or turn it into something that was never true with "Retract". A closed memory comes back with "Restore".
 - "Edit" creates a new version. If BMO changed it first in the meantime, the new version is shown and what you were writing is kept.
 - Choose "Teach" in "Add memory or layer", and you are shown similar memories so you can decide whether yours is a duplicate, an addition, a contradiction or something new, and teach it accordingly.
-- "Translate" lets you read memories in your own language. Text written in Korean is shown translated into English before it is saved, for you to confirm.
+- "Translate" lets you read memories in your own language. Text written in a language other than English is shown translated into English before it is saved, for you to confirm.
 
-Only the platform administrator writes global memory. Candidates are picked from the tips and knowledge many BMOs have learned, and the administrator goes through them one by one in "Review" on the "Organization memory" tab with "Whole platform" picked on the organisation screen, raising each with "Raise to the platform", leaving it in its original brain, or discarding it.
+Only the platform administrator writes global memory. Candidates are picked from the tips and knowledge many BMOs have learned, and the administrator goes through them one by one on the "Review" tab of the "Organization memory" page with "All" picked on the "Platform" screen, raising each with "Raise to the platform", leaving it in its original brain, or discarding it.
 
 ## Good to know
 

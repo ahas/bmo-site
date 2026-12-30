@@ -41,7 +41,7 @@ Click "New note" and write a title and body. The body can hold headings, lists, 
 
 ### Finding and sharing
 
-Ctrl+K opens the search window. It searches titles and bodies, and you can choose the sort order (best match, recently edited, date created) and filters (titles only, my notes, shared with me, trash, date edited).
+Ctrl+P opens the search window, and so does Ctrl+K while the cursor is not in a text field (in the editor, Ctrl+K makes a link). It searches titles and bodies, and you can choose the sort order (best match, recently edited, date created) and filters (titles only, my notes, shared with me, trash, date edited).
 
 "Share" has two parts.
 
@@ -63,7 +63,7 @@ Notes have no version history, no simultaneous editing by several people and no 
 
 ## Artifacts
 
-"Artifacts" under "Applications" in the sidebar is where the documents BMO keeps for you are gathered. Say "write this up as a document" in a room, and BMO or research leaves the result here and hands you a link.
+"Artifact" under "Applications" in the sidebar is where the documents BMO keeps for you are gathered. Say "write this up as a document" in a room, and BMO or research leaves the result here and hands you a link.
 
 ### Kinds of document
 
@@ -89,7 +89,7 @@ Open a document to see its body, "Contents", "Referred pages" and attachments. D
 - "Share" offers three ways: a link (with a set period or none), people in the same company, and "Share with units", for an organisation and everyone under it. Sharing with company people and organisations is read-only.
 - In the list, documents with an open link show "Public" or "Public · until a date", and the rest "Private".
 
-Where document files are kept is decided by the "Artifact storage" tab on the organisation screen.
+Where document files are kept is decided by the "Artifact storage" page of the "Platform" screen.
 
 ## Good to know
 

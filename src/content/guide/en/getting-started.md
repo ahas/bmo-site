@@ -85,10 +85,10 @@ The guided install tells you the console's address. It makes no supervisor, the 
 
 The first time you sign in, the console opens the **getting started guide** (`/start`). It asks, one step at a time, what needs deciding before your assistant can answer you, and ends with your first conversation. At the top of the screen are `{n}/{m}` and a progress bar, and you move between steps with "Back" and "Next".
 
-- **The platform administrator:** while there is no supervisor, the guide always opens. It starts with "Platform supply" (a Claude sign-in on the server, a provider's API key, or "Local AI" at an OpenAI-compatible address) and "Connection test" where no supply source works yet, goes on to making the supervisor, then "Company name" where it applies and "First chat". Once a supervisor exists, the guide opens by itself only when the platform has no supply source it can use.
+- **The platform administrator:** while there is no supervisor, the guide always opens. Where no supply source works yet it starts with "Platform supply" (a Claude sign-in on the server, a provider's API key, or "Local AI" at an OpenAI-compatible address) and "Connection test". It goes on through "Supervisor name", "Supervisor model" and "Persona", then "Company name" where it applies and "First chat". Once a supervisor exists, the guide opens by itself only when the platform has no supply source it can use, and then asks for "Platform supply", "Connection test", "Default model", "Company name" and "First chat".
 - **Members:** of "Welcome", "Supply", "Provider", "Connect", "Connection test", "Machine" and "First chat", only the steps with something to do appear. If the organisation supplies everything, the supply steps are left out. People who must have their own Claude sign-in or key can't move on until it passes the test, and people for whom it is optional can skip with "Later".
 - **"Connection test"** runs once now on the source you chose and tells you "Connected" or why it doesn't work.
-- **"Machine"**, when your PC isn't linked yet, walks you through getting the desktop app and entering the pairing code.
+- **"Machine"**, when your PC isn't linked yet, walks you through getting the desktop app, entering the console's address in it and signing in.
 
 Unless it is a supply step you can't do without, you can close the guide at any time, and the steps you have done are saved. Open it again later with "Show getting started again" under "Account" in "Settings".
 
@@ -96,8 +96,8 @@ Unless it is a supply step you can't do without, you can close the guide at any 
 
 Your supervisor is your own assistant. While the platform has none, the administrator's sign-in opens the getting started guide to make it, whether or not an AI is already connected:
 
-1. **Name and picture.** If you are in a hurry, create it here with the defaults.
-2. **Model:** the provider and the model. You can pick only what can answer on this install, and connect another provider right there.
+1. **Supervisor name.** The name and picture. If you are in a hurry, create it here with the defaults.
+2. **Supervisor model:** the provider and the model. You can pick only what can answer on this install, and connect another provider right there.
 3. **Persona:** none, which is plain and polite and is the default, or a few lines of your own.
 
 At each of these you can hear the greeting it would give with what you have chosen, and change your mind. Once it is made, you go on to your first conversation. If you close the guide before that, it picks up where you left it at your next sign-in, and until then the console says that there is no supervisor yet. Name, model and persona can be changed later in the supervisor's settings.
@@ -114,12 +114,12 @@ bmo supervisor add --label "<name>" --provider claude-code --model claude-sonnet
 
 In a BMO that uses organisations, you join through a link a head made with "Create invite link". Open the link and choose a name, a user ID and a password to create your account, then link your PC. Pick one of two tabs for how to link it.
 
-- **"Start with the desktop app":** download the installer for your operating system (installers for other operating systems are beside it), paste the address shown on screen when the app asks for the "BMO server address", then enter the "Pairing code" shown in the app window's title bar and click "Connect".
-- **"Start with the jake command":** copy the one-line install command for Linux and WSL or for Windows, and run it on your PC.
+- **"Start with the desktop app":** download the installer for your operating system (installers for other operating systems are beside it) and open the app. When it asks for the "BMO server address", paste the address shown on screen, then sign in with the new account in the app's window, which links this PC to that account.
+- **"Start with a command":** copy the one-line install command for Linux and WSL or for Windows, and run it on your PC.
 
 Once the PC is linked, your account is ready, and your own BMO, your private room and the agents from the organisation's "Signup setup" are created. Signing in takes you straight into the getting started guide. If the administrator has not made the first supervisor yet, yours follows once they have.
 
-**Only one agent attaches to a PC.** If you open the desktop app on a PC where a jake of the same name is already installed, the app doesn't start its built-in agent and tells you the installed jake is looking after this PC. "Switch to the built-in agent" takes the installed jake down with its own uninstaller and switches to the app's agent. The hub, too, refuses a second install under the same name.
+**A jake that is already installed.** On a PC where a jake is installed on its own, the desktop app's built-in agent runs beside it by default. With "Use the installed connection program" turned on under "Desktop" in "Settings", the installed one serves the PC and the built-in agent stays off. The app never stops or removes an installed jake, and the hub refuses a second install under a name already held.
 
 ## The All-in-One desktop app
 
@@ -135,7 +135,7 @@ If you already have a BMO server, use the **BMO Remote Controller** app instead.
 ### Desktop app updates
 
 - **Official builds come from GitHub releases.** The download page and the app's updates both read the [jake repository's releases](https://github.com/ahas/jake/releases), and an update is installed only if its signature checks out against the public key built into the app.
-- **They install quietly.** The app checks for a new version at startup and every six hours, downloads it in the background, and installs it with no window or prompt when you quit the app or when the app is idle. The tray menu of the restarted app shows "Updated · v(version)". If the install fails, the app restarts on its original version and tries again at the next check.
+- **They install quietly.** The app checks for a new version at startup, when you change the channel and when the hub announces one, and otherwise every five minutes (every six hours while its built-in agent is attached to the console). It downloads it in the background, and installs it with no window or prompt when you quit the app or when the app is idle. The tray menu of the restarted app shows "Updated · v(version)". If the install fails, the app restarts on its original version and tries again at the next check.
 - **Channel:** under "Desktop" in "Settings", choose the "Update channel" among "Stable (default)", "Preview" and "Nightly". Stable takes stable releases only; Preview also takes alphas, betas and release candidates; Nightly takes every build, the one made every day included. Preview and Nightly may not work properly. Switching to a channel that takes less never moves you down to a version lower than the one already installed: it stays until that channel publishes a higher one.
 - On Linux, the AppImage replaces itself; an app installed from the deb package is updated by hand through the package manager or the download page.
 

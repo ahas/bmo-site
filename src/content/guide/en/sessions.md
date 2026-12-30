@@ -13,7 +13,7 @@ How sessions are divided differs from agent to agent.
 
 - **Your BMO:** uses one session across every room. What you said in your private room and what you said in a group room are part of one flow.
 - **Supervisors that keep a session per room:** keep a separate session for each room.
-- **Role agents:** agents that take on work keep separate sessions per role, working path, provider and model. On the agency screen, you can choose for each role agent whether its "Session" is kept ("Keep") or opened fresh each time ("New").
+- **Role agents:** agents that take on work keep separate sessions per role, working path, provider and model. The "Session" tab of an agent's settings chooses "Keep using" (the default) or "New every time". Roles are set on the "Platform" screen under "All", in "Agent policies", and your own agents under "Me" in "Agents".
 
 ## It carries on through restarts
 
@@ -42,6 +42,7 @@ Besides the window filling up, a session is replaced when:
 - the provider or model in use changes
 - the session it was continuing can no longer be reopened
 - the owner asks for a fresh start
+- the session has grown long and its cache has cooled
 
 In every case, **nothing changes between a question and its answer.** When a change is due, the current turn is answered to the end in the original session, and the handoff happens once the agent has gone quiet. If new words arrive in a room during the change, that room is told once that BMO will answer when the tidying is done, and the new session answers everything.
 
@@ -58,8 +59,7 @@ From the console you can hand over a supervisor's session or start it afresh you
 **Where to do it**
 
 - **The room's menu:** for each supervisor answering in that room that you may manage, there are "Hand over session" and "Reset session". If there are several, you pick one in a window.
-- **"Me" on the organisation screen's "Agents" tab:** each supervisor of your account (your BMO at the top) has both in its menu. "My agents" under "Settings" leads here.
-- **The agency screen's "Agents" tab:** the platform administrator does it from the menu of any supervisor's line in the deployment.
+- **The "Agents" page under "Me" on the "Platform" screen:** each supervisor of your account (your BMO at the top) has both in its row's menu.
 
 **Who can do it**
 
@@ -82,7 +82,7 @@ For a supervisor that keeps a session per room, the target is that room's sessio
 - **Only one request waits per session.** If a request is already waiting, a new one counts as the same request, and a reset request turns the waiting request into a reset.
 - **The old session isn't deleted.** The old session's record and conversation turns are kept as they were, and the new session starts after the last message received, without sending the earlier conversation again.
 
-When you change and save a supervisor's generation parameters, you are told before saving that "{n} room sessions will start fresh from the next turn."
+When you change and save a supervisor's generation parameters, you are told before saving that "{n} room sessions will start fresh from the next message."
 
 ### The line left in the room
 
@@ -97,7 +97,7 @@ After it comes the reason the requester wrote, or, if there is none, a cause suc
 
 Every supervisor with a brain, BMO included, **sleeps** once a day at a quiet hour. Sleep is one run of the supervisor's own that belongs to no room, and it tidies the memories piled up that day.
 
-- **What it does:** it reads every episode not yet tidied and writes it down as fact, merges memories that say the same thing into one or keeps the more detailed one as a new version, and of memories that contradict each other keeps the newer or better-grounded one. "State", "Follow-up" and "Promise" memories whose end condition has been met are moved to ended. Nothing is deleted.
+- **What it does:** it reads every episode not yet tidied and writes it down as fact, merges memories that say the same thing into one or keeps the more detailed one as a new version, and of memories that contradict each other keeps the newer or better-grounded one. "State", "Follow-up", "Promise" and "Room rule" memories whose end condition has been met are moved to ended. Nothing is deleted.
 - **It says nothing in rooms.** It doesn't touch conversation sessions either.
 - **It sleeps only when there is something to sleep on.** If there are neither episodes to tidy nor newly written memories since the last sleep, that day counts as slept. If the GPU cards are busy with other work it waits for the next hour, and a failed sleep is tried again an hour later.
 - **Record:** what it learned, merged and ended is left in the brain as a one-line "Sleep" summary.
@@ -110,18 +110,18 @@ When sleep ends, one record-only system line is left in the private room of that
 
 ### Sleep settings
 
-Open a supervisor's "Settings" on the agency screen's "Agents" tab, and under "Sleep" turn "Sleep every night" on or off and pick the "Sleep hour" (0–23, with the default marked). Below it you see "Last slept: the night of (date)" or "It has not slept yet." If nothing is set, every supervisor with a brain sleeps at the default hour.
+Open a supervisor's settings from its row on the "Agents" page under "Me", and under "Sleep" turn "Sleep every night" on or off and pick the "Sleep hour" (0–23, with the default marked). Below it you see "Last slept: the night of (date)" or "It has not slept yet." If nothing is set, every supervisor with a brain sleeps at the default hour.
 
 ## Rest
 
 When all of the platform's own Claude sign-ins hit their usage limits, or a provider has an outage, the whole deployment goes into **rest**.
 
 - **Agents that rest:** only supervisors and role agents running on the platform's supply rest. Agents running on other supply, such as your own Claude sign-in or key, keep answering.
-- **What rooms are told:** when rest begins, a line in the room says until when, such as "(BMO's name) used way too much brainpower today... going to rest a bit until 15:00." If the end isn't known, it says "going to rest a bit and be back soon."
+- **What rooms are told:** an agent that falls silent says so in each platform administrator's private room: "The usage limit was reached. Answers pause until {until}." If the end isn't known, it says "The usage limit was reached. Answers pause for a while." Other rooms left unanswered are told only where that is turned on.
 - **Words received while resting:** they aren't dropped; they are gathered and answered in order once the rest lifts.
-- **On screen:** resting agents on the agency screen's "Agents" tab are marked "Resting · until 15:00", and a banner reading "Usage limit" or "Provider outage" appears at the top of the tab.
+- **On screen:** resting agents are marked "Resting · until 15:00" where agents' states are shown. A banner reading "Usage limit" or "Provider outage" stands on the "Deploys and notices" page of the "Platform" screen under "All".
 - **Ending the rest:** the platform administrator can end the rest at once with "End rest" on that banner. Confirm "End the rest?" and the platform's sign-ins answer again straight away; if a sign-in is still at its limit, it rests again at the next usage check.
-- **Notifications:** turning off "Rest notices" under "Notifications" in "Platform settings" stops the owner's private room being told when rest starts and ends.
+- **Notifications:** turning off "Rest notices" under "Notice kinds" on the same page stops the owner's private room being told when rest starts and ends.
 
 ## Starting a supervisor over
 
@@ -134,6 +134,6 @@ Far bigger than a session reset is a **reset** that returns a supervisor to its 
 
 ## Good to know
 
-- "Reset" in "My BMO" under "Me" on the organisation screen's "Agents" tab is not a session reset. It clears the name, call names, picture and persona you set and goes back to the company's settings.
+- "Reset" in your BMO's settings (the "Agents" page under "Me") is not a session reset. It clears the name, call names, picture and persona you set and goes back to the company's settings.
 - The platform administrator can open "Session info" from a room's "Room info" to see the session and model of the agent answering in that room, and how full its conversation window is.
 - A service or deployment restarting does not, by itself, change a session.
