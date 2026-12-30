@@ -43,7 +43,7 @@ Under the scope bar, the pages of the place you picked stand on the left, in the
 | "Authentication" | "Require two-step verification" | Organisation, "All" | Administrators, heads |
 | "Credentials" | The "Secret Vault" | "Me", organisation | "Me": yourself; organisation: administrators and heads |
 | "Agent policies" | Supervisors at sign-up, people's agents, instructions and permissions, roles | "Me", organisation, "All" | "Me": everyone; elsewhere administrators and heads |
-| "Use policies" | Supply rules, personal apps, organisation memory write access, secret kinds | Organisation, "All" | Administrators, heads, those in charge |
+| "Use policies" | Supply rules, model availability, personal apps, organisation memory write access, secret kinds | Organisation, "All" | Administrators, heads, those in charge |
 | "Deploys and notices" | How often deploys go live, and notices. See the “Administration” chapter | "All" | Administrators |
 
 ## The "Users" page and permissions
@@ -94,7 +94,7 @@ Memories about a person hold only what the organisation may know, such as their 
 
 On "Artifact storage", choose where the organisation's people's documents are kept. If nothing is set, the "Storage location" is "This server"; you can also choose a SharePoint document library. A new location applies to documents kept after the change, and documents already kept stay where they were.
 
-Once a company sets up its IMAP or POP3 incoming servers and SMTP outgoing servers on the "Mail servers" tab of "Mail", the people below only need to add their own address and password on the mail screen. Write the protocol, host, port and security (TLS, STARTTLS, no encryption) with "Add server", and check it with "Test connection". A server an account is using can't be deleted. The outgoing servers under "All" are also the servers the platform's system mail picks from. Where the mail service isn't installed, just one line says so.
+Once a company sets up its IMAP or POP3 incoming servers and SMTP outgoing servers on the "Mail servers" tab of "Mail", the people below only need to add their own address and password on the mail screen. Write the protocol, host, port and security (TLS, STARTTLS, no encryption) with "Add server", and check it with "Test connection". A server an account is using can't be deleted. The outgoing servers under "All" are also the servers the platform's system mail picks from. The "Mail servers" tab and the "Artifact storage" page appear only where the mail and artifact services are installed.
 
 ## The "Authentication" page
 

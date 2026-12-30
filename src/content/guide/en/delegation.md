@@ -67,9 +67,11 @@ There are two **supply sources**, and a run goes down them in this order, stoppi
 
 On the "Use policies" page, under "Supply rules", you set these.
 
-- **"Use of personal supply":** "Use parent setting", "Allowed", "Not allowed" or "Personal supply only". At first both personal and organisation supply can be used, and a link below can only narrow what is allowed above.
+- **"Use of personal supply":** "Use parent setting", "Allowed", "Not allowed" or "Personal supply only". By default this rule allows both, though organisation supply must still be opened for the company, and a link below can only narrow what is allowed above.
 - **"Monthly credit allowance":** how many organisation credits one person may use in a month, "No limit" or "Limit in credits". Once it is reached, organisation supply drops out for that month.
-- **"Model availability":** the providers and models the organisation's people may use.
+- **"Organization supply":** closes organisation supply at the organisation, or opens it again to follow above.
+
+The "Model availability" tab of the same page sets the providers and models the organisation's people may use.
 
 ### Your supply under "Me"
 

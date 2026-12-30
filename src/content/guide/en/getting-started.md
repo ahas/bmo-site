@@ -117,7 +117,7 @@ In a BMO that uses organisations, you join through a link a head made with "Crea
 - **"Start with the desktop app":** download the installer for your operating system (installers for other operating systems are beside it) and open the app. When it asks for the "BMO server address", paste the address shown on screen, then sign in with the new account in the app's window, which links this PC to that account.
 - **"Start with a command":** copy the one-line install command for Linux and WSL or for Windows, and run it on your PC.
 
-Once the PC is linked, your account is ready, and your own BMO, your private room and the agents the organisation gives its people are created. Signing in takes you straight into the getting started guide. If the administrator has not made the first supervisor yet, yours follows once they have.
+Once the PC is linked, your account is ready, and your own BMO, your private room and the agents set under "Agents given to people" are created. Signing in takes you straight into the getting started guide. If the administrator has not made the first supervisor yet, yours follows once they have.
 
 **A jake that is already installed.** On a PC where a jake is installed on its own, the desktop app's built-in agent runs beside it by default. With "Use the installed connection program" turned on under "Desktop" in "Settings", the installed one serves the PC and the built-in agent stays off. The app never stops or removes an installed jake, and the hub refuses a second install under a name already held.
 

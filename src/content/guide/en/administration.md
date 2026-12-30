@@ -19,8 +19,8 @@ Settings for the whole platform are handled page by page on the "Platform" scree
 
 ### The "Models & supply" page
 
-- **"Providers":** each provider agents can use has its remaining usage and a "Use" switch. Turning it off turns that provider off at once and skips it in every order. The last one can't be turned off.
-- **Provider settings:** the settings button shows under "General" the state of the key file ("Key set", "No key"), the workspace and "Provider secrets" (secrets that provider tools pick by name, for example a DeepSeek payment card and sign-in).
+- **"Providers":** a table of the providers agents can use, each with its remaining usage and its "Use" state ("On", "Off").
+- **Provider settings:** the settings button shows under "General" the "Use" switch, the state of the key file ("Key set", "No key"), "Provider secrets" (secrets that provider tools pick by name, for example a DeepSeek payment card and sign-in) and, for a provider that takes one, the "Workspace". Turning a provider off takes effect at once and skips it in every order. The last one can't be turned off.
 - **"Logins and keys":** a table of the logins and keys that no person owns. "Add a login or key" takes an API key for a provider that has none yet, and subscription logins are added only under "Me". A key is written into the platform's secret space and is never shown again. No screen ever shows a token or the contents of a credential.
 - **"Registered models" and "Model files":** register and manage your own model engines.
 - **"Credits":** the "Ledger" of every credit movement, and the "Audit log" that keeps grants and changes of settings.
@@ -75,7 +75,7 @@ Secrets are the one exception. Each person's secret values live in their own spa
 
 | Screen | What it does |
 |---|---|
-| "Brain" | View and correct the memories of agent brains; organisation brains and the global base are read-only |
+| "Brain" | View and correct the memories of agent brains; organisation brains and the platform memory are read-only |
 | "Monitor" | See the GPU nodes' cards and service status on the "Devices", "Nodes", "Services" and "Logs" tabs (`operator` install) |
 | "Cache siren" | Watch prompt cache hits and new tokens live (`operator` install) |
 | "Research" | Research runs and their settings (`team` and up) |
