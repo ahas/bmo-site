@@ -182,7 +182,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       other: "bmo-agency",
     },
     talk: ["Am I free Saturday afternoon?", "Saturday has a dentist visit at two, and after that", "Sorry, make that Sunday.", "Sunday is open all day. Shall I hold the afternoon?"],
-    messengers: { discord: ["Game guild", "Open source club"], trip: "Trip planning", people: ["Mom", "Jamie"], group: ["What time are we eating tomorrow?", "Seven. It's on the family calendar now.", "I'll bring dessert.", "Can someone pick up bread?", "I've added bread to Jamie's list."] },
+    messengers: { discord: ["Game guild", "Open source club"], trip: "Trip planning", people: ["Mom", "Jamie"], group: ["What time are we eating tomorrow?", "Seven. It's on the family calendar now.", "I'll bring dessert.", "Can someone pick up bread?", "I've added bread to the shared family note."] },
     nodes: ["Home server", "Desktop", "Rented server", "Laptop"],
     night: {
       titles: {
@@ -214,7 +214,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       passed: "1 pass · 0 fail",
     },
     limits: {
-      moved: "Moved to the fallback Codex · gpt-5.6: Claude Code is blocked (limit).",
+      moved: "Moved to the next road, Codex · gpt-5.6: Claude Code is blocked (limit).",
       handoff: "Handoff · done: paste fix · left: 1 test",
       started: "Item #1290 · bmo-note · Keep line breaks on paste",
     },
@@ -295,7 +295,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       other: "bmo-agency",
     },
     talk: ["이번 토요일 오후에 시간 있어?", "토요일은 두 시에 치과가 있고, 그다음에는", "아, 일요일로 다시 봐 줘.", "일요일은 종일 비어 있어요. 오후를 잡아 둘까요?"],
-    messengers: { discord: ["게임 길드", "오픈소스 모임"], trip: "여행 준비", people: ["엄마", "지민"], group: ["내일 저녁 몇 시에 먹어?", "일곱 시요. 가족 캘린더에 넣어 뒀어.", "내가 디저트 사 갈게.", "올 때 빵 좀 사 올 사람?", "빵은 지민이 할 일에 적어 뒀어."] },
+    messengers: { discord: ["게임 길드", "오픈소스 모임"], trip: "여행 준비", people: ["엄마", "지민"], group: ["내일 저녁 몇 시에 먹어?", "일곱 시요. 가족 캘린더에 넣어 뒀어요.", "내가 디저트 사 갈게.", "올 때 빵 좀 사 올 사람?", "빵은 가족 공유 노트에 적어 뒀어요."] },
     nodes: ["집 서버", "데스크톱", "빌린 서버", "노트북"],
     night: {
       titles: {
@@ -327,7 +327,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       passed: "1 pass · 0 fail",
     },
     limits: {
-      moved: "폴백 Codex · gpt-5.6로 넘어감: Claude Code가 한도로 막힘",
+      moved: "다음 경로 Codex · gpt-5.6로 넘어감: Claude Code가 한도로 막힘",
       handoff: "인계 메모 · 한 일: 붙여넣기 수정 · 남은 일: 테스트 1개",
       started: "항목 #1290 · bmo-note · 노트 붙여넣기 줄바꿈 유지",
     },
@@ -408,7 +408,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       other: "bmo-agency",
     },
     talk: ["今週の土曜の午後は空いてる？", "土曜は二時に歯医者があって、そのあとは", "あ、日曜で見て。", "日曜は一日空いています。午後を押さえておきますか？"],
-    messengers: { discord: ["ゲームギルド", "オープンソースの会"], trip: "旅行の準備", people: ["母", "ひなた"], group: ["明日の夕飯は何時？", "七時だよ。家族のカレンダーに入れておいた。", "デザートは私が持っていくね。", "帰りにパンを買える人いる？", "パンはひなたのやることに書いておいたよ。"] },
+    messengers: { discord: ["ゲームギルド", "オープンソースの会"], trip: "旅行の準備", people: ["母", "ひなた"], group: ["明日の夕飯は何時？", "七時だよ。家族のカレンダーに入れておいた。", "デザートは私が持っていくね。", "帰りにパンを買える人いる？", "パンは家族の共有ノートに書いておいたよ。"] },
     nodes: ["自宅サーバー", "デスクトップ", "レンタルサーバー", "ノートパソコン"],
     night: {
       titles: {
@@ -440,7 +440,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       passed: "1 pass · 0 fail",
     },
     limits: {
-      moved: "フォールバック Codex · gpt-5.6 に移動: Claude Code が上限で止まっています",
+      moved: "次の経路 Codex · gpt-5.6 に移動: Claude Code が上限で止まっています",
       handoff: "引き継ぎメモ · 済み: 貼り付けの修正 · 残り: テスト 1 件",
       started: "項目 #1290 · bmo-note · 貼り付け時の改行を保つ",
     },
@@ -521,7 +521,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       other: "bmo-agency",
     },
     talk: ["这周六下午有空吗？", "周六两点要看牙医，之后", "啊，改看周日吧。", "周日一整天都空着。要把下午留出来吗？"],
-    messengers: { discord: ["游戏公会", "开源小组"], trip: "旅行准备", people: ["妈妈", "小雨"], group: ["明天晚饭几点开？", "七点。已经记进家庭日历了。", "甜点我来带。", "回来时谁能买点面包？", "面包已经记到小雨的待办里了。"] },
+    messengers: { discord: ["游戏公会", "开源小组"], trip: "旅行准备", people: ["妈妈", "小雨"], group: ["明天晚饭几点开？", "七点。已经记进家庭日历了。", "甜点我来带。", "回来时谁能买点面包？", "面包已经记到家庭共享笔记里了。"] },
     nodes: ["家里的服务器", "台式机", "租用的服务器", "笔记本"],
     night: {
       titles: {
@@ -553,7 +553,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       passed: "1 pass · 0 fail",
     },
     limits: {
-      moved: "转到备用通道 Codex · gpt-5.6：Claude Code 已到上限",
+      moved: "转到下一条路径 Codex · gpt-5.6：Claude Code 已到上限",
       handoff: "交接记录 · 已做：粘贴修复 · 剩下：1 个测试",
       started: "条目 #1290 · bmo-note · 粘贴时保留换行",
     },

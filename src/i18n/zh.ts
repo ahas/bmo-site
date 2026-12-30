@@ -72,10 +72,10 @@ export const zh: Messages = {
     steps: [
       {
         id: "how-ai",
-        title: "AI 用你已经在用的",
+        title: "沿用你在用的 AI",
         body: "Claude Code、Codex、OpenRouter、兼容 OpenAI 和 Anthropic 的地址，以及跑在自己 GPU 上的模型，都在一个团队里干活。某个登录用到上限就换下一个，全部用满后，手头的工作交给你设好的下一个 AI 继续做。",
-        note: "供应商 · 使用上限 · 路线",
-        alt: "控制台的平台页面，显示角色表和 coder-02 的路线；运行日志里 #1290 因上限停下，转到下一条路线 Codex，再从交接备忘接着做。",
+        note: "供应商 · 使用上限 · 路径",
+        alt: "控制台的平台页面，显示智能体表和 coder-02 的路径；运行日志里 #1290 因上限停下，转到下一条路径 Codex，再从交接备忘接着做。",
       },
       {
         id: "how-voice",
@@ -86,15 +86,15 @@ export const zh: Messages = {
       },
       {
         id: "how-messengers",
-        title: "消息应用归到一处",
+        title: "把消息应用归到一处",
         body: "把 Telegram 和 Discord 的聊天室接进来，就和控制台自己的聊天室排在同一个列表里。分散的消息在一处读完，设了主管的聊天室里当场就有回复。",
         note: "Telegram · Discord · 控制台",
         alt: "控制台里聊天室按 Telegram 和 Discord 文件夹分开。家庭聊天室里主管回答几点吃饭、记下要买的东西，同时其他聊天室的未读数在增加。",
       },
       {
         id: "how-computers",
-        title: "手上的电脑全用上",
-        body: "把台式机、服务器和笔记本接成节点，资源一起用。Windows 和 Linux、WSL 的机器通过 Jake 接入，能用 SSH 登录的服务器就走 SSH。代理在接入的机器上执行命令，GPU 节点的显卡用来跑模型。睡眠中的电脑显示为已断开。",
+        title: "手上的电脑一起用起来",
+        body: "把台式机、服务器和笔记本接成节点，资源一起用。Windows 和 Linux、WSL 的机器通过 Jake 接入，能用 SSH 登录的服务器就走 SSH。智能体在接入的机器上执行命令，GPU 节点的显卡用来跑模型。睡眠中的电脑显示为已断开。",
         note: "节点 · Jake · SSH",
         alt: "控制台监控页面的节点标签页：家里的服务器、台式机和租用的服务器连同连接方式和状态排在一起，原本断开的笔记本变成已连接。",
       },

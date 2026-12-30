@@ -168,7 +168,7 @@ const data = JSON.stringify({ first: FIRST, coders: CODERS, start: START, turn: 
 ---
 
 <Canvas label={label} class="hv-3d" attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 4000, 8000, 12000, 16000, 20000, 24000, 28000, 32000, 36000]), "data-hold": "4000", "data-hero": data }}>
-  <Shell locale={locale} on="personal" rooms={rooms} agents={agents} drawer={false} roleCount={line.part({ t: { 0: "1", 5: "2", 7: "1" } })}>
+  <Shell locale={locale} on="personal" rooms={rooms} agents={agents} roleCount={line.part({ t: { 0: "1", 5: "2", 7: "1" } })}>
     <Fragment slot="page">
       <RoomPage
         locale={locale}

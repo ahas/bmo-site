@@ -90,7 +90,7 @@ const todo = todoParts(line, [
                 </td>
                 <td>{node.kind}</td>
                 <td>
-                  <span {...(node.live ? laptop.attrs : { class: "node-state", "data-st": "connected" })}>
+                  <span {...(node.live ? laptop.attrs : { class: "node-state", "data-st": "connected" })} data-ownership={node.live ? "personal" : undefined}>
                     <span class="s-connected">{m.states.connected}</span>
                     <span class="s-disconnected">{m.states.disconnected}</span>
                   </span>

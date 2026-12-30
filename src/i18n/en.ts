@@ -78,10 +78,10 @@ export const en = {
     steps: [
       {
         id: "how-ai",
-        title: "The AI you already use",
+        title: "Keep the AI you use",
         body: "Claude Code, Codex, OpenRouter, OpenAI and Anthropic compatible addresses and models on your own GPU work in one team. When one login reaches its limit the next one takes over, and when all are full the job goes on with the next AI you set.",
         note: "Providers · usage limits · roads",
-        alt: "The console's platform screen with the roles table and coder-02's roads, and a run log where #1290 is stopped by a limit, moves to the next road, Codex, and goes on from a handoff note.",
+        alt: "The console's platform screen with the agents table and coder-02's roads, and a run log where #1290 is stopped by a limit, moves to the next road, Codex, and goes on from a handoff note.",
       },
       {
         id: "how-voice",
@@ -92,14 +92,14 @@ export const en = {
       },
       {
         id: "how-messengers",
-        title: "Your messengers in one place",
+        title: "Bring your messengers together",
         body: "Connect your Telegram and Discord rooms and they stand in one list with the console's own. Read what was scattered in one place, and in a room with a supervisor, get the answer right there.",
         note: "Telegram · Discord · console",
         alt: "The console with rooms filed under Telegram and Discord folders. In the family room the supervisor answers about dinner and notes the shopping while other rooms gather unread messages.",
       },
       {
         id: "how-computers",
-        title: "Every computer you have",
+        title: "Put your computers to use",
         body: "Join desktops, servers and laptops as nodes and put all of their resources to use. Windows and Linux or WSL machines join through Jake, and servers you reach by SSH join over SSH. Agents run commands on the joined machines, and a GPU node's card runs models. A sleeping PC shows as disconnected.",
         note: "Nodes · Jake · SSH",
         alt: "The nodes tab of the console's monitor: the home server, a desktop and a rented server with how each is connected and its state, and a disconnected laptop turning connected.",

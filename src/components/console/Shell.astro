@@ -51,8 +51,6 @@ interface Props {
   agents: AgentEntry[];
   /** Whether the sidebar is read from its end, scrolled down to its rooms and agents. */
   end?: boolean;
-  /** Whether the side panel stands open as a drawer where the canvas is too narrow for it to stand as a pane. */
-  drawer?: boolean;
   /** Whether the sidebar stands open as a drawer where the canvas is too narrow for it to stand beside the page. */
   menu?: boolean;
   /** Whether the screen stands with no side panel at all. */
@@ -61,7 +59,7 @@ interface Props {
   roleCount?: { attrs: Record<string, string>; text: string };
 }
 
-const { locale, on, rooms, agents, end = false, drawer = false, menu = false, noPanel = false, roleCount } = Astro.props;
+const { locale, on, rooms, agents, end = false, menu = false, noPanel = false, roleCount } = Astro.props;
 const words = CONSOLE[locale];
 const ui = words.ui;
 const collate = new Intl.Collator("en");
@@ -102,7 +100,7 @@ const running = String(runs.filter((run) => run.busy["data-st"] === "on").length
 const fills = (fill: RoomEntry["fill"]) => `--av: var(--ui-avatar-${fill})`;
 ---
 
-<div class:list={["sh", drawer && "drawer", menu && "menu"]}>
+<div class:list={["sh", menu && "menu"]}>
   <aside class="sb">
     <div class="sb-head"><Logo size={20} /> <span>BMO</span><Sym name="tune" /><Sym name="left-panel-close" /></div>
     <div class:list={["sb-body", end && "at-end"]}>
