@@ -16,6 +16,35 @@ export interface ConsoleWords {
     appScreens: Record<"project" | "drive" | "theater" | "mail" | "calendar" | "note", string>;
     side: Record<"notices" | "todo" | "artifacts", string>;
     talk: { states: Record<"listening" | "thinking" | "speaking", string>; times: Record<"quiet" | "hearing" | "thinking" | "voice" | "play" | "total", string> };
+    pipeline: {
+      title: string;
+      tabs: Record<"pipelines" | "checks", string>;
+      kinds: Record<"work" | "instruction" | "tool" | "review" | "check" | "join", string>;
+      ports: Record<"pass" | "fail" | "sendBack", string>;
+      wireMax: string;
+      version: string;
+      latest: string;
+      defaultBadge: string;
+      sharedBadge: string;
+      addNode: string;
+    };
+    research: {
+      tabs: Record<"queue" | "topics" | "sources" | "presets" | "settings", string>;
+      editTitle: string;
+      basic: string;
+      structure: string;
+      mindMap: string;
+      addNode: string;
+      subject: string;
+      optional: string;
+      linkLabel: string;
+      optionalHint: string;
+      remove: string;
+      cancel: string;
+      save: string;
+    };
+    drive: Record<"space" | "usage" | "bookmarks" | "shared" | "name" | "modified" | "size" | "details" | "chosen", string>;
+    theater: { season: string };
     monitor: {
       title: string;
       tabs: Record<"devices" | "nodes" | "services" | "logs", string>;
@@ -47,16 +76,10 @@ export interface ConsoleWords {
     log: Record<"start" | "text" | "tool" | "context" | "note" | "end", string> & { uptime: string; running: string; done: string };
     agents: {
       columns: Record<"agent" | "role" | "state" | "road" | "enabled", string>;
-      roleColumns: Record<"role" | "line" | "bundles" | "skills" | "prompt" | "agents", string>;
-      bundles: { read: string; sites: string };
       on: string;
       roads: string;
       roadsHint: string;
       roadAdd: string;
-      promptSet: string;
-      byDefault: string;
-      none: string;
-      running: string;
     };
     usage: { session: string; weekly: string };
     brain: {
@@ -97,6 +120,10 @@ export interface ConsoleWords {
   messengers: { discord: [string, string]; trip: string; people: [string, string]; group: string[] };
   /** The names of the computers joined as nodes: this machine, a desktop, a server and a laptop. */
   nodes: string[];
+  pipelineNodes: string[];
+  researchMap: { nodes: string[]; link: string };
+  drive: { folder: string; other: string; names: string[] };
+  theater: { title: string; episodes: string[] };
   /** The work items the drawn screens' TODO panels and run logs name. */
   night: {
     titles: Record<number, string>;
@@ -106,7 +133,6 @@ export interface ConsoleWords {
     stored: string;
     reading: string;
     others: { type: "fact" | "situation" | "check" | "promise"; text: string; layer: string; importance: number; from: string }[];
-    start: string;
     passed: string;
   };
   /** Subscriptions used to the end, then a fallback for one job. */
@@ -116,11 +142,9 @@ export interface ConsoleWords {
     started: string;
   };
   /** The run log of the screens section's job: what a coder did for #1290, call by call. */
-  job: { describe: string[]; commit: string; text: string };
+  job: { describe: string[] };
   /** The org screen beside what's new: the team chosen and its apps, each switched on or off. */
   org: { team: string };
-  /** The research document in the archive. */
-  artifact: { kind: string; title: string; lead: string; contents: string[]; head: string[]; rows: string[][]; body: string };
   /** The small live parts of the feature cards. */
   fragments: { code: string; older: string; gpu: Record<"llm" | "brain" | "voice" | "eye", string> };
 }
@@ -135,6 +159,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       appScreens: { project: "Projects", drive: "Drive", theater: "Theater", mail: "Mail", calendar: "Calendar", note: "Notes" },
       side: { notices: "Notices", todo: "TODO", artifacts: "Artifacts" },
       talk: { states: { listening: "Listening", thinking: "Thinking", speaking: "Speaking" }, times: { quiet: "Silence {seconds}s", hearing: "Transcribe {seconds}s", thinking: "Thinking {seconds}s", voice: "Voice {seconds}s", play: "Playback {seconds}s", total: "Total {seconds}s" } },
+      pipeline: { title: "Pipelines", tabs: { pipelines: "Pipelines", checks: "Checks" }, kinds: { work: "Agent", instruction: "Instruction", tool: "Tool call", review: "Supervisor review", check: "Check", join: "Join" }, ports: { pass: "Pass", fail: "Fail", sendBack: "Send back" }, wireMax: "{when} · up to {max}", version: "Version {version}", latest: "Version {version} (latest)", defaultBadge: "Default", sharedBadge: "Shared", addNode: "Add node" },
+      research: { tabs: { queue: "Queue", topics: "Topics", sources: "Sources", presets: "Presets", settings: "Settings" }, editTitle: "Edit preset {name}", basic: "Basics", structure: "Structure", mindMap: "Mind map", addNode: "Add node", subject: "Subject", optional: "Optional node", linkLabel: "Relation", optionalHint: "Optional", remove: "Delete", cancel: "Cancel", save: "Save" },
+      drive: { space: "BMO drive", usage: "{used} of {quota}", bookmarks: "Bookmarks", shared: "Shared with me", name: "Name", modified: "Date modified", size: "Size", details: "Details", chosen: "{n} items · {name} selected" },
+      theater: { season: "Season 1" },
       monitor: { title: "Monitor", tabs: { devices: "Devices", nodes: "Nodes", services: "Services", logs: "Logs" }, columns: { node: "Node", kind: "Connection", state: "State", ownership: "Ownership", account: "Owner account" }, kinds: { local: "Local", hub: "Jake", ssh: "SSH" }, states: { connected: "Connected", disconnected: "Disconnected" }, ownership: { all: "All", shared: "Shared", personal: "Personal" } },
       platform: { me: "Me", all: "All", groups: { organization: "Organization", agents: "Agents", services: "Services", policies: "Policies" }, pages: { catalogue: "Positions & types", invites: "Invites", operations: "Deploys and notices", chart: "Org chart", people: "Users", agents: "Agents", repositories: "Repositories", memory: "Organization memory", supply: "Models & supply", apps: "Apps, tools & skills", storage: "Artifact storage", mail: "Mail", security: "Authentication", credentials: "Credentials", agentPolicies: "Agent policies", usePolicies: "Use policies" }, tabs: { agents: "Agents", instructions: "Instructions", rest: "Automatic rest hours", supervisors: "Supervisors", declarations: "People's agents", rules: "Instructions and permissions", roles: "Roles", research: "Research supervisor", reviewer: "Memory review", base: "Base prompts" } },
       apps: { on: "On", off: "Off", followAbove: "Use parent setting", followsOn: "Use parent setting · On", own: "Set here", decided: "Set by the organization" },
@@ -145,7 +173,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       todo: { title: "TODO", search: "Search", all: "All", states: { pending: "Approval", waiting: "Pending", running: "In progress", deploy: "Awaiting deploy", deploying: "Deploying", held: "On hold", merged: "Merged", dropped: "Discarded", done: "Done" }, empty: { pending: "No requests to approve", waiting: "No waiting items", running: "No items in progress", deploying: "No items being deployed", held: "No items on hold", merged: "No merged items", dropped: "No discarded items", done: "No completed items" } },
       deploy: { running: "Deploying", build: "Build" },
       log: { start: "Start", text: "Text", tool: "Tool call", context: "Context", note: "Note", end: "End", uptime: "Uptime {time}", running: "Running {time}", done: "Done" },
-      agents: { columns: { agent: "Agent", role: "Role", state: "Status", road: "Provider · model", enabled: "Use" }, roleColumns: { role: "Role", line: "Run line", bundles: "Feature bundles", skills: "Skills", prompt: "Role prompt", agents: "Agents" }, bundles: { read: "Read the web", sites: "Site tools" }, on: "On", roads: "Roads", roadsHint: "Runs go out on the first road from the top that can answer.", roadAdd: "Add road", promptSet: "Set", byDefault: "(default)", none: "No skills", running: "{busy}/{total} running" },
+      agents: { columns: { agent: "Agent", role: "Role", state: "Status", road: "Provider · model", enabled: "Use" }, on: "On", roads: "Roads", roadsHint: "Runs go out on the first road from the top that can answer.", roadAdd: "Add road" },
       usage: { session: "Session", weekly: "Weekly" },
       brain: {
         title: "Brain",
@@ -184,6 +212,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     talk: ["Am I free Saturday afternoon?", "Saturday has a dentist visit at two, and after that", "Sorry, make that Sunday.", "Sunday is open all day. Shall I hold the afternoon?"],
     messengers: { discord: ["Game guild", "Open source club"], trip: "Trip planning", people: ["Mom", "Jamie"], group: ["What time are we eating tomorrow?", "Seven. It's on the family calendar now.", "I'll bring dessert.", "Can someone pick up bread?", "I've added bread to the shared family note."] },
     nodes: ["Home server", "Desktop", "Rented server", "Laptop"],
+    pipelineNodes: ["Plan", "Build", "Check", "Review"],
+    researchMap: { nodes: ["What changed", "How to upgrade", "Known issues", "Who is affected", "Numbers"], link: "leads to" },
+    drive: { folder: "Family trip", other: "Recipes", names: ["Photos", "seaside.jpg", "boat ride.mp4", "tickets.pdf", "packing list.csv", "plans.txt"] },
+    theater: { title: "Garden diary", episodes: ["Sowing day", "First sprouts", "Rain week", "Harvest"] },
     night: {
       titles: {
         1301: "Keep line breaks on paste",
@@ -210,7 +242,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { type: "promise", text: "Remind Alex 30 minutes before the dentist.", layer: "people", importance: 8, from: "2026-11-20" },
         { type: "fact", text: "Alex goes running at 7 in the morning.", layer: "people", importance: 6, from: "2026-10-21" },
       ],
-      start: "Item #1290 · bmo-note · Keep line breaks on paste",
       passed: "1 pass · 0 fail",
     },
     limits: {
@@ -220,23 +251,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     },
     job: {
       describe: ["Keep a pasted block's line breaks", "Run the new browser test", "Run the checks the change reaches"],
-      commit: "Commit the change",
-      text: "Every check passes. The commit goes onto main for the next deploy.",
     },
     org: { team: "App team" },
-    artifact: {
-      kind: "Research",
-      title: "Small embedding models, compared",
-      lead: "Three embedding models under a billion parameters, measured on a week of memories the search missed.",
-      contents: ["Summary", "Method", "Recommendation"],
-      head: ["Model", "Size", "Recall@10", "Latency (p50)"],
-      rows: [
-        ["Model A", "0.6B", "0.82", "18 ms"],
-        ["Model B", "0.35B", "0.77", "9 ms"],
-        ["Model C", "0.6B", "0.80", "21 ms"],
-      ],
-      body: "Model A found the most missed memories; model B finds a little less and is the fastest. All three run on one ordinary graphics card beside the chat engine.",
-    },
     fragments: { code: "Run the tests the change reaches", older: "When asked to fix a bug, fix it right away in the room.", gpu: { llm: "Text", brain: "Brain", voice: "Voice", eye: "Vision" } },
   },
   ko: {
@@ -248,6 +264,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       appScreens: { project: "프로젝트", drive: "드라이브", theater: "극장", mail: "메일", calendar: "캘린더", note: "노트" },
       side: { notices: "알림", todo: "TODO", artifacts: "아티팩트" },
       talk: { states: { listening: "듣는 중", thinking: "생각하는 중", speaking: "말하는 중" }, times: { quiet: "침묵 {seconds}초", hearing: "글자 변환 {seconds}초", thinking: "생각 {seconds}초", voice: "목소리 {seconds}초", play: "재생 {seconds}초", total: "합계 {seconds}초" } },
+      pipeline: { title: "파이프라인", tabs: { pipelines: "파이프라인", checks: "확인" }, kinds: { work: "에이전트", instruction: "지시", tool: "툴 호출", review: "감독관 검토", check: "검사", join: "합류" }, ports: { pass: "통과", fail: "실패", sendBack: "되돌리기" }, wireMax: "{when} · 최대 {max}회", version: "버전 {version}", latest: "버전 {version} (최신)", defaultBadge: "기본", sharedBadge: "공용", addNode: "노드 추가" },
+      research: { tabs: { queue: "대기열", topics: "토픽", sources: "출처", presets: "프리셋", settings: "설정" }, editTitle: "{name} 프리셋 편집", basic: "기본", structure: "구조", mindMap: "마인드맵", addNode: "노드 추가", subject: "조사 대상", optional: "선택 노드", linkLabel: "관계", optionalHint: "선택", remove: "삭제", cancel: "취소", save: "저장" },
+      drive: { space: "BMO 드라이브", usage: "{quota} 중 {used}", bookmarks: "북마크", shared: "공유받은 항목", name: "이름", modified: "수정한 날짜", size: "크기", details: "자세히", chosen: "{n}개 항목 · {name} 선택" },
+      theater: { season: "시즌 1" },
       monitor: { title: "모니터", tabs: { devices: "기기", nodes: "노드", services: "서비스", logs: "로그" }, columns: { node: "노드", kind: "연결 방식", state: "상태", ownership: "소유", account: "소유 계정" }, kinds: { local: "로컬", hub: "Jake", ssh: "SSH" }, states: { connected: "연결됨", disconnected: "연결 끊김" }, ownership: { all: "전체", shared: "공용", personal: "개인" } },
       platform: { me: "나", all: "전체", groups: { organization: "조직", agents: "에이전트", services: "서비스", policies: "정책" }, pages: { catalogue: "직책·종류", invites: "초대", operations: "배포·알림", chart: "조직도", people: "사용자", agents: "에이전트", repositories: "저장소", memory: "조직 기억", supply: "모델·공급", apps: "앱·도구·스킬", storage: "아티팩트 저장", mail: "메일", security: "인증", credentials: "자격 증명", agentPolicies: "에이전트 정책", usePolicies: "사용 정책" }, tabs: { agents: "에이전트", instructions: "지침", rest: "자동 휴식 시간", supervisors: "감독관", declarations: "구성원 에이전트", rules: "지침·권한", roles: "역할", research: "리서치 감독관", reviewer: "기억 검수", base: "기본 프롬프트" } },
       apps: { on: "켬", off: "끔", followAbove: "상위 조직 설정 사용", followsOn: "상위 조직 설정 사용 · 켬", own: "개별 설정", decided: "조직에서 관리" },
@@ -258,7 +278,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       todo: { title: "TODO", search: "검색", all: "전체", states: { pending: "결재", waiting: "대기", running: "진행 중", deploy: "배포 대기", deploying: "배포 중", held: "보류", merged: "병합됨", dropped: "폐기", done: "완료" }, empty: { pending: "결재할 요청 없음", waiting: "대기 중인 항목 없음", running: "진행 중인 항목 없음", deploying: "배포 중인 항목 없음", held: "보류한 항목 없음", merged: "병합된 항목 없음", dropped: "폐기한 항목 없음", done: "완료된 항목 없음" } },
       deploy: { running: "배포 중", build: "빌드" },
       log: { start: "시작", text: "텍스트", tool: "툴 호출", context: "컨텍스트", note: "메모", end: "끝", uptime: "업타임 {time}", running: "실행 중 {time}", done: "완료" },
-      agents: { columns: { agent: "에이전트", role: "역할", state: "상태", road: "공급자 · 모델", enabled: "사용" }, roleColumns: { role: "역할", line: "실행 라인", bundles: "기능 묶음", skills: "스킬", prompt: "역할 프롬프트", agents: "에이전트" }, bundles: { read: "웹 읽기", sites: "사이트 도구" }, on: "켬", roads: "경로", roadsHint: "위에서부터 사용할 수 있는 첫 번째 경로로 실행합니다.", roadAdd: "경로 추가", promptSet: "있음", byDefault: "(기본값)", none: "스킬 없음", running: "{busy}/{total} 실행" },
+      agents: { columns: { agent: "에이전트", role: "역할", state: "상태", road: "공급자 · 모델", enabled: "사용" }, on: "켬", roads: "경로", roadsHint: "위에서부터 사용할 수 있는 첫 번째 경로로 실행합니다.", roadAdd: "경로 추가" },
       usage: { session: "세션", weekly: "주간" },
       brain: {
         title: "브레인",
@@ -297,6 +317,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     talk: ["이번 토요일 오후에 시간 있어?", "토요일은 두 시에 치과가 있고, 그다음에는", "아, 일요일로 다시 봐 줘.", "일요일은 종일 비어 있어요. 오후를 잡아 둘까요?"],
     messengers: { discord: ["게임 길드", "오픈소스 모임"], trip: "여행 준비", people: ["엄마", "지민"], group: ["내일 저녁 몇 시에 먹어?", "일곱 시요. 가족 캘린더에 넣어 뒀어요.", "내가 디저트 사 갈게.", "올 때 빵 좀 사 올 사람?", "빵은 가족 공유 노트에 적어 뒀어요."] },
     nodes: ["집 서버", "데스크톱", "빌린 서버", "노트북"],
+    pipelineNodes: ["계획", "구현", "검사", "검토"],
+    researchMap: { nodes: ["바뀐 점", "올리는 방법", "알려진 문제", "영향 받는 사람", "수치"], link: "이어짐" },
+    drive: { folder: "가족 여행", other: "요리법", names: ["사진", "바닷가.jpg", "뱃놀이.mp4", "승차권.pdf", "짐 목록.csv", "일정.txt"] },
+    theater: { title: "텃밭 일기", episodes: ["씨 뿌리는 날", "첫 새싹", "장마 주간", "수확"] },
     night: {
       titles: {
         1301: "노트 붙여넣기 줄바꿈 유지",
@@ -323,7 +347,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { type: "promise", text: "치과 가기 30분 전에 Alex에게 한 번 더 알려 준다.", layer: "people", importance: 8, from: "2026-11-20" },
         { type: "fact", text: "Alex는 아침 7시에 달리기를 한다.", layer: "people", importance: 6, from: "2026-10-21" },
       ],
-      start: "항목 #1290 · bmo-note · 노트 붙여넣기 줄바꿈 유지",
       passed: "1 pass · 0 fail",
     },
     limits: {
@@ -333,23 +356,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     },
     job: {
       describe: ["붙여넣은 블록의 줄바꿈 유지", "새 브라우저 테스트 실행", "바뀐 곳이 닿는 검사 실행"],
-      commit: "변경 커밋",
-      text: "검사를 모두 통과했어요. 커밋은 다음 배포를 위해 main에 올라가요.",
     },
     org: { team: "앱개발팀" },
-    artifact: {
-      kind: "리서치",
-      title: "작은 임베딩 모델 비교",
-      lead: "10억 파라미터 이하의 임베딩 모델 세 개를, 한 주 동안 놓친 기억 찾기 사례로 측정했습니다.",
-      contents: ["요약", "방법", "권장"],
-      head: ["모델", "크기", "Recall@10", "지연 (p50)"],
-      rows: [
-        ["모델 A", "0.6B", "0.82", "18 ms"],
-        ["모델 B", "0.35B", "0.77", "9 ms"],
-        ["모델 C", "0.6B", "0.80", "21 ms"],
-      ],
-      body: "모델 A가 놓친 기억을 가장 많이 찾았고, 모델 B는 조금 덜 찾는 대신 가장 빠릅니다. 세 모델 모두 채팅 엔진 옆에서 일반 그래픽 카드 한 장으로 돌아갑니다.",
-    },
     fragments: { code: "바뀐 곳이 닿는 테스트 실행", older: "버그를 고쳐 달라는 말을 들으면 대화방에서 바로 고친다.", gpu: { llm: "텍스트", brain: "브레인", voice: "음성", eye: "비전" } },
   },
   ja: {
@@ -361,6 +369,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       appScreens: { project: "Projects", drive: "ファイル", theater: "シアター", mail: "メール", calendar: "カレンダー", note: "ノート" },
       side: { notices: "通知", todo: "TODO", artifacts: "アーティファクト" },
       talk: { states: { listening: "聞き取り中", thinking: "考え中", speaking: "発話中" }, times: { quiet: "無音 {seconds}秒", hearing: "文字起こし {seconds}秒", thinking: "思考 {seconds}秒", voice: "音声 {seconds}秒", play: "再生 {seconds}秒", total: "合計 {seconds}秒" } },
+      pipeline: { title: "パイプライン", tabs: { pipelines: "パイプライン", checks: "チェック" }, kinds: { work: "エージェント", instruction: "指示", tool: "ツール呼び出し", review: "スーパーバイザーのレビュー", check: "チェック", join: "合流" }, ports: { pass: "合格", fail: "不合格", sendBack: "差し戻し" }, wireMax: "{when} · 最大 {max} 回", version: "バージョン {version}", latest: "バージョン {version}(最新)", defaultBadge: "既定", sharedBadge: "共用", addNode: "ノードを追加" },
+      research: { tabs: { queue: "キュー", topics: "トピック", sources: "出典", presets: "プリセット", settings: "設定" }, editTitle: "プリセット {name} を編集", basic: "基本", structure: "構成", mindMap: "マインドマップ", addNode: "ノードを追加", subject: "調査対象", optional: "任意ノード", linkLabel: "関係", optionalHint: "任意", remove: "削除", cancel: "キャンセル", save: "保存" },
+      drive: { space: "BMO ドライブ", usage: "{quota} 中 {used}", bookmarks: "ブックマーク", shared: "共有アイテム", name: "名前", modified: "更新日時", size: "サイズ", details: "詳細", chosen: "{n} 個の項目 · {name} を選択" },
+      theater: { season: "シーズン1" },
       monitor: { title: "モニター", tabs: { devices: "デバイス", nodes: "ノード", services: "サービス", logs: "ログ" }, columns: { node: "ノード", kind: "接続方式", state: "状態", ownership: "所有", account: "所有アカウント" }, kinds: { local: "ローカル", hub: "Jake", ssh: "SSH" }, states: { connected: "接続済み", disconnected: "切断" }, ownership: { all: "すべて", shared: "共用", personal: "個人" } },
       platform: { me: "自分", all: "全体", groups: { organization: "組織", agents: "エージェント", services: "サービス", policies: "ポリシー" }, pages: { catalogue: "役職・種類", invites: "招待", operations: "デプロイ・通知", chart: "組織図", people: "ユーザー", agents: "エージェント", repositories: "リポジトリ", memory: "組織の記憶", supply: "モデル・供給", apps: "アプリ・ツール・スキル", storage: "アーティファクトの保存", mail: "メール", security: "認証", credentials: "認証情報", agentPolicies: "エージェントポリシー", usePolicies: "利用ポリシー" }, tabs: { agents: "エージェント", instructions: "指示", rest: "自動休憩時間", supervisors: "監督者", declarations: "メンバーのエージェント", rules: "指示・権限", roles: "ロール", research: "リサーチスーパーバイザー", reviewer: "記憶レビュー", base: "ベースプロンプト" } },
       apps: { on: "オン", off: "オフ", followAbove: "上位組織の設定を使用", followsOn: "上位組織の設定を使用 · オン", own: "個別に設定", decided: "組織が設定" },
@@ -371,7 +383,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       todo: { title: "TODO", search: "検索", all: "すべて", states: { pending: "承認", waiting: "待機", running: "進行中", deploy: "デプロイ待ち", deploying: "デプロイ中", held: "保留", merged: "統合済み", dropped: "破棄済み", done: "完了" }, empty: { pending: "承認待ちの依頼なし", waiting: "待機中の項目なし", running: "進行中の項目なし", deploying: "デプロイ中の項目なし", held: "保留した項目なし", merged: "統合された項目なし", dropped: "破棄された項目なし", done: "完了した項目なし" } },
       deploy: { running: "デプロイ中", build: "ビルド" },
       log: { start: "開始", text: "テキスト", tool: "ツール呼び出し", context: "コンテキスト", note: "メモ", end: "終了", uptime: "稼働時間 {time}", running: "実行中 {time}", done: "完了" },
-      agents: { columns: { agent: "エージェント", role: "ロール", state: "状態", road: "プロバイダー · モデル", enabled: "使用" }, roleColumns: { role: "ロール", line: "実行ライン", bundles: "機能バンドル", skills: "スキル", prompt: "ロールプロンプト", agents: "エージェント" }, bundles: { read: "Web の読み取り", sites: "サイトツール" }, on: "オン", roads: "経路", roadsHint: "上から順に、使える最初の経路で実行します。", roadAdd: "経路を追加", promptSet: "あり", byDefault: "（デフォルト）", none: "スキルなし", running: "{busy}/{total} 実行" },
+      agents: { columns: { agent: "エージェント", role: "ロール", state: "状態", road: "プロバイダー · モデル", enabled: "使用" }, on: "オン", roads: "経路", roadsHint: "上から順に、使える最初の経路で実行します。", roadAdd: "経路を追加" },
       usage: { session: "セッション", weekly: "週間" },
       brain: {
         title: "ブレイン",
@@ -410,6 +422,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     talk: ["今週の土曜の午後は空いてる？", "土曜は二時に歯医者があって、そのあとは", "あ、日曜で見て。", "日曜は一日空いています。午後を押さえておきますか？"],
     messengers: { discord: ["ゲームギルド", "オープンソースの会"], trip: "旅行の準備", people: ["母", "ひなた"], group: ["明日の夕飯は何時？", "七時だよ。家族のカレンダーに入れておいた。", "デザートは私が持っていくね。", "帰りにパンを買える人いる？", "パンは家族の共有ノートに書いておいたよ。"] },
     nodes: ["自宅サーバー", "デスクトップ", "レンタルサーバー", "ノートパソコン"],
+    pipelineNodes: ["計画", "実装", "検査", "レビュー"],
+    researchMap: { nodes: ["変更点", "更新の手順", "既知の問題", "影響を受ける人", "数値"], link: "つながる" },
+    drive: { folder: "家族旅行", other: "レシピ", names: ["写真", "海辺.jpg", "舟遊び.mp4", "切符.pdf", "持ち物.csv", "予定.txt"] },
+    theater: { title: "家庭菜園日記", episodes: ["種まきの日", "最初の芽", "長雨の週", "収穫"] },
     night: {
       titles: {
         1301: "貼り付け時の改行を保つ",
@@ -436,7 +452,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { type: "promise", text: "歯医者の 30 分前に Alex にもう一度知らせる。", layer: "people", importance: 8, from: "2026-11-20" },
         { type: "fact", text: "Alex は朝 7 時にランニングをする。", layer: "people", importance: 6, from: "2026-10-21" },
       ],
-      start: "項目 #1290 · bmo-note · 貼り付け時の改行を保つ",
       passed: "1 pass · 0 fail",
     },
     limits: {
@@ -446,23 +461,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     },
     job: {
       describe: ["貼り付けたブロックの改行を保つ", "新しいブラウザーテストを実行", "変更が届く範囲のチェックを実行"],
-      commit: "変更をコミット",
-      text: "チェックはすべて通りました。コミットは次のデプロイのために main に入ります。",
     },
     org: { team: "アプリ開発チーム" },
-    artifact: {
-      kind: "リサーチ",
-      title: "小さな埋め込みモデルの比較",
-      lead: "10 億パラメーター以下の埋め込みモデル 3 つを、1 週間に取りこぼした記憶の検索例で測定しました。",
-      contents: ["要約", "方法", "推奨"],
-      head: ["モデル", "サイズ", "Recall@10", "レイテンシ (p50)"],
-      rows: [
-        ["モデル A", "0.6B", "0.82", "18 ms"],
-        ["モデル B", "0.35B", "0.77", "9 ms"],
-        ["モデル C", "0.6B", "0.80", "21 ms"],
-      ],
-      body: "モデル A が取りこぼした記憶をいちばん多く見つけ、モデル B は少し劣るかわりにいちばん速いです。3 つとも、チャットエンジンの横で普通のグラフィックカード 1 枚で動きます。",
-    },
     fragments: { code: "変更が届く範囲のテストを実行", older: "バグを直してと言われたら、ルームですぐに直す。", gpu: { llm: "テキスト", brain: "ブレイン", voice: "音声", eye: "ビジョン" } },
   },
   zh: {
@@ -474,6 +474,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       appScreens: { project: "Projects", drive: "文件", theater: "影院", mail: "邮件", calendar: "日历", note: "笔记" },
       side: { notices: "通知", todo: "TODO", artifacts: "工件" },
       talk: { states: { listening: "正在听", thinking: "正在思考", speaking: "正在说" }, times: { quiet: "静音 {seconds}秒", hearing: "转写 {seconds}秒", thinking: "思考 {seconds}秒", voice: "语音 {seconds}秒", play: "播放 {seconds}秒", total: "合计 {seconds}秒" } },
+      pipeline: { title: "流水线", tabs: { pipelines: "流水线", checks: "检查" }, kinds: { work: "智能体", instruction: "指令", tool: "工具调用", review: "监督者审查", check: "检查", join: "汇合" }, ports: { pass: "通过", fail: "未通过", sendBack: "退回" }, wireMax: "{when} · 最多 {max} 次", version: "版本 {version}", latest: "版本 {version}(最新)", defaultBadge: "默认", sharedBadge: "公用", addNode: "添加节点" },
+      research: { tabs: { queue: "队列", topics: "主题", sources: "来源", presets: "预设", settings: "设置" }, editTitle: "编辑预设 {name}", basic: "基本", structure: "结构", mindMap: "思维导图", addNode: "添加节点", subject: "调查对象", optional: "可选节点", linkLabel: "关系", optionalHint: "可选", remove: "删除", cancel: "取消", save: "保存" },
+      drive: { space: "BMO 云盘", usage: "已用 {used}，共 {quota}", bookmarks: "书签", shared: "与我共享", name: "名称", modified: "修改日期", size: "大小", details: "详细信息", chosen: "{n} 个项目 · 已选择 {name}" },
+      theater: { season: "第 1 季" },
       monitor: { title: "监控", tabs: { devices: "设备", nodes: "节点", services: "服务", logs: "日志" }, columns: { node: "节点", kind: "连接方式", state: "状态", ownership: "归属", account: "所属账号" }, kinds: { local: "本地", hub: "Jake", ssh: "SSH" }, states: { connected: "已连接", disconnected: "已断开" }, ownership: { all: "全部", shared: "公用", personal: "个人" } },
       platform: { me: "我", all: "全部", groups: { organization: "组织", agents: "智能体", services: "服务", policies: "策略" }, pages: { catalogue: "职务·类型", invites: "邀请", operations: "部署与通知", chart: "组织架构图", people: "用户", agents: "智能体", repositories: "仓库", memory: "组织记忆", supply: "模型与供给", apps: "应用·工具·技能", storage: "制品存储", mail: "邮件", security: "身份验证", credentials: "凭据", agentPolicies: "代理策略", usePolicies: "使用策略" }, tabs: { agents: "智能体", instructions: "指令", rest: "自动休息时间", supervisors: "监督者", declarations: "成员代理", rules: "指令与权限", roles: "角色", research: "研究主管", reviewer: "记忆审核", base: "基础提示词" } },
       apps: { on: "开启", off: "关闭", followAbove: "使用上级设置", followsOn: "使用上级设置 · 开启", own: "单独设置", decided: "由组织设定" },
@@ -484,7 +488,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       todo: { title: "TODO", search: "搜索", all: "全部", states: { pending: "审批", waiting: "等待", running: "进行中", deploy: "等待部署", deploying: "部署中", held: "暂缓", merged: "已合并", dropped: "已丢弃", done: "完成" }, empty: { pending: "无待审批的请求", waiting: "无等待中的条目", running: "无进行中的条目", deploying: "无部署中的条目", held: "无暂缓条目", merged: "无已合并条目", dropped: "无已丢弃条目", done: "无已完成条目" } },
       deploy: { running: "部署中", build: "构建" },
       log: { start: "开始", text: "文本", tool: "工具调用", context: "上下文", note: "备注", end: "结束", uptime: "运行时长 {time}", running: "运行中 {time}", done: "完成" },
-      agents: { columns: { agent: "智能体", role: "角色", state: "状态", road: "提供商 · 模型", enabled: "使用" }, roleColumns: { role: "角色", line: "运行线路", bundles: "功能包", skills: "技能", prompt: "角色提示词", agents: "智能体" }, bundles: { read: "读取网页", sites: "站点工具" }, on: "开", roads: "路径", roadsHint: "从上往下，使用第一个可用的路径。", roadAdd: "添加路径", promptSet: "有", byDefault: "（默认）", none: "没有技能", running: "{busy}/{total} 运行" },
+      agents: { columns: { agent: "智能体", role: "角色", state: "状态", road: "提供商 · 模型", enabled: "使用" }, on: "开", roads: "路径", roadsHint: "从上往下，使用第一个可用的路径。", roadAdd: "添加路径" },
       usage: { session: "会话", weekly: "每周" },
       brain: {
         title: "大脑",
@@ -523,6 +527,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     talk: ["这周六下午有空吗？", "周六两点要看牙医，之后", "啊，改看周日吧。", "周日一整天都空着。要把下午留出来吗？"],
     messengers: { discord: ["游戏公会", "开源小组"], trip: "旅行准备", people: ["妈妈", "小雨"], group: ["明天晚饭几点开？", "七点。已经记进家庭日历了。", "甜点我来带。", "回来时谁能买点面包？", "面包已经记到家庭共享笔记里了。"] },
     nodes: ["家里的服务器", "台式机", "租用的服务器", "笔记本"],
+    pipelineNodes: ["计划", "实现", "检查", "审查"],
+    researchMap: { nodes: ["改了什么", "升级方法", "已知问题", "受影响的人", "数据"], link: "引出" },
+    drive: { folder: "家庭旅行", other: "菜谱", names: ["照片", "海边.jpg", "划船.mp4", "车票.pdf", "行李清单.csv", "行程.txt"] },
+    theater: { title: "菜园日记", episodes: ["播种那天", "第一棵芽", "梅雨周", "收获"] },
     night: {
       titles: {
         1301: "粘贴时保留换行",
@@ -549,7 +557,6 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         { type: "promise", text: "看牙医前 30 分钟再提醒 Alex 一次。", layer: "people", importance: 8, from: "2026-11-20" },
         { type: "fact", text: "Alex 每天早上 7 点跑步。", layer: "people", importance: 6, from: "2026-10-21" },
       ],
-      start: "条目 #1290 · bmo-note · 粘贴时保留换行",
       passed: "1 pass · 0 fail",
     },
     limits: {
@@ -559,23 +566,8 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     },
     job: {
       describe: ["保留粘贴内容的换行", "运行新的浏览器测试", "运行改动涉及的检查"],
-      commit: "提交改动",
-      text: "检查全部通过。提交进入 main，等下一次部署。",
     },
     org: { team: "应用开发组" },
-    artifact: {
-      kind: "调研",
-      title: "小型嵌入模型对比",
-      lead: "用一周内漏找的记忆，测了三个参数不到十亿的嵌入模型。",
-      contents: ["摘要", "方法", "建议"],
-      head: ["模型", "大小", "Recall@10", "延迟 (p50)"],
-      rows: [
-        ["模型 A", "0.6B", "0.82", "18 ms"],
-        ["模型 B", "0.35B", "0.77", "9 ms"],
-        ["模型 C", "0.6B", "0.80", "21 ms"],
-      ],
-      body: "模型 A 找回的漏掉记忆最多；模型 B 少一点，但最快。三个模型都能和聊天引擎一起跑在一张普通显卡上。",
-    },
     fragments: { code: "运行改动涉及的测试", older: "听到要修 bug，就在聊天室里马上修。", gpu: { llm: "文本", brain: "大脑", voice: "语音", eye: "视觉" } },
   },
 };

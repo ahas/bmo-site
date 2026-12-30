@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@iconify-json/material-icon-theme": "1.2.72",
     "@iconify-json/material-symbols": "1.2.101",
     "@types/bun": "^1.4.5",
     "playwright-core": "1.62.1",

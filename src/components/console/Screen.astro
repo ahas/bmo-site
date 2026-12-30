@@ -1,83 +1,45 @@
 ---
-import Agents from "./Agents.astro";
-import Artifact from "./Artifact.astro";
 import Brain from "./Brain.astro";
 import Canvas from "./Canvas.astro";
-import RunLog from "./RunLog.astro";
+import Drive from "./Drive.astro";
+import Org from "./Org.astro";
+import Pipeline from "./Pipeline.astro";
+import Research from "./Research.astro";
 import Shell from "./Shell.astro";
-import { fill } from "../../i18n";
-import { CONSOLE } from "../../i18n/console";
-import { coderRun, done, sidebarRooms, supervisorAgent } from "../../lib/scene";
+import Theater from "./Theater.astro";
+import { coderRun, sidebarRooms, supervisorAgent } from "../../lib/scene";
 
 import type { Locale } from "../../i18n";
-import type { LogLine } from "./RunLog.astro";
 
-// One of the console's screens in the screens section, drawn by the same component the story's scenes are: the
-// roles of the platform screen, a coder's run log for a job, the brain, and a research document in the archive. The
-// archive stands in its own window, as it opens from the console; the others stand in the shell.
+// One of the console's screens in the screens section, standing in the shell; the organisation screen brings its own.
+
+export type ScreenKind = "pipeline" | "research" | "drive" | "theater" | "memory" | "org";
 
 interface Props {
   locale: Locale;
-  kind: "agents" | "job" | "memory" | "report";
+  kind: ScreenKind;
   label: string;
 }
 
 const { locale, kind, label } = Astro.props;
-const words = CONSOLE[locale];
-const ui = words.ui;
-const rooms = sidebarRooms(locale);
-const agents = [
-  supervisorAgent({ "data-st": "off" }),
-  coderRun("bmo-web", { "data-st": "on" }),
-  coderRun("bmo-drive", { "data-st": "on" }),
-];
-const CHECKOUT = "coder-02@bmo-note ~/bmo-note";
-const ok = { "data-st": "ok" };
-const lines: LogLine[] = [
-  { kind: "start", time: "14:02", body: words.lesson.start },
-  { kind: "tool", time: "14:11", call: { describe: words.job.describe[0]!, tool: "Edit", output: ["client/app/editor/paste.ts"], result: { attrs: ok, done: done(locale, 1) } } },
-  { kind: "tool", time: "14:19", call: { describe: words.job.describe[1]!, tool: "Bash", checkout: CHECKOUT, command: "bun test paste-keeps-lines.test.ts", output: [words.lesson.passed], result: { attrs: ok, done: done(locale, 6) } } },
-  { kind: "tool", time: "14:23", call: { describe: words.job.describe[2]!, tool: "Bash", checkout: CHECKOUT, command: "bmo check", output: ["quick ok · typecheck ok · touched tests ok"], result: { attrs: ok, done: done(locale, 54) } } },
-  { kind: "text", time: "14:24", body: words.job.text },
-  { kind: "end", time: "14:25" },
-];
+const LIT = { pipeline: "pipelines", research: "research", drive: "drive", theater: "theater", memory: "brain" };
+const agents = [supervisorAgent({ "data-st": "off" }), coderRun("bmo-web", { "data-st": "on" })];
 ---
 
-<Canvas label={label} class="figure">
-  {
-    kind === "agents" && (
-      <Shell locale={locale} on="org" rooms={rooms} agents={agents} noPanel>
+{
+  kind === "org" ? (
+    <Org locale={locale} label={label} />
+  ) : (
+    <Canvas label={label}>
+      <Shell locale={locale} on={LIT[kind]} rooms={sidebarRooms(locale)} agents={agents} noPanel>
         <Fragment slot="page">
-          <Agents locale={locale} state="roles" />
+          {kind === "pipeline" && <Pipeline locale={locale} />}
+          {kind === "research" && <Research locale={locale} />}
+          {kind === "drive" && <Drive locale={locale} />}
+          {kind === "theater" && <Theater locale={locale} />}
+          {kind === "memory" && <Brain locale={locale} />}
         </Fragment>
       </Shell>
-    )
-  }
-  {
-    kind === "job" && (
-      <Shell locale={locale} on="org" rooms={rooms} agents={agents} noPanel>
-        <Fragment slot="page">
-          <RunLog locale={locale} agent="coder-02" uptime={fill(ui.log.uptime, { time: "23:02" })} lines={lines} />
-        </Fragment>
-      </Shell>
-    )
-  }
-  {
-    kind === "memory" && (
-      <Shell locale={locale} on="brain" rooms={rooms} agents={agents} noPanel>
-        <Fragment slot="page">
-          <Brain locale={locale} />
-        </Fragment>
-      </Shell>
-    )
-  }
-  {
-    kind === "report" && (
-      <div class="sh">
-        <div class="pg">
-          <Artifact locale={locale} />
-        </div>
-      </div>
-    )
-  }
-</Canvas>
+    </Canvas>
+  )
+}

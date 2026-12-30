@@ -84,7 +84,7 @@ const rooms = sidebarRooms(locale).slice(0, 3);
     ]}
   >
     <Fragment slot="page">
-      <Agents locale={locale} state="agents" line={line} movedAt={MOVED} usage={{ account, session, weekly: "41%" }} />
+      <Agents locale={locale} line={line} movedAt={MOVED} usage={{ account, session, weekly: "41%" }} />
     </Fragment>
     <Fragment slot="panel">
       <RunLog locale={locale} agent="coder-02" uptime={fill(ui.log.uptime, { time: "43:12" })} clockFrom={2592} lines={lines} />

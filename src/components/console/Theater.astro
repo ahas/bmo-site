@@ -1,0 +1,68 @@
+---
+import Sym from "./Sym.astro";
+import TitleEnd from "./TitleEnd.astro";
+import { CONSOLE } from "../../i18n/console";
+
+import type { Locale } from "../../i18n";
+
+// The theater's watch screen: the player with its controls, what is playing under it, and the episode list beside it,
+// under it on a narrow screen. The picture and the posters are drawn in CSS.
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const words = CONSOLE[locale];
+const t = words.ui.theater;
+const show = words.theater;
+const rows = show.episodes.map((name, index) => ({ name, code: `E${index + 1}`, length: ["24:10", "22:45", "26:02", "23:31"][index]!, watched: index === 0, part: index === 1 ? 42 : 0, on: index === 1 }));
+---
+
+<header class="tb">
+  <span class="ph-only"><Sym name="menu" /></span>
+  <Sym name="theaters-outline" />
+  <span class="tb-name">{words.ui.appScreens.theater}</span>
+  <TitleEnd locale={locale} />
+</header>
+<div class="th-tools">
+  <Sym name="arrow-back" />
+  <span class="dim">{show.title}</span>
+  <span class="grow"></span>
+  <span class="th-on"><Sym name="autoplay" /></span>
+  <Sym name="subtitles-outline" />
+  <Sym name="playlist-add" />
+  <Sym name="share-outline" />
+</div>
+<div class="th">
+  <div class="th-main">
+    <div class="th-player">
+      <div class="th-scene"><i></i><i></i><i></i></div>
+      <div class="th-controls">
+        <Sym name="pause" />
+        <span>9:52 / {rows[1]!.length}</span>
+        <span class="th-bar"><i></i></span>
+        <Sym name="volume-up" />
+        <Sym name="fullscreen" />
+      </div>
+    </div>
+    <div class="th-head">
+      <b>{rows[1]!.code} · {rows[1]!.name}</b>
+      <span class="dim">{show.title} · {t.season}</span>
+    </div>
+  </div>
+  <div class="th-list">
+    <p class="th-section">{t.season}<span class="dim">2/{rows.length}</span></p>
+    {
+      rows.map((row, index) => (
+        <p class:list={["th-row", row.on && "on"]}>
+          <span class="th-poster" style={`--i: ${index}`}>{row.part > 0 && <i style={`width: ${row.part}%`} />}</span>
+          <span>
+            <span><span class="dim">{row.code}</span> {row.name}</span>
+            <span class="dim">{row.watched && <Sym name="check-circle" size={16} />}{row.length}</span>
+          </span>
+        </p>
+      ))
+    }
+  </div>
+</div>

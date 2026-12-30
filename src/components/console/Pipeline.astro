@@ -1,0 +1,130 @@
+---
+import Sym from "./Sym.astro";
+import TitleEnd from "./TitleEnd.astro";
+import { CONSOLE } from "../../i18n/console";
+
+import type { Locale } from "../../i18n";
+
+// The pipeline screen with the editor open and nothing selected: its tabs, the list of pipelines, the version row,
+// the palette and the graph, which runs off the canvas's right edge as a wide one does.
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const words = CONSOLE[locale];
+const p = words.ui.pipeline;
+const [plan, build, check, review] = words.pipelineNodes as [string, string, string, string];
+const KINDS = [
+  { kind: "work", icon: "smart-toy-outline" },
+  { kind: "instruction", icon: "sticky-note-2-outline" },
+  { kind: "tool", icon: "build-outline" },
+  { kind: "review", icon: "rate-review-outline" },
+  { kind: "check", icon: "fact-check-outline" },
+  { kind: "join", icon: "call-merge" },
+] as const;
+const icon = Object.fromEntries(KINDS.map((one) => [one.kind, one.icon])) as Record<(typeof KINDS)[number]["kind"], string>;
+
+const WIDTH = 200;
+const HEIGHT = 72;
+const nodes = [
+  { id: "plan", kind: "work" as const, name: plan, x: 16, y: 140 },
+  { id: "build", kind: "work" as const, name: build, x: 272, y: 140 },
+  { id: "check", kind: "check" as const, name: check, x: 528, y: 260 },
+  { id: "review", kind: "review" as const, name: review, x: 800, y: 260 },
+];
+const ports = (kind: string) => (kind === "check" || kind === "review" ? ["pass", "fail"] : ["always"]);
+const at = (id: string) => nodes.find((one) => one.id === id)!;
+const portY = (node: (typeof nodes)[number], index: number) => node.y + (HEIGHT * (index + 1)) / (ports(node.kind).length + 1);
+const offset = (distance: number) => (distance >= 0 ? distance / 2 : 0.25 * 25 * Math.sqrt(-distance));
+const wires = [
+  { from: "plan", port: 0, to: "build", label: "" },
+  { from: "build", port: 0, to: "check", label: "" },
+  { from: "check", port: 0, to: "review", label: p.ports.pass },
+  { from: "check", port: 1, to: "build", label: p.wireMax.replace("{when}", p.ports.fail).replace("{max}", "3") },
+].map((wire) => {
+  const [from, to] = [at(wire.from), at(wire.to)];
+  const [sx, sy, tx, ty] = [from.x + WIDTH + 10, portY(from, wire.port), to.x - 10, to.y + HEIGHT / 2];
+  const pull = offset(tx - sx);
+
+  return { ...wire, d: `M${sx} ${sy} C${sx + pull} ${sy} ${tx - pull} ${ty} ${tx} ${ty}`, x: (sx + tx) / 2, y: (sy + ty) / 2 };
+});
+const marker = `pl-arrow-${locale}`;
+---
+
+<header class="tb">
+  <span class="ph-only"><Sym name="menu" /></span>
+  <Sym name="account-tree-outline" />
+  <span class="tb-name">{words.ui.screens.pipelines}</span>
+  <TitleEnd locale={locale} />
+</header>
+<div class="tabs">
+  <span class="tab on"><Sym name="account-tree-outline" size={16} />{p.tabs.pipelines}</span>
+  <span class="tab"><Sym name="checklist" size={16} />{p.tabs.checks}</span>
+</div>
+<div class="pl">
+  <aside class="pl-list wide-only">
+    <p class="pl-list-head"><span>{p.title}</span><Sym name="search" size={16} /></p>
+    <ul>
+      {
+        [
+          { name: "default", version: 4, badge: p.defaultBadge, on: true },
+          { name: "release-notes", version: 2, badge: "", on: false },
+          { name: "docs-only", version: 1, badge: p.sharedBadge, on: false },
+        ].map((one) => (
+          <li class:list={[one.on && "on"]}>
+            <span>
+              <b>{one.name}</b>
+              <span class="dim">{p.version.replace("{version}", String(one.version))}</span>
+            </span>
+            {one.badge && <span class="bdg">{one.badge}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </aside>
+  <div class="pl-main">
+    <div class="pl-bar">
+      <span class="ph-only pl-opener">default<Sym name="unfold-more" size={16} /></span>
+      <span class="pl-version">{p.latest.replace("{version}", "4")}<Sym name="expand-more" size={16} /></span>
+      <span class="grow"></span>
+      <Sym name="save-outline" size={16} />
+      <Sym name="more-vert" size={16} />
+    </div>
+    <div class="pl-body">
+      <aside class="pl-palette wide-only">
+        {KINDS.map((one) => <span><Sym name={one.icon} />{p.kinds[one.kind]}</span>)}
+      </aside>
+      <div class="pl-stage">
+        <span class="pl-add ph-only"><Sym name="add" size={16} />{p.addNode}</span>
+        <div class="pl-graph">
+          <svg class="pl-wires" width="1024" height="480" viewBox="0 0 1024 480">
+            <defs>
+              <marker id={marker} markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8 Z"></path>
+              </marker>
+            </defs>
+            {wires.map((wire) => <path class="pl-wire" d={wire.d} marker-end={`url(#${marker})`} />)}
+          </svg>
+          {wires.filter((wire) => wire.label).map((wire) => <span class="pl-label" style={`left: ${wire.x}px; top: ${wire.y}px`}>{wire.label}</span>)}
+          {
+            nodes.map((node) => (
+              <div class="pl-node" style={`left: ${node.x}px; top: ${node.y}px`}>
+                <span class="pl-port in" />
+                <span class="pl-kind"><Sym name={icon[node.kind]} size={16} />{p.kinds[node.kind]}</span>
+                <span class="pl-name">{node.name}</span>
+                {ports(node.kind).map((port, index) => (
+                  <>
+                    {ports(node.kind).length > 1 && <span class="pl-port-word" style={`top: ${((index + 1) * 100) / 3}%`}>{node.kind === "review" && port === "fail" ? p.ports.sendBack : p.ports[port as "pass" | "fail"]}</span>}
+                    <span class="pl-port out" style={`top: ${((index + 1) * 100) / (ports(node.kind).length + 1)}%`} />
+                  </>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -10,6 +10,7 @@ import LiveScript from "./LiveScript.astro";
 import Repositories from "./Repositories.astro";
 import Story from "./Story.astro";
 import Screen from "./console/Screen.astro";
+import type { ScreenKind } from "./console/Screen.astro";
 import Piece from "./console/Piece.astro";
 import Org from "./console/Org.astro";
 import { messagesFor } from "../i18n";
@@ -104,7 +105,7 @@ const features = [...t.features.items].sort((a, b) => BENTO.indexOf(a.icon) - BE
       {
         t.screens.items.map((item) => (
           <figure class="drawn cq" data-reveal>
-            <Screen locale={locale} kind={item.key as "agents" | "job" | "memory" | "report"} label={item.alt} />
+            <Screen locale={locale} kind={item.key as ScreenKind} label={item.alt} />
             <figcaption>
               <strong>{item.title}</strong> {item.caption}
             </figcaption>
