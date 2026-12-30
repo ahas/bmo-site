@@ -173,7 +173,7 @@ export function brainAnswer(locale: Locale): UnitAnswer {
     if (path === "/brains/1/layers") return paged(route, layers);
     if (path === "/brains/1/subjects") return paged(route, subjects);
     if (path === "/brains/1/subjects/1/sheet") return route.fulfill({ contentType: "text/plain", body: sheet });
-    if (path === "/brains/1/types") return json([...new Set(ROWS.map((row) => row.type))].map((type) => ({ type, reserved: false, count: ROWS.filter((row) => row.type === type).length })));
+    if (path === "/brains/1/types") return paged(route, [...new Set(ROWS.map((row) => row.type))].map((type) => ({ type, reserved: false, count: ROWS.filter((row) => row.type === type).length })));
     if (path === "/brains/1/tallies") {
       const by = query.get("by");
       const rows = listed(query);

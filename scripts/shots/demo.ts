@@ -121,7 +121,7 @@ const ITEM_BASE = {
 export function item(id: number, title: string, over: Record<string, unknown> = {}) {
   // Where the item stands on its road, as the console reads a row's state from it.
   const state = over.done ? "done" : over.running ? "working" : "waiting";
-  const place = { item: id, state, job: null, stage: null, stages: null, liveStage: null, reviewWaits: null, repository: null, commit: null, waitingCommits: [], wait: null, waitReason: null, jobWaiting: null, jobStalled: null, jobLooping: null, heldBy: null, at: null };
+  const place = { item: id, state, job: null, stage: null, stages: null, liveStage: null, reviewWaits: null, repository: null, commit: null, waitingCommits: [], wait: null, waitReason: null, goalWait: null, jobWaiting: null, jobStalled: null, jobLooping: null, heldBy: null, at: null };
 
   return { ...ITEM_BASE, id, title, priority: id, place, ...over };
 }
@@ -198,11 +198,15 @@ const NEUTRAL_SWAPS: [string, string][] = [
   ["agent-topbar", "Alex"],
   ["Repository A", "bmo-note"],
   ["claude-02", "account 1"],
+  ["Repository B", "bmo-mail"],
+  ["Repository C", "bmo-drive"],
 ];
 
 /** The stand-ins' screen and room names, each swapped for its demo name in one language. */
-function localSwaps(screens: [string, string, string, string], rooms: Record<string, string>): [string, string][] {
+function localSwaps(screens: [string, string, string, string], runs: [string, string], rooms: Record<string, string>): [string, string][] {
   return [
+    ["Look into a thing", runs[0]],
+    ["Check the plan", runs[1]],
     ["screen-named-administrator", screens[3]],
     ["screen-a", screens[0]],
     ["screen-b", screens[1]],
@@ -217,8 +221,8 @@ function localSwaps(screens: [string, string, string, string], rooms: Record<str
 }
 
 export const TEXT_SWAPS: Record<Locale, [string, string][]> = {
-  en: [...NEUTRAL_SWAPS, ...localSwaps(["Notes", "Calendar", "Documents", "Admin"], ROOM_TITLES.en)],
-  ko: [...NEUTRAL_SWAPS, ...localSwaps(["노트", "캘린더", "문서", "관리"], ROOM_TITLES.ko)],
-  ja: [...NEUTRAL_SWAPS, ...localSwaps(["ノート", "カレンダー", "ドキュメント", "管理"], ROOM_TITLES.ja)],
-  zh: [...NEUTRAL_SWAPS, ...localSwaps(["笔记", "日历", "文档", "管理"], ROOM_TITLES.zh)],
+  en: [...NEUTRAL_SWAPS, ...localSwaps(["Notes", "Calendar", "Documents", "Admin"], ["Summarise the meeting notes", "Review the launch plan"], ROOM_TITLES.en)],
+  ko: [...NEUTRAL_SWAPS, ...localSwaps(["노트", "캘린더", "문서", "관리"], ["회의록 요약", "출시 계획 검토"], ROOM_TITLES.ko)],
+  ja: [...NEUTRAL_SWAPS, ...localSwaps(["ノート", "カレンダー", "ドキュメント", "管理"], ["議事録の要約", "公開計画の確認"], ROOM_TITLES.ja)],
+  zh: [...NEUTRAL_SWAPS, ...localSwaps(["笔记", "日历", "文档", "管理"], ["整理会议记录", "审查发布计划"], ROOM_TITLES.zh)],
 };

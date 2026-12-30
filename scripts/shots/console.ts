@@ -85,6 +85,8 @@ export async function demoContext(browser: Browser, session: { name: string; val
     const [queue, done] = [queueOf(locale), doneOf(locale)];
     await route.fulfill({ json: { ...board, queue, done, doneTotal: 128, standing: { ...board.standing, queue: queue.length, running: 1 } } });
   });
+  // The demo words already stand in the language read, so the translator answers each as it was asked.
+  await context.route(/\/api\/gate\/translations$/, (route) => route.fulfill({ json: { readings: (route.request().postDataJSON() as { originals: string[] }).originals.map((text) => ({ text, whole: true })) } }));
   // The stand-ins' monitor reads this machine's own logs, so they are answered empty whatever asks.
   await context.route(/\/api\/monitor\/log(s|-sources)/, (route) => route.fulfill({ json: [] }));
 
