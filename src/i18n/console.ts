@@ -11,8 +11,18 @@ export interface ConsoleWords {
   ui: {
     search: string;
     sections: { admin: string; apps: string; room: string; agents: string };
-    screens: Record<"db" | "research" | "monitor" | "documents" | "siren" | "brain" | "agency" | "org" | "platform", string>;
-    appScreens: Record<"notes" | "calendar" | "documents", string>;
+    groups: Record<"supervisor" | "role", string>;
+    screens: Record<"db" | "documents" | "pipelines" | "monitor" | "org" | "catalogue" | "research" | "brain" | "siren" | "remote", string>;
+    appScreens: Record<"project" | "drive" | "theater" | "mail" | "calendar" | "note", string>;
+    side: Record<"notices" | "todo" | "artifacts", string>;
+    platform: {
+      me: string;
+      all: string;
+      groups: Record<"organization" | "agents" | "services" | "policies", string>;
+      pages: Record<"chart" | "people" | "agents" | "repositories" | "memory" | "supply" | "apps" | "storage" | "mail" | "security" | "credentials" | "agentPolicies" | "usePolicies", string>;
+      tabs: Record<"agents" | "instructions" | "rest" | "supervisors" | "declarations" | "rules" | "roles", string>;
+    };
+    apps: Record<"on" | "off" | "followAbove" | "followsOn" | "followsOff" | "own" | "decided", string>;
     message: string;
     typing: string;
     took: string;
@@ -21,9 +31,8 @@ export interface ConsoleWords {
       title: string;
       search: string;
       all: string;
-      states: Record<"waiting" | "running" | "pending" | "deploy" | "deploying" | "done", string>;
-      sections: Record<"pending" | "queue" | "done", string>;
-      noPending: string;
+      states: Record<"pending" | "waiting" | "running" | "deploy" | "deploying" | "held" | "merged" | "dropped" | "done", string>;
+      empty: Record<"pending" | "waiting" | "running" | "deploying" | "held" | "merged" | "dropped" | "done", string>;
     };
     deploy: {
       line: string;
@@ -35,12 +44,15 @@ export interface ConsoleWords {
     };
     log: Record<"start" | "text" | "tool" | "context" | "note" | "end", string> & { uptime: string; running: string; done: string };
     agents: {
-      tabs: Record<"roles" | "agents" | "repositories" | "models", string>;
-      columns: Record<"agent" | "state" | "role" | "road" | "sessions" | "enabled", string>;
+      columns: Record<"agent" | "role" | "state" | "origin" | "road" | "enabled", string>;
       roleColumns: Record<"role" | "line" | "bundles" | "skills" | "prompt" | "agents", string>;
       bundles: { read: string; sites: string };
-      fallbacks: string;
-      fallbacksHint: string;
+      origin: { supplied: string; own: string };
+      on: string;
+      roads: string;
+      roadsHint: string;
+      roadAdd: string;
+      promptSet: string;
       byDefault: string;
       none: string;
       running: string;
@@ -62,20 +74,13 @@ export interface ConsoleWords {
       useLine: string;
       types: Record<"tip" | "check" | "fact" | "situation" | "promise", string>;
     };
-    org: {
-      tabs: Record<"chart" | "users" | "agents" | "apps" | "artifacts", string>;
-      me: string;
-      platform: string;
-      onAbove: string;
-      offAbove: string;
-      follows: string;
-      locked: string;
-    };
     artifact: { title: string; contents: string; refs: string; noRefs: string };
     duration: { s: string; ms: string };
   };
   owner: string;
-  rooms: { family: string; study: string };
+  rooms: { family: string; study: string; folder: string };
+  /** The supervisors beside BMO, each with its own character. */
+  supervisors: [string, string];
   /**
    * The hero's room: the owner's request, filed, taken, deployed and told, in turns that follow each other. There are
    * as many as the screen shows items at once, so no title stands twice on it.
@@ -123,8 +128,8 @@ export interface ConsoleWords {
   };
   /** The run log of the screens section's job: what a coder did for #1290, call by call. */
   job: { describe: string[]; commit: string; text: string };
-  /** The org screen beside what's new: a team under its division and company, its apps switched on or off. */
-  org: { company: string; division: string; team: string; teams: string[]; apps: string[] };
+  /** The org screen beside what's new: the team chosen and its apps, each switched on or off. */
+  org: { team: string; apps: string[] };
   /** The research document in the archive. */
   artifact: { kind: string; title: string; lead: string; contents: string[]; head: string[]; rows: string[][]; body: string };
   /** The small live parts of the feature cards. */
@@ -135,21 +140,18 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
   en: {
     ui: {
       search: "Search…",
-      sections: { admin: "System services", apps: "Applications", room: "Room", agents: "Agents" },
-      screens: { db: "DB", research: "Research", monitor: "Monitor", documents: "Document viewer", siren: "Cache siren", brain: "Brain", agency: "Agency", org: "Organization", platform: "Platform settings" },
-      appScreens: { notes: "Notes", calendar: "Calendar", documents: "Documents" },
+      sections: { admin: "System services", apps: "Applications", room: "Rooms", agents: "Agents" },
+      groups: { supervisor: "Supervisors", role: "Roles" },
+      screens: { db: "DB", documents: "Document viewer", pipelines: "Pipelines", monitor: "Monitor", org: "Platform", catalogue: "Marketplace", research: "Research", brain: "Brain", siren: "Cache siren", remote: "Remote" },
+      appScreens: { project: "Projects", drive: "Drive", theater: "Theater", mail: "Mail", calendar: "Calendar", note: "Notes" },
+      side: { notices: "Notices", todo: "TODO", artifacts: "Artifacts" },
+      platform: { me: "Me", all: "All", groups: { organization: "Organization", agents: "Agents", services: "Services", policies: "Policies" }, pages: { chart: "Org chart", people: "Users", agents: "Agents", repositories: "Repositories", memory: "Organization memory", supply: "Models & supply", apps: "Apps, tools & skills", storage: "Artifact storage", mail: "Mail", security: "Authentication", credentials: "Credentials", agentPolicies: "Agent policies", usePolicies: "Use policies" }, tabs: { agents: "Agents", instructions: "Instructions", rest: "Automatic rest hours", supervisors: "Supervisors", declarations: "People's agents", rules: "Instructions and permissions", roles: "Roles" } },
+      apps: { on: "On", off: "Off", followAbove: "Use parent setting", followsOn: "Use parent setting · On", followsOff: "Use parent setting · Off", own: "Set here", decided: "Set by the organization" },
       message: "Message",
       typing: "Typing…",
       took: "Took {time}",
       thinking: "Thinking",
-      todo: {
-        title: "TODO",
-        search: "Search",
-        all: "All",
-        states: { waiting: "Waiting", running: "In progress", pending: "Awaiting approval", deploy: "To deploy", deploying: "Deploying", done: "Done" },
-        sections: { pending: "Awaiting approval", queue: "Queue", done: "Done" },
-        noPending: "No pending requests",
-      },
+      todo: { title: "TODO", search: "Search", all: "All", states: { pending: "Approval", waiting: "Pending", running: "In progress", deploy: "Awaiting deploy", deploying: "Deploying", held: "On hold", merged: "Merged", dropped: "Discarded", done: "Done" }, empty: { pending: "No requests to approve", waiting: "No waiting items", running: "No items in progress", deploying: "No items being deployed", held: "No items on hold", merged: "No merged items", dropped: "No discarded items", done: "No completed items" } },
       deploy: {
         line: "Waiting in deploy line",
         running: "Deploying",
@@ -159,18 +161,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         parts: { snapshot: "Snapshot", pack: "Pack", check: "Check" },
       },
       log: { start: "Start", text: "Text", tool: "Tool call", context: "Context", note: "Note", end: "End", uptime: "Uptime {time}", running: "Running {time}", done: "Done" },
-      agents: {
-        tabs: { roles: "Roles", agents: "Agents", repositories: "Repositories", models: "Registered models" },
-        columns: { agent: "Agent", state: "Status", role: "Role", road: "Provider · model", sessions: "Sessions", enabled: "Use" },
-        roleColumns: { role: "Role", line: "Run line", bundles: "Feature bundles", skills: "Skills", prompt: "Role prompt", agents: "Agents" },
-        bundles: { read: "Read the web", sites: "Site tools" },
-        fallbacks: "Fallbacks",
-        fallbacksHint: "Used from the top only where this agent's road clearly cannot answer: its provider off, no key, balance or login, or blocked for access or a limit. An error a run met never moves it.",
-        byDefault: "(default)",
-        none: "None",
-        running: "{busy}/{total} running",
-        find: "Find a setting",
-      },
+      agents: { columns: { agent: "Agent", role: "Role", state: "Status", origin: "Source", road: "Provider · model", enabled: "Use" }, roleColumns: { role: "Role", line: "Run line", bundles: "Feature bundles", skills: "Skills", prompt: "Role prompt", agents: "Agents" }, bundles: { read: "Read the web", sites: "Site tools" }, origin: { supplied: "Received agent · default", own: "Added by you" }, on: "On", roads: "Roads", roadsHint: "Runs go out on the first road from the top that can answer.", roadAdd: "Add road", promptSet: "Set", byDefault: "(default)", none: "No skills", running: "{busy}/{total} running", find: "Find settings" },
       usage: { session: "Session", weekly: "Weekly" },
       brain: {
         title: "Brain",
@@ -187,20 +178,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         useLine: "Used {uses} times · importance {importance}",
         types: { tip: "Tip", check: "Check", fact: "Fact", situation: "Situation rule", promise: "Promise" },
       },
-      org: {
-        tabs: { chart: "Org chart", users: "Users", agents: "Agents", apps: "Apps, tools & skills", artifacts: "Artifacts" },
-        me: "Me",
-        platform: "Global",
-        onAbove: "On, following parent organization",
-        offAbove: "Off, following parent organization",
-        follows: "Follow parent organization",
-        locked: "This app is locked by the parent organization and can't be changed.",
-      },
       artifact: { title: "Artifacts", contents: "Contents", refs: "Referenced pages 0", noRefs: "No referenced pages" },
       duration: { s: "{s}s", ms: "{m}m {s}s" },
     },
     owner: "Alex",
-    rooms: { family: "Family chat", study: "Study group" },
+    rooms: { family: "Family chat", study: "Study group", folder: "Work" },
+    supervisors: ["Nova", "Pip"],
     hero: {
       variants: [
         { request: "Pasting into notes drops the line breaks. Fix it.", title: "Keep line breaks on paste", area: "note", effect: "A pasted block keeps its line breaks now." },
@@ -269,7 +252,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       commit: "Commit the change",
       text: "Every check passes. The commit goes onto main for the next deploy.",
     },
-    org: { company: "Hanbit Studio", division: "Product division", team: "App team", teams: ["Design team", "Operations team"], apps: ["Notes", "Calendar", "Drive", "Mail"] },
+    org: { team: "App team", apps: ["Notes", "Calendar", "Drive", "Mail"] },
     artifact: {
       kind: "Research",
       title: "Small embedding models, compared",
@@ -289,20 +272,17 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     ui: {
       search: "검색…",
       sections: { admin: "시스템 서비스", apps: "애플리케이션", room: "대화방", agents: "에이전트" },
-      screens: { db: "DB", research: "리서치", monitor: "모니터", documents: "문서 뷰어", siren: "캐시 사이렌", brain: "브레인", agency: "에이전시", org: "조직", platform: "플랫폼 설정" },
-      appScreens: { notes: "노트", calendar: "캘린더", documents: "문서" },
+      groups: { supervisor: "감독관", role: "역할" },
+      screens: { db: "DB", documents: "문서 뷰어", pipelines: "파이프라인", monitor: "모니터", org: "플랫폼", catalogue: "마켓플레이스", research: "리서치", brain: "브레인", siren: "캐시 사이렌", remote: "원격" },
+      appScreens: { project: "프로젝트", drive: "드라이브", theater: "극장", mail: "메일", calendar: "캘린더", note: "노트" },
+      side: { notices: "알림", todo: "TODO", artifacts: "아티팩트" },
+      platform: { me: "나", all: "전체", groups: { organization: "조직", agents: "에이전트", services: "서비스", policies: "정책" }, pages: { chart: "조직도", people: "사용자", agents: "에이전트", repositories: "저장소", memory: "조직 기억", supply: "모델·공급", apps: "앱·도구·스킬", storage: "아티팩트 저장", mail: "메일", security: "인증", credentials: "자격 증명", agentPolicies: "에이전트 정책", usePolicies: "사용 정책" }, tabs: { agents: "에이전트", instructions: "지침", rest: "자동 휴식 시간", supervisors: "감독관", declarations: "구성원 에이전트", rules: "지침·권한", roles: "역할" } },
+      apps: { on: "켬", off: "끔", followAbove: "상위 조직 설정 사용", followsOn: "상위 조직 설정 사용 · 켬", followsOff: "상위 조직 설정 사용 · 끔", own: "개별 설정", decided: "조직에서 관리" },
       message: "메시지",
       typing: "입력 중…",
       took: "{time} 소요",
       thinking: "생각하는 중",
-      todo: {
-        title: "TODO",
-        search: "검색",
-        all: "전체",
-        states: { waiting: "대기", running: "진행 중", pending: "결재 대기", deploy: "배포 대기", deploying: "배포 중", done: "완료" },
-        sections: { pending: "결재 대기", queue: "대기열", done: "완료" },
-        noPending: "대기 중인 요청 없음",
-      },
+      todo: { title: "TODO", search: "검색", all: "전체", states: { pending: "결재", waiting: "대기", running: "진행 중", deploy: "배포 대기", deploying: "배포 중", held: "보류", merged: "병합됨", dropped: "폐기", done: "완료" }, empty: { pending: "결재할 요청 없음", waiting: "대기 중인 항목 없음", running: "진행 중인 항목 없음", deploying: "배포 중인 항목 없음", held: "보류한 항목 없음", merged: "병합된 항목 없음", dropped: "폐기한 항목 없음", done: "완료된 항목 없음" } },
       deploy: {
         line: "배포 순서 대기",
         running: "배포 중",
@@ -312,48 +292,29 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         parts: { snapshot: "스냅샷", pack: "압축", check: "확인" },
       },
       log: { start: "시작", text: "텍스트", tool: "툴 호출", context: "컨텍스트", note: "메모", end: "끝", uptime: "업타임 {time}", running: "실행 중 {time}", done: "완료" },
-      agents: {
-        tabs: { roles: "역할", agents: "에이전트", repositories: "저장소", models: "등록 모델" },
-        columns: { agent: "에이전트", state: "상태", role: "역할", road: "공급자 · 모델", sessions: "세션", enabled: "사용" },
-        roleColumns: { role: "역할", line: "실행 라인", bundles: "기능 묶음", skills: "스킬", prompt: "역할 프롬프트", agents: "에이전트" },
-        bundles: { read: "웹 읽기", sites: "사이트 도구" },
-        fallbacks: "폴백",
-        fallbacksHint: "이 에이전트의 길을 명확히 쓸 수 없을 때만 위에서부터 차례로 씁니다. 공급자가 꺼졌거나 키·잔액·로그인이 없거나 접근·한도로 막힌 때이고, 에러가 났다고 넘어가지 않습니다.",
-        byDefault: "(기본값)",
-        none: "없음",
-        running: "{busy}/{total} 실행",
-        find: "설정 찾기",
-      },
+      agents: { columns: { agent: "에이전트", role: "역할", state: "상태", origin: "출처", road: "공급자 · 모델", enabled: "사용" }, roleColumns: { role: "역할", line: "실행 라인", bundles: "기능 묶음", skills: "스킬", prompt: "역할 프롬프트", agents: "에이전트" }, bundles: { read: "웹 읽기", sites: "사이트 도구" }, origin: { supplied: "제공된 에이전트 · 기본", own: "직접 추가" }, on: "켬", roads: "경로", roadsHint: "위에서부터 사용할 수 있는 첫 번째 경로로 실행합니다.", roadAdd: "경로 추가", promptSet: "있음", byDefault: "(기본값)", none: "스킬 없음", running: "{busy}/{total} 실행", find: "설정 찾기" },
       usage: { session: "세션", weekly: "주간" },
       brain: {
         title: "브레인",
         brain: "브레인",
         view: "보기",
         memories: "기억",
-        search: "찾을 말",
+        search: "검색어",
         index: { layers: "레이어", subjects: "대상", types: "유형" },
-        fields: { type: "유형", text: "본문", layer: "레이어", status: "상태", importance: "중요", validFrom: "유효 시작", lineage: "버전 이력", use: "쓰인 정도", subjects: "대상", writer: "쓴 이" },
+        fields: { type: "유형", text: "본문", layer: "레이어", status: "상태", importance: "중요", validFrom: "유효 시작일", lineage: "버전 이력", use: "사용 빈도", subjects: "대상", writer: "작성자" },
         active: "활성",
         superseded: "대체됨",
         memoryHead: "기억 #{id} · {type}",
         versionOf: "{of}개 중 {n}번째 버전",
-        useLine: "쓴 횟수 {uses} · 중요도 {importance}",
+        useLine: "사용 {uses}회 · 중요도 {importance}",
         types: { tip: "요령", check: "점검", fact: "사실", situation: "상황 규칙", promise: "약속" },
-      },
-      org: {
-        tabs: { chart: "조직도", users: "사용자", agents: "에이전트", apps: "앱·도구·스킬", artifacts: "아티팩트" },
-        me: "나",
-        platform: "플랫폼 전체",
-        onAbove: "상위 조직을 따라 켬",
-        offAbove: "상위 조직을 따라 끔",
-        follows: "상위 조직 따름",
-        locked: "상위 조직에서 잠근 앱이라 바꿀 수 없습니다.",
       },
       artifact: { title: "아티팩트", contents: "목차", refs: "참조 페이지 0", noRefs: "참조 페이지 없음" },
       duration: { s: "{s}초", ms: "{m}분 {s}초" },
     },
     owner: "Alex",
-    rooms: { family: "가족 단톡방", study: "스터디 모임" },
+    rooms: { family: "가족 단톡방", study: "스터디 모임", folder: "업무" },
+    supervisors: ["노바", "보리"],
     hero: {
       variants: [
         { request: "노트 붙여넣기 하면 줄바꿈이 사라져. 고쳐 줘.", title: "노트 붙여넣기 줄바꿈 유지", area: "note", effect: "이제 노트에 붙여넣어도 줄바꿈이 그대로예요." },
@@ -422,7 +383,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       commit: "변경 커밋",
       text: "검사를 모두 통과했어요. 커밋은 다음 배포를 위해 main에 올라가요.",
     },
-    org: { company: "한빛 스튜디오", division: "제품개발본부", team: "앱개발팀", teams: ["디자인팀", "경영지원팀"], apps: ["노트", "캘린더", "드라이브", "메일"] },
+    org: { team: "앱개발팀", apps: ["노트", "캘린더", "드라이브", "메일"] },
     artifact: {
       kind: "리서치",
       title: "작은 임베딩 모델 비교",
@@ -442,20 +403,17 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     ui: {
       search: "検索…",
       sections: { admin: "システムサービス", apps: "アプリケーション", room: "ルーム", agents: "エージェント" },
-      screens: { db: "DB", research: "リサーチ", monitor: "モニター", documents: "ドキュメントビューアー", siren: "キャッシュサイレン", brain: "ブレイン", agency: "エージェンシー", org: "組織", platform: "プラットフォーム設定" },
-      appScreens: { notes: "ノート", calendar: "カレンダー", documents: "ドキュメント" },
+      groups: { supervisor: "スーパーバイザー", role: "ロール" },
+      screens: { db: "DB", documents: "ドキュメントビューアー", pipelines: "パイプライン", monitor: "モニター", org: "プラットフォーム", catalogue: "マーケットプレイス", research: "リサーチ", brain: "ブレイン", siren: "キャッシュサイレン", remote: "リモート" },
+      appScreens: { project: "Projects", drive: "ファイル", theater: "シアター", mail: "メール", calendar: "カレンダー", note: "ノート" },
+      side: { notices: "通知", todo: "TODO", artifacts: "アーティファクト" },
+      platform: { me: "自分", all: "全体", groups: { organization: "組織", agents: "エージェント", services: "サービス", policies: "ポリシー" }, pages: { chart: "組織図", people: "ユーザー", agents: "エージェント", repositories: "リポジトリ", memory: "組織の記憶", supply: "モデル・供給", apps: "アプリ・ツール・スキル", storage: "アーティファクトの保存", mail: "メール", security: "認証", credentials: "認証情報", agentPolicies: "エージェントポリシー", usePolicies: "利用ポリシー" }, tabs: { agents: "エージェント", instructions: "指示", rest: "自動休憩時間", supervisors: "監督者", declarations: "メンバーのエージェント", rules: "指示・権限", roles: "ロール" } },
+      apps: { on: "オン", off: "オフ", followAbove: "上位組織の設定を使用", followsOn: "上位組織の設定を使用 · オン", followsOff: "上位組織の設定を使用 · オフ", own: "個別に設定", decided: "組織が設定" },
       message: "メッセージ",
       typing: "入力中…",
       took: "所要時間 {time}",
       thinking: "考え中",
-      todo: {
-        title: "TODO",
-        search: "検索",
-        all: "すべて",
-        states: { waiting: "待機", running: "進行中", pending: "承認待ち", deploy: "デプロイ待ち", deploying: "デプロイ中", done: "完了" },
-        sections: { pending: "承認待ち", queue: "待ち行列", done: "完了" },
-        noPending: "待機中の依頼なし",
-      },
+      todo: { title: "TODO", search: "検索", all: "すべて", states: { pending: "承認", waiting: "待機", running: "進行中", deploy: "デプロイ待ち", deploying: "デプロイ中", held: "保留", merged: "統合済み", dropped: "破棄済み", done: "完了" }, empty: { pending: "承認待ちの依頼なし", waiting: "待機中の項目なし", running: "進行中の項目なし", deploying: "デプロイ中の項目なし", held: "保留した項目なし", merged: "統合された項目なし", dropped: "破棄された項目なし", done: "完了した項目なし" } },
       deploy: {
         line: "デプロイ順番待ち",
         running: "デプロイ中",
@@ -465,18 +423,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         parts: { snapshot: "スナップショット", pack: "圧縮", check: "確認" },
       },
       log: { start: "開始", text: "テキスト", tool: "ツール呼び出し", context: "コンテキスト", note: "メモ", end: "終了", uptime: "稼働時間 {time}", running: "実行中 {time}", done: "完了" },
-      agents: {
-        tabs: { roles: "ロール", agents: "エージェント", repositories: "リポジトリ", models: "登録モデル" },
-        columns: { agent: "エージェント", state: "状態", role: "ロール", road: "プロバイダー · モデル", sessions: "セッション", enabled: "使用" },
-        roleColumns: { role: "ロール", line: "実行ライン", bundles: "機能バンドル", skills: "スキル", prompt: "ロールプロンプト", agents: "エージェント" },
-        bundles: { read: "Web の読み取り", sites: "サイトツール" },
-        fallbacks: "フォールバック",
-        fallbacksHint: "このエージェントの道が明らかに使えない時だけ、上から順に使います。プロバイダーがオフ、キー・残高・ログインがない、アクセスや上限で止まっている時で、エラーが出ただけでは切り替えません。",
-        byDefault: "(既定値)",
-        none: "なし",
-        running: "{busy}/{total} 実行",
-        find: "設定を検索",
-      },
+      agents: { columns: { agent: "エージェント", role: "ロール", state: "状態", origin: "出所", road: "プロバイダー · モデル", enabled: "使用" }, roleColumns: { role: "ロール", line: "実行ライン", bundles: "機能バンドル", skills: "スキル", prompt: "ロールプロンプト", agents: "エージェント" }, bundles: { read: "Web の読み取り", sites: "サイトツール" }, origin: { supplied: "受け取ったエージェント · 既定", own: "自分で追加" }, on: "オン", roads: "経路", roadsHint: "上から順に、使える最初の経路で実行します。", roadAdd: "経路を追加", promptSet: "あり", byDefault: "（デフォルト）", none: "スキルなし", running: "{busy}/{total} 実行", find: "設定を検索" },
       usage: { session: "セッション", weekly: "週間" },
       brain: {
         title: "ブレイン",
@@ -493,20 +440,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         useLine: "使用 {uses}回 · 重要度 {importance}",
         types: { tip: "コツ", check: "点検", fact: "事実", situation: "状況ルール", promise: "約束" },
       },
-      org: {
-        tabs: { chart: "組織図", users: "ユーザー", agents: "エージェント", apps: "アプリ・ツール・スキル", artifacts: "アーティファクト" },
-        me: "自分",
-        platform: "全体",
-        onAbove: "上位組織に従いオン",
-        offAbove: "上位組織に従いオフ",
-        follows: "上位組織に従う",
-        locked: "上位組織でロックされたアプリのため、変更できません。",
-      },
       artifact: { title: "アーティファクト", contents: "目次", refs: "参照ページ 0", noRefs: "参照ページなし" },
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
     },
     owner: "Alex",
-    rooms: { family: "家族のグループ", study: "勉強会" },
+    rooms: { family: "家族のグループ", study: "勉強会", folder: "仕事" },
+    supervisors: ["ソラ", "モカ"],
     hero: {
       variants: [
         { request: "ノートに貼り付けると改行が消えます。直してください。", title: "貼り付け時の改行を保つ", area: "note", effect: "ノートに貼り付けても改行がそのまま残るようになりました。" },
@@ -575,7 +514,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       commit: "変更をコミット",
       text: "チェックはすべて通りました。コミットは次のデプロイのために main に入ります。",
     },
-    org: { company: "ハンビットスタジオ", division: "製品開発本部", team: "アプリ開発チーム", teams: ["デザインチーム", "管理チーム"], apps: ["ノート", "カレンダー", "ドライブ", "メール"] },
+    org: { team: "アプリ開発チーム", apps: ["ノート", "カレンダー", "ドライブ", "メール"] },
     artifact: {
       kind: "リサーチ",
       title: "小さな埋め込みモデルの比較",
@@ -595,20 +534,17 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     ui: {
       search: "搜索…",
       sections: { admin: "系统服务", apps: "应用", room: "房间", agents: "智能体" },
-      screens: { db: "DB", research: "调研", monitor: "监控", documents: "文档查看器", siren: "缓存警报", brain: "Brain", agency: "代理中心", org: "组织", platform: "平台设置" },
-      appScreens: { notes: "笔记", calendar: "日历", documents: "文档" },
+      groups: { supervisor: "主管", role: "角色" },
+      screens: { db: "DB", documents: "文档查看器", pipelines: "流水线", monitor: "监控", org: "平台", catalogue: "插件市场", research: "调研", brain: "大脑", siren: "缓存警报", remote: "远程" },
+      appScreens: { project: "Projects", drive: "文件", theater: "影院", mail: "邮件", calendar: "日历", note: "笔记" },
+      side: { notices: "通知", todo: "TODO", artifacts: "工件" },
+      platform: { me: "我", all: "全部", groups: { organization: "组织", agents: "智能体", services: "服务", policies: "策略" }, pages: { chart: "组织架构图", people: "用户", agents: "智能体", repositories: "仓库", memory: "组织记忆", supply: "模型与供给", apps: "应用·工具·技能", storage: "制品存储", mail: "邮件", security: "身份验证", credentials: "凭据", agentPolicies: "代理策略", usePolicies: "使用策略" }, tabs: { agents: "智能体", instructions: "指令", rest: "自动休息时间", supervisors: "监督者", declarations: "成员代理", rules: "指令与权限", roles: "角色" } },
+      apps: { on: "开启", off: "关闭", followAbove: "使用上级设置", followsOn: "使用上级设置 · 开启", followsOff: "使用上级设置 · 关闭", own: "单独设置", decided: "由组织设定" },
       message: "消息",
       typing: "正在输入…",
       took: "耗时{time}",
       thinking: "正在思考",
-      todo: {
-        title: "TODO",
-        search: "搜索",
-        all: "全部",
-        states: { waiting: "等待", running: "进行中", pending: "待审批", deploy: "等待部署", deploying: "部署中", done: "完成" },
-        sections: { pending: "待审批", queue: "队列", done: "完成" },
-        noPending: "无等待中的请求",
-      },
+      todo: { title: "TODO", search: "搜索", all: "全部", states: { pending: "审批", waiting: "等待", running: "进行中", deploy: "等待部署", deploying: "部署中", held: "暂缓", merged: "已合并", dropped: "已丢弃", done: "完成" }, empty: { pending: "无待审批的请求", waiting: "无等待中的条目", running: "无进行中的条目", deploying: "无部署中的条目", held: "无暂缓条目", merged: "无已合并条目", dropped: "无已丢弃条目", done: "无已完成条目" } },
       deploy: {
         line: "排队等待部署",
         running: "部署中",
@@ -618,18 +554,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         parts: { snapshot: "快照", pack: "打包", check: "检查" },
       },
       log: { start: "开始", text: "文本", tool: "工具调用", context: "上下文", note: "备注", end: "结束", uptime: "运行时长 {time}", running: "运行中 {time}", done: "完成" },
-      agents: {
-        tabs: { roles: "角色", agents: "智能体", repositories: "仓库", models: "注册模型" },
-        columns: { agent: "智能体", state: "状态", role: "角色", road: "提供商 · 模型", sessions: "会话", enabled: "使用" },
-        roleColumns: { role: "角色", line: "运行线路", bundles: "功能包", skills: "技能", prompt: "角色提示词", agents: "智能体" },
-        bundles: { read: "读取网页", sites: "站点工具" },
-        fallbacks: "备用",
-        fallbacksHint: "仅在该代理的线路明确无法使用时从上到下依次使用：提供方已关闭、没有密钥、余额或登录，或因访问或限额被封锁。运行中遇到错误不会切换。",
-        byDefault: "(默认)",
-        none: "无",
-        running: "{busy}/{total} 运行",
-        find: "查找设置",
-      },
+      agents: { columns: { agent: "智能体", role: "角色", state: "状态", origin: "来源", road: "提供商 · 模型", enabled: "使用" }, roleColumns: { role: "角色", line: "运行线路", bundles: "功能包", skills: "技能", prompt: "角色提示词", agents: "智能体" }, bundles: { read: "读取网页", sites: "站点工具" }, origin: { supplied: "收到的智能体 · 默认", own: "自己添加" }, on: "开", roads: "路径", roadsHint: "从上往下，使用第一个可用的路径。", roadAdd: "添加路径", promptSet: "有", byDefault: "（默认）", none: "没有技能", running: "{busy}/{total} 运行", find: "查找设置" },
       usage: { session: "会话", weekly: "每周" },
       brain: {
         title: "大脑",
@@ -646,20 +571,12 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         useLine: "使用 {uses} 次 · 重要度 {importance}",
         types: { tip: "技巧", check: "检查项", fact: "事实", situation: "情境规则", promise: "约定" },
       },
-      org: {
-        tabs: { chart: "组织架构图", users: "用户", agents: "智能体", apps: "应用·工具·技能", artifacts: "制品" },
-        me: "我",
-        platform: "全部",
-        onAbove: "遵循上级组织：开启",
-        offAbove: "遵循上级组织：关闭",
-        follows: "遵循上级组织",
-        locked: "该应用已被上级组织锁定，无法更改。",
-      },
       artifact: { title: "制品", contents: "目录", refs: "引用页面 0", noRefs: "没有引用页面" },
       duration: { s: "{s}秒", ms: "{m}分{s}秒" },
     },
     owner: "Alex",
-    rooms: { family: "家庭群聊", study: "学习小组" },
+    rooms: { family: "家庭群聊", study: "学习小组", folder: "工作" },
+    supervisors: ["小满", "阿诺"],
     hero: {
       variants: [
         { request: "往笔记里粘贴会丢掉换行，帮我修一下。", title: "粘贴时保留换行", area: "note", effect: "现在粘贴到笔记里，换行都会保留。" },
@@ -728,7 +645,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
       commit: "提交改动",
       text: "检查全部通过。提交进入 main，等下一次部署。",
     },
-    org: { company: "韩光工作室", division: "产品开发部", team: "应用开发组", teams: ["设计组", "行政组"], apps: ["笔记", "日历", "网盘", "邮件"] },
+    org: { team: "应用开发组", apps: ["笔记", "日历", "网盘", "邮件"] },
     artifact: {
       kind: "调研",
       title: "小型嵌入模型对比",

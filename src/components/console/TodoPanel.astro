@@ -5,11 +5,14 @@ import { CONSOLE } from "../../i18n/console";
 import { cy } from "../../lib/live";
 
 import type { Locale } from "../../i18n";
+import { SECTION_ORDER } from "../../lib/todo";
+
 import type { todoParts } from "../../lib/todo";
 
-// The TODO panel: its head with pause, refresh and close, its search, the filter tabs with their counts, and the list
-// in its three sections. Each row is a card: the drag handle where it waits in the queue, its number and title, then
-// its state badge and its area. Where the parts come from a timeline, rows move between sections and counts roll.
+// The side panel on its TODO tab: the head with the notices, TODO and artifacts tabs and the panel's closing button,
+// the search with pause and refresh, the filter tabs with their counts, and the list in its three sections. Each row
+// is a card: the drag handle where it waits in the queue, its number and title, then its state badge and its area.
+// Where the parts come from a timeline, rows move between sections and counts roll.
 
 interface Props {
   locale: Locale;
@@ -19,26 +22,48 @@ interface Props {
 const { locale, parts } = Astro.props;
 const ui = CONSOLE[locale].ui;
 const t = ui.todo;
+const STATES = ["pending", "waiting", "running", "deploying", "held", "merged", "dropped", "done"] as const;
+type Counted = keyof typeof parts.counts;
 ---
 
-<div class="todo-head">
-  <span>{t.title}</span>
+<div class="tabs side-head">
+  <span class="tab">{ui.side.notices}<span class="cnt warn">1</span></span>
+  <span class="tab on">{ui.side.todo}</span>
+  <span class="tab">{ui.side.artifacts}</span>
+  <span class="side-close"><Sym name="right-panel-close-outline" class="pane-only" /><Sym name="close" class="drawer-only" /></span>
+</div>
+<div class="side-tools">
+  <div class="field"><Sym name="search" size={16} />{t.search}</div>
   <Sym name="pause" />
   <Sym name="refresh" />
-  <Sym name="right-panel-close" />
 </div>
-<div class="field"><Sym name="search" size={16} />{t.search}</div>
-<div class="tabs">
-  <span class="tab on">{t.all}</span>
-  <span class="tab">{t.states.waiting} <span {...parts.counts.waiting.attrs}>{parts.counts.waiting.text}</span></span>
-  <span class="tab">{t.states.running} <span {...parts.counts.running.attrs}>{parts.counts.running.text}</span></span>
-  <span class="tab">{t.states.deploy} <span {...parts.counts.deploy.attrs}>{parts.counts.deploy.text}</span></span>
+<div class="tabs todo-filter">
+  <div class="todo-states">
+    <span class="tab on">{t.all}</span>
+    {
+      STATES.map((state) => (
+        <span class="tab">
+          {t.states[state]}
+          {state in parts.counts && <span {...parts.counts[state as Counted].attrs}>{parts.counts[state as Counted].text}</span>}
+        </span>
+      ))
+    }
+  </div>
+  <Sym name="filter-list" class="todo-filter-btn" />
 </div>
 <div class="todo-list">
-  <p class="todo-sec" style="order: 100">{t.sections.pending}</p>
-  <p {...parts.noPending.attrs} style="order: 101">{t.noPending}</p>
-  <p class="todo-sec" style="order: 200">{t.sections.queue}</p>
-  <p class="todo-sec" style="order: 300">{t.sections.done}</p>
+  {
+    STATES.map((state) => (
+      <>
+        <p class="todo-sec" style={`order: ${SECTION_ORDER[state]}`}>
+          {t.states[state]}
+        </p>
+        <p {...(state in parts.empty ? parts.empty[state as Counted].attrs : { class: "todo-empty" })} style={`order: ${SECTION_ORDER[state] + 1}`}>
+          {t.empty[state]}
+        </p>
+      </>
+    ))
+  }
   {
     parts.rows.map(({ item, row, badge }) => (
       <div {...row}>

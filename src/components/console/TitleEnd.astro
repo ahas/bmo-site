@@ -1,0 +1,44 @@
+---
+import Sym from "./Sym.astro";
+import { CONSOLE } from "../../i18n/console";
+import { rest } from "../../lib/live";
+
+import type { Locale } from "../../i18n";
+
+// The buttons at the end of every screen's bar: the deploy mark while a deployment stands, the usage figures of the
+// slot the chat runs on (folded to the meter's icon on a phone), and, where the side panel is no pane, the button
+// that opens it, counting what waits.
+
+/** A figure of the usage, or the attributes and text of one that changes over a timeline. */
+export type Figure = string | { attrs: Record<string, string>; text: string };
+
+export interface Usage {
+  account: Figure;
+  session: Figure;
+  weekly: Figure;
+}
+
+interface Props {
+  locale: Locale;
+  usage?: Usage;
+  todoCount?: { attrs?: Record<string, string>; text: string };
+}
+
+const { locale, usage = { account: "account 1", session: "62%", weekly: "41%" }, todoCount } = Astro.props;
+const ui = CONSOLE[locale].ui;
+const [account, session, weekly] = [usage.account, usage.session, usage.weekly].map((figure) => (typeof figure === "string" ? { attrs: {} as Record<string, string>, text: figure } : figure));
+---
+
+<span class="tb-end">
+  <slot />
+  <span class="use wide-only">
+    Claude Code · <span class:list={[account!.attrs.class]} {...rest(account!.attrs)}>{account!.text}</span> · <span class="lbl">{ui.usage.session}</span>
+    <span class:list={[session!.attrs.class]} {...rest(session!.attrs)}>{session!.text}</span> · <span class="lbl">{ui.usage.weekly}</span>
+    <span class:list={[weekly!.attrs.class]} {...rest(weekly!.attrs)}>{weekly!.text}</span>
+  </span>
+  <span class="ph-only"><Sym name="speed" /></span>
+  <span class="drawer-only todo-btn">
+    <Sym name="checklist-rtl" />
+    {todoCount && <span class:list={["cnt", todoCount.attrs?.class]} {...rest(todoCount.attrs)}>{todoCount.text}</span>}
+  </span>
+</span>

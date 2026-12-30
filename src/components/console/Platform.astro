@@ -1,0 +1,110 @@
+---
+import Sym from "./Sym.astro";
+import TitleEnd from "./TitleEnd.astro";
+import { CONSOLE } from "../../i18n/console";
+
+import type { Locale } from "../../i18n";
+import type { Usage } from "./TitleEnd.astro";
+
+// The console's platform screen: its bar, the row choosing whose settings these are (the reader's own, the whole
+// platform's, or an organisation's), the tree of the settings pages under their branches, and the page open with its
+// tabs, or its name where it holds one. On a phone the tree rises from a button at the head row's start and the tabs
+// take a line of their own.
+
+export type PageKey = "chart" | "people" | "agents" | "repositories" | "memory" | "supply" | "apps" | "storage" | "mail" | "security" | "credentials" | "agentPolicies" | "usePolicies";
+
+interface Props {
+  locale: Locale;
+  node: "me" | "all" | "org";
+  page: PageKey;
+  tabs?: { label: string; on?: boolean }[];
+  usage?: Usage;
+}
+
+const { locale, node, page, tabs, usage } = Astro.props;
+const words = CONSOLE[locale];
+const ui = words.ui;
+const p = ui.platform;
+const PAGES: { id: PageKey; icon: string; group?: "organization" | "agents" | "services" | "policies" }[] = [
+  { id: "chart", icon: "account-tree-outline", group: "organization" },
+  { id: "people", icon: "group-outline", group: "organization" },
+  { id: "agents", icon: "smart-toy-outline", group: "agents" },
+  { id: "repositories", icon: "folder-outline", group: "agents" },
+  { id: "memory", icon: "psychology-outline", group: "agents" },
+  { id: "supply", icon: "bolt-outline" },
+  { id: "apps", icon: "apps", group: "services" },
+  { id: "storage", icon: "hard-drive-outline", group: "services" },
+  { id: "mail", icon: "mail-outline", group: "services" },
+  { id: "security", icon: "shield-lock-outline" },
+  { id: "credentials", icon: "key-outline" },
+  { id: "agentPolicies", icon: "smart-toy-outline", group: "policies" },
+  { id: "usePolicies", icon: "rule", group: "policies" },
+];
+// The reader's own link holds fewer pages than the platform's or an organisation's.
+const MINE: PageKey[] = ["agents", "repositories", "supply", "apps", "credentials", "agentPolicies"];
+const GROUP_ICONS = { organization: "account-tree-outline", agents: "smart-toy-outline", services: "apps", policies: "policy-outline" };
+const listed = node === "me" ? PAGES.filter((one) => MINE.includes(one.id)) : PAGES;
+const NODES = [
+  { id: "me", icon: "person-outline", label: p.me },
+  { id: "all", icon: "public", label: p.all },
+  { id: "org", icon: "corporate-fare", label: words.org.team },
+];
+---
+
+<header class="tb">
+  <span class="ph-only"><Sym name="menu" /></span>
+  <Sym name="settings" />
+  <span class="tb-name">{ui.screens.org}</span>
+  <TitleEnd locale={locale} usage={usage} />
+</header>
+<div class="plat-links">
+  {
+    NODES.map((one) => (
+      <span class:list={["plat-link", one.id === node && "on"]}>
+        <Sym name={one.icon} />
+        {one.label}
+        {one.id === "org" && <Sym name="unfold-more" />}
+      </span>
+    ))
+  }
+</div>
+<div class="plat">
+  <nav class="plat-tree">
+    {
+      listed.map((one, index) => (
+        <>
+          {one.group && one.group !== listed[index - 1]?.group && (
+            <p class="plat-branch">
+              <Sym name={GROUP_ICONS[one.group]} />
+              <span>{p.groups[one.group]}</span>
+              <Sym name="keyboard-arrow-down" />
+            </p>
+          )}
+          <p class:list={["plat-page", one.group && "in", one.id === page && "on"]}>
+            <Sym name={one.icon} />
+            <span>{p.pages[one.id]}</span>
+          </p>
+        </>
+      ))
+    }
+  </nav>
+  <div class="plat-main">
+    <div class:list={["plat-head", tabs && "tabbed"]}>
+      <span class="ph-only plat-opener"><Sym name="menu-open" /></span>
+      {
+        tabs ? (
+          <div class="plat-tabs">
+            {tabs.map((tab) => (
+              <span class:list={["tab", tab.on && "on"]}>{tab.label}</span>
+            ))}
+          </div>
+        ) : (
+          <h3>{p.pages[page]}</h3>
+        )
+      }
+    </div>
+    <div class="plat-body">
+      <slot />
+    </div>
+  </div>
+</div>

@@ -5,7 +5,6 @@ import Brain from "./Brain.astro";
 import Canvas from "./Canvas.astro";
 import RunLog from "./RunLog.astro";
 import Shell from "./Shell.astro";
-import Sym from "./Sym.astro";
 import { fill } from "../../i18n";
 import { CONSOLE } from "../../i18n/console";
 import { coderAgent, done, sidebarRooms, supervisorAgent } from "../../lib/scene";
@@ -14,8 +13,8 @@ import type { Locale } from "../../i18n";
 import type { LogLine } from "./RunLog.astro";
 
 // One of the console's screens in the screens section, drawn by the same component the story's scenes are: the
-// agency on its roles tab, a coder's run log for a job, the brain, and a research document in the archive. The brain
-// and the archive stand in their own window, as they open from the console; the others stand in the shell.
+// roles of the platform screen, a coder's run log for a job, the brain, and a research document in the archive. The
+// archive stands in its own window, as it opens from the console; the others stand in the shell.
 
 interface Props {
   locale: Locale;
@@ -47,15 +46,8 @@ const lines: LogLine[] = [
 <Canvas label={label} class="figure">
   {
     kind === "agents" && (
-      <Shell locale={locale} on="agency" rooms={rooms} agents={agents} noPanel>
+      <Shell locale={locale} on="org" rooms={rooms} agents={agents} noPanel>
         <Fragment slot="page">
-          <header class="tb">
-            <span class="ph-only">
-              <Sym name="menu" />
-            </span>
-            <Sym name="list-alt-outline" />
-            <span class="tb-name">{ui.screens.agency}</span>
-          </header>
           <Agents locale={locale} state="roles" />
         </Fragment>
       </Shell>
@@ -63,7 +55,7 @@ const lines: LogLine[] = [
   }
   {
     kind === "job" && (
-      <Shell locale={locale} on="agency" rooms={rooms} agents={agents} noPanel>
+      <Shell locale={locale} on="org" rooms={rooms} agents={agents} noPanel>
         <Fragment slot="page">
           <RunLog locale={locale} agent="coder-02" uptime={fill(ui.log.uptime, { time: "23:02" })} lines={lines} />
         </Fragment>
@@ -72,11 +64,11 @@ const lines: LogLine[] = [
   }
   {
     kind === "memory" && (
-      <div class="sh">
-        <div class="pg">
+      <Shell locale={locale} on="brain" rooms={rooms} agents={agents} noPanel>
+        <Fragment slot="page">
           <Brain locale={locale} />
-        </div>
-      </div>
+        </Fragment>
+      </Shell>
     )
   }
   {

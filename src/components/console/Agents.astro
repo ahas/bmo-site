@@ -1,29 +1,37 @@
 ---
+import Platform from "./Platform.astro";
 import Sym from "./Sym.astro";
 import { CONSOLE } from "../../i18n/console";
 import { fill } from "../../i18n";
 import { rest } from "../../lib/live";
 
 import type { Locale } from "../../i18n";
+import type { Usage } from "./TitleEnd.astro";
 import type { timeline } from "../../lib/live";
 
-// The agency's screen. On its roles tab (`roles`) the table of the roles the agency runs work in: each role's run line,
-// its feature bundles, its skills and prompt, and how many of its seats run now. On its agents tab (`agents`) the role
-// agents' table, each agent with its state, its role, its own road (provider and model), its sessions and switches, and
-// the settings dialog of coder-02 open over it on its fallbacks, which stand beside the agent's road and never in its
-// place. Where the screen plays in the story (`line`), coder-02's state names the fallback its job moved to.
+// The agents' pages of the platform screen. On the roles tab (`roles`), at the whole platform's link, the table of the
+// roles the agency runs work in: each role's run line, its feature bundles, its skills and prompt, and how many of its
+// seats run now. On the agents tab (`agents`), at the reader's own link, their agents' table, each with its role, its
+// state, its road (provider and model) and its switch, and the settings dialog of coder-02 open over it on its roads,
+// taken from the top. Where the screen plays in the story (`line`), coder-02's state names the road its job moved to.
 
 interface Props {
   locale: Locale;
   state: "roles" | "agents";
   line?: ReturnType<typeof timeline>;
-  /** The tick at which coder-02's job moves to its first fallback. */
+  /** The tick at which coder-02's job moves to its next road. */
   movedAt?: number;
+  usage?: Usage;
 }
 
-const { locale, state, line, movedAt = 0 } = Astro.props;
+const { locale, state, line, movedAt = 0, usage } = Astro.props;
 const ui = CONSOLE[locale].ui;
 const a = ui.agents;
+const t = ui.platform.tabs;
+const tabs =
+  state === "roles"
+    ? [{ label: t.supervisors }, { label: t.declarations }, { label: t.rules }, { label: t.roles, on: true }]
+    : [{ label: t.agents, on: true }, { label: t.instructions }, { label: t.rest }];
 const ROLES = [
   { role: "worker", line: "worker", bundle: a.bundles.read, busy: 2, total: 3 },
   { role: "coder", line: "worker", bundle: a.bundles.read, busy: 3, total: 3 },
@@ -41,103 +49,97 @@ const AGENTS = [
 ];
 ---
 
-<div class="tabs agency-tabs">
-  <span class:list={["tab", state === "roles" && "on"]}><Sym name="badge-outline" size={16} />{a.tabs.roles}</span>
-  <span class:list={["tab", state === "agents" && "on"]}><Sym name="group-outline" size={16} />{a.tabs.agents}</span>
-  <span class="tab"><Sym name="folder-outline" size={16} />{a.tabs.repositories}</span>
-  <span class="tab wide-only"><Sym name="deployed-code-outline" size={16} />{a.tabs.models}</span>
-  <span class="field agency-find wide-only"><Sym name="search" size={16} />{a.find}</span>
-</div>
-{
-  state === "roles" ? (
-    <table class="tbl agency-table">
-      <thead>
-        <tr>
-          <th>{a.roleColumns.role}</th>
-          <th>{a.roleColumns.line}</th>
-          <th>{a.roleColumns.bundles}</th>
-          <th class="wide-only">{a.roleColumns.skills}</th>
-          <th class="wide-only">{a.roleColumns.prompt}</th>
-          <th>{a.roleColumns.agents}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {ROLES.map((role) => (
-          <tr>
-            <td class="mono">{role.role}</td>
-            <td class="mono">{role.line}</td>
-            <td>
-              <span class="chip neutral">{role.bundle}</span>
-            </td>
-            <td class="dim wide-only">{a.byDefault}</td>
-            <td class="dim wide-only">{a.none}</td>
-            <td>{fill(a.running, role)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  ) : (
-    <div class="agency-agents">
+<Platform locale={locale} node={state === "roles" ? "all" : "me"} page={state === "roles" ? "agentPolicies" : "agents"} tabs={tabs} usage={usage}>
+  {
+    state === "roles" ? (
       <table class="tbl agency-table">
         <thead>
           <tr>
-            <th>{a.columns.agent}</th>
-            <th>{a.columns.state}</th>
-            <th>{a.columns.role}</th>
-            <th>{a.columns.road}</th>
-            <th class="wide-only">{a.columns.sessions}</th>
-            <th class="wide-only">{a.columns.enabled}</th>
+            <th>{a.roleColumns.role}</th>
+            <th class="wide-only">{a.roleColumns.line}</th>
+            <th>{a.roleColumns.bundles}</th>
+            <th class="wide-only">{a.roleColumns.skills}</th>
+            <th class="wide-only">{a.roleColumns.prompt}</th>
+            <th>{a.roleColumns.agents}</th>
           </tr>
         </thead>
         <tbody>
-          {AGENTS.map((agent) => (
+          {ROLES.map((role) => (
             <tr>
-              <td class="mono">{agent.name}</td>
+              <td class="mono">{role.role}</td>
+              <td class="mono wide-only">{role.line}</td>
               <td>
-                {agent.name === "coder-02" ? (
-                  <span class="agent-job">
-                    <Sym name="progress-activity" size={16} class="spin pr-ink" />
-                    <span class:list={[job.attrs.class]} {...rest(job.attrs)}>
-                      {job.text}
-                    </span>
-                  </span>
-                ) : agent.job ? (
-                  <span class="agent-job">
-                    <Sym name="progress-activity" size={16} class="spin pr-ink" />
-                    {agent.job}
-                  </span>
-                ) : null}
+                <span class="chip neutral">{role.bundle}</span>
               </td>
-              <td class="mono">{agent.role}</td>
-              <td>{agent.road}</td>
-              <td class="wide-only">{agent.job || agent.name === "coder-02" ? 1 : 0}</td>
-              <td class="wide-only">
-                <span class="sw" data-st="on" />
-              </td>
+              <td class="dim wide-only">{a.byDefault}</td>
+              <td class="wide-only">{a.promptSet}</td>
+              <td>{fill(a.running, role)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <section class="dialog">
-        <p class="dialog-head">
-          <span>coder-02</span>
-          <Sym name="close" size={20} />
-        </p>
-        <p class="dialog-field">
-          <span class="dim">{a.columns.road}</span>
-          <span>Claude Code · opus</span>
-        </p>
-        <p class="dialog-sec">{a.fallbacks}</p>
-        <ol class="dialog-list">
-          <li>
-            <span class="num">1</span>Codex · gpt-5.6
-          </li>
-          <li>
-            <span class="num">2</span>OpenRouter · openai/gpt-5.6
-          </li>
-        </ol>
-        <p class="dialog-hint">{a.fallbacksHint}</p>
-      </section>
-    </div>
-  )
-}
+    ) : (
+      <div class="agency-agents">
+        <table class="tbl agency-table">
+          <thead>
+            <tr>
+              <th>{a.columns.agent}</th>
+              <th class="wide-only">{a.columns.role}</th>
+              <th>{a.columns.state}</th>
+              <th>{a.columns.road}</th>
+              <th class="wide-only">{a.columns.enabled}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {AGENTS.map((agent) => (
+              <tr>
+                <td class="mono">{agent.name}</td>
+                <td class="mono wide-only">{agent.role}</td>
+                <td>
+                  {agent.name === "coder-02" ? (
+                    <span class="agent-job">
+                      <Sym name="progress-activity" size={16} class="spin pr-ink" />
+                      <span class:list={[job.attrs.class]} {...rest(job.attrs)}>
+                        {job.text}
+                      </span>
+                    </span>
+                  ) : agent.job ? (
+                    <span class="agent-job">
+                      <Sym name="progress-activity" size={16} class="spin pr-ink" />
+                      {agent.job}
+                    </span>
+                  ) : null}
+                </td>
+                <td>{agent.road}</td>
+                <td class="wide-only">{a.on}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <section class="dialog">
+          <p class="dialog-head">
+            <span>coder-02</span>
+            <Sym name="close" size={20} />
+          </p>
+          <p class="dialog-sec">{a.roads}</p>
+          <p class="dialog-hint">{a.roadsHint}</p>
+          <ol class="dialog-list">
+            <li>
+              <span class="num">1</span>Claude Code · opus
+            </li>
+            <li>
+              <span class="num">2</span>Codex · gpt-5.6
+            </li>
+            <li>
+              <span class="num">3</span>OpenRouter · openai/gpt-5.6
+            </li>
+          </ol>
+          <p class="dialog-add">
+            <Sym name="add" size={16} />
+            {a.roadAdd}
+          </p>
+        </section>
+      </div>
+    )
+  }
+</Platform>

@@ -3,10 +3,9 @@ import Agents from "./Agents.astro";
 import Canvas from "./Canvas.astro";
 import RunLog from "./RunLog.astro";
 import Shell from "./Shell.astro";
-import Sym from "./Sym.astro";
 import { CONSOLE } from "../../i18n/console";
 import { fill } from "../../i18n";
-import { rest, ticksAttr, timeline } from "../../lib/live";
+import { ticksAttr, timeline } from "../../lib/live";
 import { coderAgent, done, logParts, sidebarRooms, supervisorAgent } from "../../lib/scene";
 
 import type { Locale } from "../../i18n";
@@ -76,7 +75,7 @@ const rooms = sidebarRooms(locale).slice(0, 3);
 <Canvas label={label} class="scene" attrs={{ "data-live": "step", "data-ticks": ticksAttr(TIMES), "data-hold": "4000" }}>
   <Shell
     locale={locale}
-    on="agency"
+    on="org"
     rooms={rooms}
     agents={[
       supervisorAgent({ "data-st": "off" }),
@@ -85,20 +84,7 @@ const rooms = sidebarRooms(locale).slice(0, 3);
     ]}
   >
     <Fragment slot="page">
-      <header class="tb">
-        <span class="ph-only"><Sym name="menu" /></span>
-        <Sym name="list-alt-outline" />
-        <span class="tb-name">{ui.screens.agency}</span>
-        <span class="tb-end">
-          <span class="use wide-only">
-            Claude Code · <span class:list={[account.attrs.class]} {...rest(account.attrs)}>{account.text}</span> · <span class="lbl">{ui.usage.session}</span>
-            <span class:list={[session.attrs.class]} {...rest(session.attrs)}>{session.text}</span> · <span class="lbl">{ui.usage.weekly}</span> 41%
-          </span>
-          <span class="ph-only"><Sym name="speed" /></span>
-          <span class="ph-only"><Sym name="checklist" /></span>
-        </span>
-      </header>
-      <Agents locale={locale} state="agents" line={line} movedAt={MOVED} />
+      <Agents locale={locale} state="agents" line={line} movedAt={MOVED} usage={{ account, session, weekly: "41%" }} />
     </Fragment>
     <Fragment slot="panel">
       <RunLog locale={locale} agent="coder-02" uptime={fill(ui.log.uptime, { time: "43:12" })} clockFrom={2592} lines={lines} />

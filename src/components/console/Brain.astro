@@ -1,5 +1,6 @@
 ---
 import Sym from "./Sym.astro";
+import TitleEnd from "./TitleEnd.astro";
 import { CONSOLE } from "../../i18n/console";
 import { fill } from "../../i18n";
 import { rest } from "../../lib/live";
@@ -32,7 +33,12 @@ const rowAttrs = (on: boolean) => (on ? live({ s: { 0: 0, 1: 1 }, a: { 0: "off",
 const pane = live({ s: { 0: 0, 2: 1 } }, "brain-pane").attrs;
 ---
 
-<header class="tb"><Sym name="psychology-outline" /><span class="tb-name">{b.title}</span></header>
+<header class="tb">
+  <span class="ph-only"><Sym name="menu" /></span>
+  <Sym name="neurology-outline" />
+  <span class="tb-name">{b.title}</span>
+  <TitleEnd locale={locale} />
+</header>
 <div class="brain-tools">
   <span class="cell"><span class="dim">{b.brain}</span> BMO <Sym name="expand-more" size={16} /></span>
   <span class="cell"><span class="dim">{b.view}</span><Sym name="view-list-outline" size={16} />{b.memories}<Sym name="expand-more" size={16} /></span>

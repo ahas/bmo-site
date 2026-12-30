@@ -8,13 +8,13 @@ import type { timeline } from "./live";
 // What the drawn screens share: the sidebar's rooms and agents, the date over a room's lines, and a run log's lines
 // that come and settle over a scene's timeline.
 
-/** The sidebar's four rooms, the owner's own first. */
+/** The sidebar's four rooms: the owner's own pinned, one in a folder, two loose. */
 export function sidebarRooms(locale: Locale): RoomEntry[] {
-  const { family, study } = CONSOLE[locale].rooms;
+  const { family, study, folder } = CONSOLE[locale].rooms;
 
   return [
-    { key: "personal", name: "BMO", letter: "B", fill: "orange" },
-    { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1 },
+    { key: "personal", name: "BMO", letter: "B", fill: "orange", pinned: true },
+    { key: "web", name: "bmo-web", letter: "W", fill: "sky", unread: 1, folder },
     { key: "family", name: family, letter: [...family][0]!, fill: "emerald", unread: 2 },
     { key: "study", name: study, letter: [...study][0]!, fill: "violet" },
   ];
@@ -22,12 +22,12 @@ export function sidebarRooms(locale: Locale): RoomEntry[] {
 
 /** The supervisor's entry in the sidebar, its busy ring taking `busy`. */
 export function supervisorAgent(busy: AgentEntry["busy"]): AgentEntry {
-  return { name: "bmo", letter: "B", fill: "orange", busy };
+  return { name: "BMO", letter: "B", fill: "orange", kind: "supervisor", busy };
 }
 
 /** A coder's entry in the sidebar, its busy ring taking `busy`. */
 export function coderAgent(name: string, busy: AgentEntry["busy"]): AgentEntry {
-  return { name, letter: "C", fill: "violet", busy };
+  return { name, letter: "C", fill: "violet", kind: "role", busy };
 }
 
 /** The date line over a room's lines, as the language writes it. */
