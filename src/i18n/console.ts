@@ -157,7 +157,7 @@ export interface ConsoleWords {
   /** The org screen beside what's new: the team chosen and its apps, each switched on or off. */
   /** What the everyday screens hold: projects, a note, mail, a week and the marketplace's plugins. */
   everyday: {
-    project: { list: { name: string; line: string; next: string }[]; talk: string[]; goals: { title: string; items: string[] }[] };
+    project: { list: { name: string; line: string; next?: string }[]; talk: string[]; goals: { title: string; items: string[] }[] };
     note: { bookmark: string; folders: string[]; notes: string[]; shared: string; title: string; intro: string; heading: string; checks: string[]; after: string };
     mail: { labels: string[]; rows: Letter[]; arrivals: Letter[]; body: string[] };
     calendar: { calendars: string[]; organization: string; events: string[] };
@@ -310,10 +310,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     everyday: {
       project: {
         list: [
-          { name: "Home renovation", line: "Nova: I've put the tile colours side by side.", next: "Nova: The electrician can come on Thursday." },
+          { name: "Home renovation", line: "Nova: I've put the tile colours side by side." },
           { name: "Garden plan", line: "Pip: The seed list is ready.", next: "Pip: Added basil to the seed list." },
           { name: "Family trip", line: "Jamie: Found a room near the beach.", next: "Nova: Saved the train times to the notes." },
-          { name: "Study group", line: "Pip: Next meeting is on Friday.", next: "Pip: Shared this week's reading." },
+          { name: "Study group", line: "Pip: Next meeting is on Friday." },
         ],
         talk: [
           "Where are we with the kitchen?",
@@ -348,7 +348,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
         ],
         arrivals: [
           { from: "Riverside Tiles", subject: "Your samples are on the way", snippet: "Three colours, arriving Thursday" },
-          { from: "Jamie", subject: "Re: Photos from Saturday", snippet: "Can you send the pier one too?" },
+          { from: "Lee", subject: "Re: Shelf measurements", snippet: "And it is 30 centimetres deep." },
         ],
         body: ["Hi Alex,", "Here are the photos from Saturday. The one by the pier came out best, so I put it first.", "See you next week."],
       },
@@ -491,10 +491,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     everyday: {
       project: {
         list: [
-          { name: "집 수리", line: "노바: 타일 색 세 가지를 나란히 놓았어요.", next: "노바: 전기 기사님은 목요일에 오실 수 있대요." },
+          { name: "집 수리", line: "노바: 타일 색 세 가지를 나란히 놓았어요." },
           { name: "텃밭 계획", line: "보리: 씨앗 목록을 정리했어요.", next: "보리: 씨앗 목록에 바질을 넣었어요." },
           { name: "가족 여행", line: "지민: 바닷가 근처에 숙소를 찾았어.", next: "노바: 기차 시간을 노트에 적어 뒀어요." },
-          { name: "스터디 모임", line: "보리: 다음 모임은 금요일이에요.", next: "보리: 이번 주 읽을거리를 공유했어요." },
+          { name: "스터디 모임", line: "보리: 다음 모임은 금요일이에요." },
         ],
         talk: ["부엌은 어디까지 됐어?", "조리대 치수는 쟀어요. 지금은 타일 색 세 가지를 비교 중이고, 다음은 전기 기사 예약이에요.", "좋아. 기사님 오는 날 오전은 비워 둘게."],
         goals: [{ title: "봄까지 부엌 마치기", items: ["조리대 치수 재기", "타일 색 세 가지 비교", "전기 기사 예약"] }, { title: "현관 정리", items: ["신발 선반 도안", "걸이 사 오기"] }],
@@ -520,7 +520,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
           { from: "민호", subject: "선반 치수", snippet: "벽 너비가 92센티야" },
           { from: "텃밭 모임", subject: "씨앗 나눔", snippet: "남는 씨앗 가져오세요" },
         ],
-        arrivals: [{ from: "강변타일", subject: "샘플을 보냈습니다", snippet: "색 세 가지, 목요일 도착" }, { from: "지민", subject: "Re: 토요일 사진", snippet: "선착장 사진도 보내 줄래?" }],
+        arrivals: [{ from: "강변타일", subject: "샘플을 보냈습니다", snippet: "색 세 가지, 목요일 도착" }, { from: "민호", subject: "Re: 선반 치수", snippet: "깊이는 30센티야" }],
         body: ["알렉스에게,", "토요일 사진 보내. 선착장에서 찍은 게 제일 잘 나와서 맨 앞에 뒀어.", "다음 주에 보자."],
       },
       calendar: { calendars: ["개인", "가족", "텃밭"], organization: "팀", events: ["치과", "수영", "지민과 점심", "전기 기사", "합창 연습", "도서 반납", "바닷가행 기차", "씨앗 나눔", "팀 점검"] },
@@ -658,10 +658,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     everyday: {
       project: {
         list: [
-          { name: "家のリフォーム", line: "ソラ：タイルの色を三つ並べました。", next: "ソラ：電気工事は木曜日に来られるそうです。" },
+          { name: "家のリフォーム", line: "ソラ：タイルの色を三つ並べました。" },
           { name: "菜園の計画", line: "モカ：種のリストができました。", next: "モカ：種のリストにバジルを足しました。" },
           { name: "家族旅行", line: "はる：浜の近くに部屋が見つかったよ。", next: "ソラ：電車の時刻をノートに書きました。" },
-          { name: "勉強会", line: "モカ：次の集まりは金曜日です。", next: "モカ：今週の資料を共有しました。" },
+          { name: "勉強会", line: "モカ：次の集まりは金曜日です。" },
         ],
         talk: ["台所はどこまで進んだ？", "調理台の寸法は測りました。今はタイルの色を三つ比べています。次は電気工事の予約です。", "いいね。その日の午前は空けておくよ。"],
         goals: [{ title: "春までに台所を仕上げる", items: ["調理台の寸法を測る", "タイルの色を三つ比べる", "電気工事を予約する"] }, { title: "玄関の片づけ", items: ["靴棚の図を描く", "フックを買う"] }],
@@ -687,7 +687,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
           { from: "りく", subject: "棚の寸法", snippet: "壁の幅は92センチ" },
           { from: "菜園の会", subject: "種の交換会", snippet: "余った種をお持ちください" },
         ],
-        arrivals: [{ from: "川辺タイル", subject: "見本を発送しました", snippet: "三色、木曜に届きます" }, { from: "はる", subject: "Re: 土曜の写真", snippet: "桟橋の写真も送ってくれる？" }],
+        arrivals: [{ from: "川辺タイル", subject: "見本を発送しました", snippet: "三色、木曜に届きます" }, { from: "りく", subject: "Re: 棚の寸法", snippet: "奥行きは30センチ" }],
         body: ["アレックスへ、", "土曜の写真を送るね。桟橋の一枚がよく撮れていたので最初にしたよ。", "また来週。"],
       },
       calendar: { calendars: ["個人", "家族", "菜園"], organization: "チーム", events: ["歯医者", "水泳", "はるとランチ", "電気工事", "合唱の練習", "本の返却", "海辺行きの電車", "種の交換会", "チーム確認"] },
@@ -825,10 +825,10 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
     everyday: {
       project: {
         list: [
-          { name: "家里装修", line: "小满：三种瓷砖颜色已经摆在一起了。", next: "小满：电工周四可以来。" },
+          { name: "家里装修", line: "小满：三种瓷砖颜色已经摆在一起了。" },
           { name: "菜园计划", line: "阿诺：种子清单整理好了。", next: "阿诺：清单里加上了罗勒。" },
           { name: "家庭旅行", line: "小林：在海边附近找到房间了。", next: "小满：火车时间记到笔记里了。" },
-          { name: "读书会", line: "阿诺：下次聚会是周五。", next: "阿诺：分享了本周的阅读材料。" },
+          { name: "读书会", line: "阿诺：下次聚会是周五。" },
         ],
         talk: ["厨房进行到哪一步了？", "台面尺寸量好了。现在在比较三种瓷砖颜色，接下来约电工。", "好，那天上午我空出来。"],
         goals: [{ title: "开春前装好厨房", items: ["量台面尺寸", "比较三种瓷砖颜色", "约电工"] }, { title: "整理门厅", items: ["画鞋架草图", "买挂钩"] }],
@@ -854,7 +854,7 @@ export const CONSOLE: Record<Locale, ConsoleWords> = {
           { from: "阿远", subject: "架子尺寸", snippet: "墙宽92厘米" },
           { from: "菜园小组", subject: "换种子", snippet: "把多余的种子带来" },
         ],
-        arrivals: [{ from: "河畔瓷砖", subject: "样品已寄出", snippet: "三种颜色，周四送到" }, { from: "小林", subject: "回复：周六的照片", snippet: "码头那张也发我好吗？" }],
+        arrivals: [{ from: "河畔瓷砖", subject: "样品已寄出", snippet: "三种颜色，周四送到" }, { from: "阿远", subject: "回复：架子尺寸", snippet: "进深30厘米" }],
         body: ["Alex：", "周六的照片发给你了。码头那张拍得最好，所以放在最前面。", "下周见。"],
       },
       calendar: { calendars: ["个人", "家庭", "菜园"], organization: "团队", events: ["看牙", "游泳", "和小林吃午饭", "电工上门", "合唱排练", "还书", "去海边的火车", "换种子", "团队碰头"] },

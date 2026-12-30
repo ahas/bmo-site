@@ -3411,17 +3411,8 @@
   padding: 12px;
 }
 
-.pj-say {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  height: 40px;
-  margin: 0 12px 12px;
-  padding: 0 12px;
-  border-radius: 8px;
-  box-shadow: inset 0 0 0 1px var(--ui-border-accented);
-  color: var(--ui-text-dimmed);
+.pj-room .composer {
+  padding: 0 12px 12px;
 }
 
 .pj-todo {
@@ -3621,10 +3612,6 @@
   color: var(--ui-text-muted);
 }
 
-.ml-tools .sym:nth-child(3) {
-  margin-left: auto;
-}
-
 .ml-row {
   display: flex;
   flex: none;
@@ -3712,9 +3699,7 @@
 }
 
 .ml-compose {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
+  margin-left: auto;
 }
 
 .ml-thread {
@@ -3814,6 +3799,7 @@
 }
 
 .cl-week {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -3847,8 +3833,12 @@
 
 .cl-heads .today b {
   border-radius: 14px;
-  background: var(--ui-bg-inverted);
+  background: var(--ui-primary);
   color: var(--ui-text-inverted);
+}
+
+.cl-row > .weekend {
+  background-color: rgb(from var(--ui-bg-elevated) r g b / 0.5);
 }
 
 .cl-all {
@@ -3938,6 +3928,7 @@
 }
 
 .mk {
+  position: relative;
   justify-content: center;
   padding: 16px;
   overflow: hidden;
@@ -4072,10 +4063,6 @@
 
   .ml-list {
     border-right: 0;
-  }
-
-  .ml-title {
-    display: none;
   }
 
   .ml-row {

@@ -23,16 +23,16 @@ const { locale, label, class: className } = Astro.props;
 const words = CONSOLE[locale];
 const ui = words.ui;
 const note = words.everyday.note;
-const line = timeline(3);
+const line = timeline(4);
 const [busy, saved] = [ui.note.saving, ui.note.saved];
-const state = line.part({ t: { 0: saved, 1: busy, 2: saved, 3: busy } });
-const spin = line.part({ a: { 0: "ok", 1: "run", 2: "ok", 3: "run" } }, "nt-state");
+const state = line.part({ t: { 0: saved, 1: busy, 2: saved, 3: busy, 4: saved } });
+const spin = line.part({ a: { 0: "ok", 1: "run", 2: "ok", 3: "run", 4: "ok" } }, "nt-state");
 // Each item's state by tick: ticked from the start, at the first turn, at the last, or left open.
 const STATES: Record<number, string>[] = [{ 0: "done" }, { 0: "open", 1: "done" }, { 0: "open", 3: "done" }, { 0: "open" }];
 const checks = note.checks.map((text, at) => ({ text, attrs: line.part({ a: STATES[at]! }, "nt-check").attrs }));
 ---
 
-<Canvas class={className} label={label} attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 3000, 6000, 9000]), "data-hold": "3000" }}>
+<Canvas class={className} label={label} attrs={{ "data-live": "hero", "data-ticks": ticksAttr([0, 3000, 6000, 9000, 12000]), "data-hold": "3000" }}>
   <Shell locale={locale} on="note" rooms={sidebarRooms(locale)} agents={[supervisorAgent({ "data-st": "off" })]} noPanel>
     <Fragment slot="page">
       <header class="tb">
@@ -51,8 +51,19 @@ const checks = note.checks.map((text, at) => ({ text, attrs: line.part({ a: STAT
           <p class="nt-sec">{ui.note.bookmarks}</p>
           <p class="nt-row"><Sym name="description-outline" size={16} />{note.bookmark}</p>
           <p class="nt-sec">{ui.note.mine}<Sym name="create-new-folder-outline" size={16} /></p>
-          {note.folders.map((folder) => <p class="nt-row"><Sym name="chevron-right" size={16} /><Sym name="folder" size={16} />{folder}</p>)}
-          {note.notes.map((name, at) => <p class:list={["nt-row", at === 1 && "indent"]}><Sym name="description-outline" size={16} />{name}</p>)}
+          {
+            note.folders.map((folder, at) => (
+              <>
+                <p class="nt-row">
+                  <Sym name={at === 0 ? "keyboard-arrow-down" : "chevron-right"} size={16} />
+                  <Sym name="folder" size={16} />
+                  {folder}
+                </p>
+                {at === 0 && note.notes.slice(0, 2).map((name) => <p class="nt-row indent"><Sym name="description-outline" size={16} />{name}</p>)}
+              </>
+            ))
+          }
+          {note.notes.slice(2).map((name) => <p class="nt-row"><Sym name="description-outline" size={16} />{name}</p>)}
           <p class="nt-row on"><Sym name="description-outline" size={16} />{note.title}</p>
           <p class="nt-sec">{ui.note.shared}</p>
           <p class="nt-row"><Sym name="description-outline" size={16} />{note.shared}</p>

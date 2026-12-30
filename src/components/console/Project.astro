@@ -33,7 +33,7 @@ const rows = list.map((project, at) => {
     ...project,
     fill: fills[at]!,
     row: line.part({ o: at === 1 ? { 0: 1, 2: -1 } : { 0: at } }, `pj-row mv${at === 0 ? " on" : ""}`).attrs,
-    words: speaks ? line.part({ t: { 0: project.line, [speaks]: project.next } }, "pj-line") : undefined,
+    words: speaks ? line.part({ t: { 0: project.line, [speaks]: project.next! } }, "pj-line") : undefined,
     unread: at === 1 ? line.part({ s: { 0: 0, 1: 1 } }, "cnt").attrs : undefined,
   };
 });
@@ -102,6 +102,10 @@ const tabs = [ui.project.overview, ui.project.notices, ui.project.todo, ui.proje
                       {at % 2 === 1 && <span class="who">{supervisor}</span>}
                       <p class="words">
                         <span>{text}</span>
+                        <span class="meta">
+                          <span>{`09:4${at}`}</span>
+                          {at % 2 === 0 && <Sym name="check" size={16} />}
+                        </span>
                       </p>
                     </div>
                   </div>
@@ -109,7 +113,14 @@ const tabs = [ui.project.overview, ui.project.notices, ui.project.todo, ui.proje
               }
             </div>
           </div>
-          <div class="pj-say"><span>{ui.message}</span><Sym name="mic" /></div>
+          <div class="composer">
+            <div class="composer-box">
+              <span class="icon-btn"><Sym name="attach-file" /></span>
+              <span class="icon-btn"><Sym name="graphic-eq" /></span>
+              <span>{ui.message}</span>
+              <span class="icon-btn send"><Sym name="arrow-upward" /></span>
+            </div>
+          </div>
         </div>
       </div>
     </Fragment>
