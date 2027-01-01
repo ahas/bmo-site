@@ -2,68 +2,68 @@
   "units": [
     {
       "name": "bmo-receiver",
-      "commit": "26d020b067fa894eb217f0f5d947744a8659f5d0",
-      "operations": 191
+      "commit": "3c505faffb0598ad1f1963152917fa8c2962ebfb",
+      "operations": 217
     },
     {
       "name": "bmo-gate",
-      "commit": "e456116359e9851674cb2e1f14bae215df63d0c7",
+      "commit": "ec9e1a84dde1974511fc75763ac42a1763b1572c",
       "operations": 24
     },
     {
       "name": "bmo-agency",
-      "commit": "f81e6755c83d1657c858356dd46cabbc5becf1f4",
-      "operations": 341
+      "commit": "97f785d4a5a5cd5413cd143972eb0927c7f02a0e",
+      "operations": 328
     },
     {
       "name": "bmo-brain",
-      "commit": "84d5f673eceb77e10dcaae5d0c0ab6a6d8eabba5",
-      "operations": 83
+      "commit": "7c5ef55284c4cd9f6071f407bb5af7c7be1408e6",
+      "operations": 84
     },
     {
       "name": "bmo-pocket",
-      "commit": "c0ed52480a29659ccf8cf81b95fc52640bbb631c",
-      "operations": 23
+      "commit": "93542a354aaf6ca42e6ffdd441ade8c7158ebd92",
+      "operations": 55
     },
     {
       "name": "bmo-web",
-      "commit": "f790e6012f79171debf659671fa499f336d8281d",
+      "commit": "49b172f302fbd917a2f1f5a64eebfa3607e4351d",
       "operations": 205
     },
     {
       "name": "bmo-telegram",
-      "commit": "67ca41a1e3de70e574fd158f61c7ac288e30ac6a",
+      "commit": "7aa7ae9a3d1c69f3dd8af79593c564f8d70edfb5",
       "operations": 17
     },
     {
       "name": "bmo-discord",
-      "commit": "8ddaa87eecd4fb51423e0a69a70591d7f2c2f6a1",
+      "commit": "9700450c74a275021fccecb55436da403452b6f8",
       "operations": 14
     },
     {
       "name": "bmo-voice",
-      "commit": "aebccbf4040af7d21d6df93b844caf1f62075135",
+      "commit": "1df6b9779e1da7366950e975fd51220c345c0816",
       "operations": 49
     },
     {
       "name": "bmo-job",
-      "commit": "846a53d6af542a36c2437fd2b706550c53953b3d",
-      "operations": 54
+      "commit": "cc6914f4d21561c96a0a4e82c1a525418f37023e",
+      "operations": 55
     },
     {
       "name": "bmo-testbed",
-      "commit": "921a12bb8b4e2bc1a025edebd5e73d6c1a81f768",
+      "commit": "7ed9c910feb1dd3b76f1547524506ed3196ee4b4",
       "operations": 9
     },
     {
       "name": "bmo-review",
-      "commit": "28cf8d1b27eeafebdbf0240648e1f2dca94beaf5",
+      "commit": "374adf14225e36fb2eb8836d66c43badc8f0d0b1",
       "operations": 18
     },
     {
       "name": "bmo-research",
-      "commit": "476bc642dd1ff2508f5b0c3042ae410f9cf91a75",
-      "operations": 46
+      "commit": "e61d22e7bd87a1776ef0b2da83eb8ea7cb24b841",
+      "operations": 50
     },
     {
       "name": "bmo-voc",
@@ -77,12 +77,12 @@
     },
     {
       "name": "bmo-cache-warmer",
-      "commit": "9d7476d41156e0edec30e4447f3453942fd4dc91",
+      "commit": "5b55623219c303509478e60183f58eeb35fb0a22",
       "operations": 15
     },
     {
       "name": "bmo-artifact",
-      "commit": "bcb725723b91158ec324580e451b247d9956608b",
+      "commit": "ab0446bffab2703773b6da247b1709cc52719c8e",
       "operations": 79
     },
     {
@@ -97,37 +97,37 @@
     },
     {
       "name": "bmo-mail",
-      "commit": "80403778c61e57c4af1d4bba2b11105e47b020f9",
+      "commit": "ecd9dd0eef95e2fd5e67b0e28d49978724003786",
       "operations": 60
     },
     {
       "name": "bmo-remote",
-      "commit": "2774e6d0adf1927a8a41f26e211fabcf41e2cdfa",
+      "commit": "dded509a1d2440f230c2b03083ec80f16a04c3c2",
       "operations": 14
     },
     {
       "name": "bmo-theater",
-      "commit": "4be89859dcd015a048beb55f283a012e05e576dd",
+      "commit": "62162984fa24c3dc0b710e07143153c8b275c7f5",
       "operations": 59
     },
     {
       "name": "bmo-node",
-      "commit": "9c6b9e8d81f972f794b9d35e61ba91767b9c6dc6",
+      "commit": "64f8085f61653eafeba9b2f5cabe66fcbfe5c0b8",
       "operations": 28
     },
     {
       "name": "bmo-arbiter",
-      "commit": "f6bfcac9ba78e17daf6f6ad220894400b1335670",
+      "commit": "46ceef770cdaa771db8a02d9f87fc732f069010d",
       "operations": 20
     },
     {
       "name": "bmo-explorer",
-      "commit": "8b3c696492d7a6d6c34aef675b9c0e12eac4e119",
+      "commit": "63fae19d2011813e30b80a5156206ab515bc61a1",
       "operations": 0
     },
     {
       "name": "bmo-eye",
-      "commit": "95162a938951d98f0885dafd9a508685a9cabf1f",
+      "commit": "24cd9154fccf6ed0370050497cfe6b23f43ca7d3",
       "operations": 10
     }
   ]
